@@ -1,0 +1,2 @@
+captures/s: 58  distinct picture changes/s: 30.0
+

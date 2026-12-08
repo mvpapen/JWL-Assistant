@@ -1,0 +1,90 @@
+# Component specifications for the architecture analysis (Stage 4).
+#
+# Names are HYPOTHESES only: `fn_patterns` / `var_patterns` nominate candidates. A function becomes part of a
+# component only through evidence (see jwl_analyzer/components.py):
+#
+#   core        the function body itself touches the component's real boundary (a `transport` rule), at least twice,
+#               or once if its name also matches
+#   incidental  one transport hit in a function whose name does not match: it mentions the boundary but is not about it
+#   support     name-matched (or only called from the component) AND tied to it by calls, state or a `config` reference
+#   name-only   name-matched but with no dependency evidence at all: kept visible, not assumed to belong
+#
+# Boundary rule kinds: `transport` = a protocol message, or the other application's window/process (real evidence);
+# `config` = a reference to the component's endpoint setting (a settings dialog reads it too); `weak` = reported only.
+
+[component.xr]
+label = "XR mixer"
+cfg_section = "XR"
+fn_patterns = ['XAir', 'XR\d*', 'Xr[A-Z]', 'Mixer', 'Meter', 'KHSound', 'Osc[A-Z]', 'Decibels', 'LinearFader', 'AutoMode', 'Snapshot', 'SnapPanel']
+var_patterns = ['xr', 'xair', 'mixer', 'meter', 'snap', 'automode']
+# Identifiers that mean "talks about this component" when found inside another component's code.
+mention = '(?:\b|_)(?:Xr[A-Z]\w*|xr[A-Z]\w*|XR_\w+|XAir\w*|[Mm]ixer\w*|Osc[A-Z]\w*)'
+
+[[component.xr.boundary]]
+label = "osc-address"
+kind = "transport"
+pattern = '''["'](?:/(?:lr|ch|bus|auxin|rtn|dca|-snap|-prefs|xinfo|xremote|meters|info|snap|config)\b[^"']*)["']'''
+
+[[component.xr.boundary]]
+label = "mixer-endpoint-setting"
+kind = "config"
+pattern = 'Cfg\.XR\.(MixerIP|OscPort)\b'
+
+[[component.xr.boundary]]
+label = "meter-socket"
+kind = "transport"
+pattern = '\$(?:script:)?XrMeterUdp\b'
+
+[[component.xr.boundary]]
+label = "udp-socket"
+kind = "weak"
+pattern = 'System\.Net\.Sockets\.UdpClient|\[System\.Net\.Sockets\.Socket\]'
+
+[component.zoom]
+label = "Zoom"
+cfg_section = "Zoom"
+fn_patterns = ['Zoom', 'WaitingRoom', 'Participant', 'Admit', 'Attendance', 'Polls', 'FocusMode', 'FocusReminder']
+var_patterns = ['zoom', 'waiting', 'admit', 'attend', 'polls', 'focusmode', 'participants']
+mention = '(?i)\bzoom\w*'
+
+[[component.zoom.boundary]]
+label = "zoom-window"
+kind = "transport"
+pattern = '''(?:PropertyCondition\([^)]*|FindWindow\([^)]*)["']Zoom Meeting["']|["']Zoom Meeting["']'''
+
+[[component.zoom.boundary]]
+label = "zoom-process"
+kind = "transport"
+pattern = '(?i)zoom\.exe|\^\(zoom\|zwebview\|cpthost\)|Get-Process[^\n]*zoom|ProcessName[^\n]*zoom'
+
+[[component.zoom.boundary]]
+label = "zoom-url-scheme"
+kind = "transport"
+pattern = 'zoommtg://'
+
+[[component.zoom.boundary]]
+label = "uia-automation"
+kind = "weak"
+pattern = 'System\.Windows\.Automation'
+
+[component.obs]
+label = "OBS"
+cfg_section = "OBS"
+fn_patterns = ['Obs', 'Scene', 'Recording', 'Ftb', 'WsMessage', 'WsAuth', 'StudioMode', 'InputList', 'SourceScreenshot', 'ReqId']
+var_patterns = ['obs', 'pbobs', 'scene', 'recording', 'ftb']
+mention = '(?:\b|_)(?:Obs[A-Z]\w*|obs[A-Z]\w*)|\bOBS\b|\bObs\b'
+
+[[component.obs.boundary]]
+label = "obs-request"
+kind = "transport"
+pattern = '\b(?:Invoke-ObsRequest|Send-ObsJson|Connect-Obs)\b'
+
+[[component.obs.boundary]]
+label = "obs-websocket-client"
+kind = "transport"
+pattern = 'System\.Net\.WebSockets\.ClientWebSocket'
+
+[[component.obs.boundary]]
+label = "obs-connection-flag"
+kind = "weak"
+pattern = '(?i)\$script:Obs(?:Ws|Socket|Connected)\b'

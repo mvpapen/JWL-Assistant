@@ -1,0 +1,87 @@
+# Reliability analysis configuration: what counts as logging, what an OBS request does, and what
+# kinds of operations matter when their failure is lost. Edit here instead of in code.
+
+[logging]
+# A catch block "handles" a failure when it calls one of these. Write-Host/Write-Warning are NOT
+# listed: JWL Assistant is a windowless app (ps2exe -noConsole), so they are not seen by anyone.
+loggers = ['^Log$', '^Write-ThrottledLog$']
+# Calls that show the failure to the operator.
+surfaces = ['^Show-AppMessageBox$', '^Set-ObsStatusIndicator$', '^Show-BugReport$']
+
+[obs]
+# Functions that send a request to OBS and throw when it fails (they do not log it themselves).
+primitives = ['Invoke-ObsRequest']
+
+# Request types, by what a failure leaves behind. The first matching tier wins.
+# live_output: changes what viewers see/hear right now, or the stream/recording state.
+live_output = [
+  '^(SetCurrentProgramScene|SetCurrentPreviewScene|TriggerStudioModeTransition|SetStudioModeEnabled)$',
+  '^(SetSceneItemEnabled|SetSceneItemTransform|SetSceneItemIndex|SetSceneItemLocked)$',
+  '^(SetInputMute|SetInputVolume|ToggleInputMute|SetInputAudio\w*)$',
+  '^(StartStream|StopStream|ToggleStream|StartRecord|StopRecord|ToggleRecord|PauseRecord|ResumeRecord)$',
+  '^(StartReplayBuffer|StopReplayBuffer|ToggleReplayBuffer|SaveReplayBuffer)$',
+  '^(StartVirtualCam|StopVirtualCam|ToggleVirtualCam)$',
+  '^TriggerHotkey\w*$',
+]
+# persistent: changes an OBS setting that stays changed after the app is done (a failed restore is invisible).
+persistent = [
+  '^(SetCurrentSceneTransition|SetCurrentSceneTransitionDuration|SetCurrentSceneTransitionSettings)$',
+  '^Set\w*Settings$',
+  '^(SetProfileParameter|SetRecordDirectory|SetCurrentProfile|SetCurrentSceneCollection|SetSceneName)$',
+  '^(CreateScene\w*|RemoveScene\w*|CreateInput|RemoveInput|CreateSceneItem|RemoveSceneItem)$',
+]
+query = ['^Get\w+$', '^(Has|Is)\w+$', '^Sleep$']
+# `Invoke-ObsRequest $o.Stop @{}`: the request type is a variable. Judge by the member name.
+dynamic_action_members = ['Stop', 'Start', 'Toggle', 'Set']
+dynamic_query_members = ['Status', 'Get']
+
+[critical]
+# Functions whose job is to leave things in a known state when the app exits or switches: a lost
+# failure there is more serious than the same failure elsewhere.
+function_patterns = ['ForExit$', 'Shutdown', '^Exit-', '^Close-.*(App|All)', 'CloseAll']
+
+[effects]
+action_verbs = ['Set', 'Send', 'Write', 'Start', 'Stop', 'Switch', 'Save', 'Restore', 'Connect', 'Disconnect', 'Enter', 'Exit', 'Register', 'Unregister', 'Invoke', 'Toggle', 'Move', 'Click', 'Admit', 'Open']
+# Names that identify UI-only work (a failed UI refresh is cosmetic).
+ui_name_pattern = 'Wpf|Shell|Tooltip|Hint|Button|Label|Panel|Popup|Theme|Scale|Layout|Visual|Chip|Badge|Menu|Window|Dialog|Anchor|Bitmap|StatusBar|StatusIndicator|Overlay|Preview|Tray|Caption|Glyph|Splash|Progress'
+cleanup_name_pattern = '^(Stop|Close|Hide|Remove|Dispose|Unregister|Clear|Reset)-|Timer|Dispose|Cleanup'
+# Areas (from areas.toml) that talk to something outside the app.
+external_areas = ['obs', 'xr_mixer', 'zoom', 'camera_af', 'jwl_app', 'onlyt_onlym', 'music_media', 'hand_alert', 'web_presenter']
+
+[builtins]
+file_write = ['^(Set|Add)-Content$', '^Out-File$', '^(Remove|Move|Copy|New|Rename)-Item$', '^Export-\w+$', '^(Set|New|Remove)-ItemProperty$']
+process = ['^(Start|Stop|Wait)-Process$']
+network = ['^Invoke-(WebRequest|RestMethod)$', '^Test-(NetConnection|Connection)$']
+pure = ['^(Get|Test|Find|Select|Where|ForEach|Sort|Measure|Join|Split|Resolve|Convert|ConvertTo|ConvertFrom|Format|Compare|Group|ConvertFrom)(-|$)', '^(Out-Null|New-Object|Write-Output|Write-Host|Write-Verbose|Write-Warning|Write-Debug|Start-Sleep|Add-Type|Import-Module)$', '^(Set|Remove|Clear|New)-Variable$', '^(Pt|Sz)$']
+
+[members]
+# Method names (after the last dot) by what they do.
+net_send = ['Send', 'SendTo', 'SendAsync', 'Connect', 'ConnectAsync', 'BeginConnect']
+net_receive = ['Receive', 'ReceiveAsync', 'BeginReceive']
+process = ['Kill', 'CloseMainWindow']
+# System.IO / ZipFile methods that change the file system.
+file_write = ['WriteAllText', 'WriteAllBytes', 'WriteAllLines', 'AppendAllText', 'AppendAllLines', 'Move', 'Delete', 'ExtractToFile', 'ExtractToDirectory', 'CreateDirectory']
+# System.IO methods that read from the file system (a failure means "could not read", nothing is changed).
+file_read = ['ReadAllText', 'ReadAllBytes', 'ReadAllLines', 'OpenRead']
+cleanup = ['Dispose', 'Close', 'CloseAsync', 'Stop', 'Hide', 'Clear', 'Remove', 'RemoveMessageFilter', 'Unregister', 'Reset', 'Release']
+# Runtime plumbing: starting/ending async work, locks, message pumping, socket options.
+lifecycle = ['Start', 'BeginStop', 'Detach', 'EndInvoke', 'Exit', 'TryEnter', 'WaitOne', 'DoEvents', 'IOControl']
+# Acting on another application or element: UIA patterns and synthetic keyboard/mouse input.
+uia_action = ['Invoke', 'SetFocus', 'Select', 'Toggle', 'Expand', 'Collapse', 'SetValue', 'SendWait', 'SendKeys', 'AppActivate', 'ClickAtAndRestore', 'ForceSetForeground', 'SetForegroundWindow']
+# Reads of UI Automation elements, which fail routinely when an element goes stale.
+uia_read = ['FindFirst', 'FindAll', 'GetCurrentPattern', 'TryGetCurrentPattern', 'GetParent', 'FromHandle', 'FromPoint', 'FromVisual']
+# Updating this app's own UI: drawing, geometry, window chrome, WebView scripting.
+ui = ['Show', 'Focus', 'PerformClick', 'Invalidate', 'Update', 'UpdateLayout', 'Refresh', 'BringToFront', 'Activate', 'Add', 'Insert', 'AppendText', 'SetToolTip', 'DrawRectangle', 'DrawString', 'DrawLine', 'DrawEllipse', 'FillPath', 'FillRectangle', 'AddArc', 'SetBounds', 'SetWindowPos', 'DwmSetWindowAttribute', 'MakeRounded', 'SetZone', 'ExecuteScriptAsync']
+# Value construction and read-only lookups: no side effect on anything outside the process.
+benign = ['ToString', 'Contains', 'ContainsKey', 'Substring', 'Split', 'Trim', 'TrimEnd', 'TrimStart', 'StartsWith', 'EndsWith', 'Replace', 'IndexOf', 'GetType', 'Equals', 'ReferenceEquals', 'ToLower', 'ToUpper', 'ToArray', 'Join', 'Format', 'Item', 'Where', 'ForEach', 'Count', 'Parse', 'TryParse', 'GetBytes', 'GetString', 'Copy', 'Reverse', 'Min', 'Max', 'Abs', 'Floor', 'Ceiling', 'Round', 'Sqrt', 'Sin', 'Cos', 'new', 'FromArgb', 'FromRgb', 'ToArgb', 'FromRectangle', 'FindName', 'FindResource', 'IsNullOrWhiteSpace', 'IsNullOrEmpty', 'AddSeconds', 'AddMilliseconds', 'AddMinutes', 'GetFolderPath', 'GetNewClosure', 'RectangleToScreen', 'PointToScreen', 'GetWindowRect', 'GetForegroundWindow', 'GetCurrentProcess', 'GetProcesses', 'FindWindow', 'FindByClassAndTitle', 'IsHungAppWindow', 'AnyButtonDown', 'GetFileNameWithoutExtension', 'GetFileName', 'GetExtension', 'GetDirectoryName', 'GetFullPath', 'Combine']
+uia_read_pattern = '\.Current\.|GetCurrentPattern|FindFirst|FindAll|TreeWalker|GetParent|NativeWindowHandle'
+# .NET members that only compute a value, look something up, or build an in-memory object. They have no effect on
+# anything outside the process, so a failed call loses nothing. Anything with I/O or a side effect (WriteLine, Flush,
+# LoadFrom, BeginInvoke, SetWindowLong, UnregisterHotKey, ...) is deliberately NOT listed: it stays "unclassified".
+pure_lookup = [
+    'NewGuid', 'GetTimestamp', 'ToBase64String', 'FromBase64String', 'AddDays', 'AddHours', 'ToInt16', 'ToInt32', 'ToInt64', 'ToDouble',
+    'FromSeconds', 'FromMilliseconds', 'ConvertFromUtf32',
+    'RemoveAt', 'RemoveRange', 'AddRange', 'Insert',
+    'CheckAccess', 'FromHwnd', 'FromControl', 'GetWindowLong', 'IsIconic', 'MeasureText',
+    'AddArgument', 'AddScript', 'AddParameter', 'AddCommand', 'BeginInit', 'EndInit', 'Freeze', 'AddRectangle', 'Transform',
+]

@@ -1,0 +1,42 @@
+process CPU over 30 s: 75.7 % of one core
+
+Thread CpuPct Name StartIn
+------ ------ ---- -------
+ 39380  44.20      clr.dll
+ 49208   1.80      clr.dll
+ 59696   1.70      clr.dll
+ 44544   1.70      clr.dll
+  5140   1.70      clr.dll
+ 65356   1.70      clr.dll
+ 64640   1.50      clr.dll
+ 11588   1.50      (JIT / dynamic)
+ 27956   1.50      clr.dll
+ 42296   1.20      (JIT / dynamic)
+ 61448   1.00      clr.dll
+ 51760   0.90      clr.dll
+ 63432   0.90      msvcrt.dll
+ 50492   0.80      clr.dll
+ 50604   0.80      clr.dll
+ 54944   0.70      clr.dll
+ 62504   0.60      clr.dll
+ 50064   0.50      msvcrt.dll
+ 35752   0.50      msvcrt.dll
+ 28856   0.50      msvcrt.dll
+ 19708   0.50      clr.dll
+ 42252   0.40      (JIT / dynamic)
+ 38776   0.40      msvcrt.dll
+ 30188   0.40      clr.dll
+ 20120   0.30      clr.dll
+
+
+--- CPU by start module:
+
+StartModule     Threads CpuPct
+-----------     ------- ------
+clr.dll              17  61.80
+(JIT / dynamic)       3   3.10
+msvcrt.dll            5   2.80
+
+
+
+WINDOW 00:00:44.074 -> 00:01:17.849 pid=49460

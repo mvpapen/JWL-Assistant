@@ -1,0 +1,13 @@
+22:01:03.737 ORCHESTRATOR START  dryRun=False  RunDir=C:\Users\mvpap\.copilot\session-state\71c9160f-f99e-40d6-b3d8-448b8546c211\files\test3_run
+22:01:03.744 waiting for OBS + JWL Assistant window...
+22:03:00.831 app window found: PID 43836 started 22:02:56
+22:03:03.854 app log: camera preview started at 22:03:03
+22:03:04.297 OBS Virtual Camera state when preview started: On=False lastChange=22:01:59.812
+22:03:04.362 shadow consumer started PID 59228 at 22:03:04.361
+22:03:49.151 Virtual Camera turned ON (OBS log) at 22:03:43.987
+22:05:51.678 shadow consumer stopped at T+128 s
+22:06:25.076 stabilisation done at T+161 s - starting 3 x 60 s windows (mixer open: True)
+22:07:29.693 window 1 finished
+22:08:34.515 window 2 finished
+22:09:39.159 window 3 finished
+22:10:01.907 ALL DONE

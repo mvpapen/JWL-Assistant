@@ -1,0 +1,11 @@
+23:28:09.404 watcher started; event recorder PID 44592; windows of 30 s; stop by creating C:\Users\mvpap\.copilot\session-state\71c9160f-f99e-40d6-b3d8-448b8546c211\files\test6_run\STOP
+23:28:09.644 APP window found: PID 57368 (powershell) started 23:03:51 cmd: "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" "-file" " C:\Users\mvpap\OneDrive\Documents\GitHub\JWL-Assistant\JWL+OBS Assistant v7.0.23b.ps1 "
+23:29:51.223 APP window gone (PID 57368)
+23:30:11.162 APP window found: PID 58508 (powershell) started 23:30:06 cmd: "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" "-file" " C:\Users\mvpap\OneDrive\Documents\GitHub\JWL-Assistant\JWL+OBS Assistant v7.0.23c.ps1 "
+23:34:14.002 APP window found: PID 2332 (dwm) started  cmd: 
+23:37:02.338 APP window gone (PID 2332)
+23:49:11.151 APP window found: PID 64356 (powershell) started 23:49:06 cmd: "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" "-file" " C:\Users\mvpap\OneDrive\Documents\GitHub\JWL-Assistant\JWL+OBS Assistant v7.0.23d.ps1 "
+23:58:28.798 APP window gone (PID 64356)
+23:58:31.076 APP window found: PID 62936 (powershell) started 23:58:26 cmd: "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" "-file" " C:\Users\mvpap\OneDrive\Documents\GitHub\JWL-Assistant\JWL+OBS Assistant v7.0.23d.ps1 "
+00:00:19.244 APP window gone (PID 62936)
+00:00:44.065 APP window found: PID 49460 (powershell) started 00:00:39 cmd: "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" "-file" " C:\Users\mvpap\OneDrive\Documents\GitHub\JWL-Assistant\JWL+OBS Assistant v7.0.23d.ps1 "

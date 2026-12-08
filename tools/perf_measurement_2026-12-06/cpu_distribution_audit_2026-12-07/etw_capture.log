@@ -1,0 +1,8 @@
+07:33:09.954 elevated=True user=AMD-5950X\mvpap
+07:33:10.867 pre-stop: xperf: error: NT Kernel Logger: The instance name passed was not recognized as valid by a WMI data provider. (0x1069).
+07:33:10.898 setprofint 50000 : New Profile Interval = 50000 [5.0000ms]
+07:33:11.172 capture started; running 240 s
+07:37:31.769 xperf -d: Merged Etl: C:\Users\mvpap\.copilot\session-state\71c9160f-f99e-40d6-b3d8-448b8546c211\files\cpu_audit_run\merged.etl
+07:37:31.770 xperf -d: The trace you have just captured "C:\Users\mvpap\.copilot\session-state\71c9160f-f99e-40d6-b3d8-448b8546c211\files\cpu_audit_run\merged.etl" may contain personally identifiable information, including but not necessarily limited to paths to files accessed, paths to registry accessed and process names. Exact information depends on the events that were logged. Please be aware of this when sharing out this trace with other people.
+07:37:31.802 restore profint 10000: New Profile Interval = 10000 [1.0000ms]
+07:37:31.812 done; merged size 94.0 MB

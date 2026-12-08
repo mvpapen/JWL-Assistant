@@ -1,0 +1,39 @@
+{
+  "Started": "2026-12-06T23:01:13",
+  "AppProcessName": "powershell",
+  "AppPid": 57368,
+  "PreviewStartedAt": "23:03:59",
+  "ZoomRunning": true,
+  "VcOnAtPreviewStart": false,
+  "StoredFileAtPreview": "1916x1096x333333",
+  "ObsOutputAtPreview": "1276x730 @ 30/1",
+  "MismatchPresent": true,
+  "TwinPid": 60244,
+  "TwinStartedAt": "23:03:59.932",
+  "VcOnAt": "23:04:23.815",
+  "StoredFileAfterVcOn": "1276x730x333333",
+  "ObsOutputAtVcOn": "1276x730 @ 30/1",
+  "MixerPanelOpen": true,
+  "TwinFormatBeforeReconnect": "1916x1096@30.0 I420",
+  "ObsOutputBeforeReconnect": "1276x730 @ 30/1",
+  "ReconnectAck": "begin=23:08:08.877 done=23:08:10.246 stopMs=117 playCallMs=0 firstPictureAfterPlayMs=1248 track=1276x730@30.0 state=Playing",
+  "TwinTrackAfterReconnect": "1276x730@30.0",
+  "ObsOutputAtReconnect": "1276x730 @ 30/1",
+  "StoredFileAtReconnect": "1276x730x333333",
+  "NewFormatMatchesObsOutput": true,
+  "Windows": {
+    "before": {
+      "End": "23:08:08.677",
+      "Start": "23:07:01.955"
+    },
+    "after": {
+      "End": "23:09:46.228",
+      "Start": "23:08:40.370"
+    },
+    "after2": {
+      "End": "23:10:52.658",
+      "Start": "23:09:46.236"
+    }
+  },
+  "Finished": "2026-12-06T23:11:15"
+}

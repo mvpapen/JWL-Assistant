@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jwl-analyzer"
+version = "0.5.0"
+description = "Read-only static analyzer for the JWL Assistant PowerShell application"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "coverage>=7"]
+
+[project.scripts]
+jwl-analyzer = "jwl_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jwl_analyzer*"]
+
+[tool.setuptools.package-data]
+jwl_analyzer = ["areas.toml", "reliability.toml", "extract_ast.ps1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real_script: validation against the real JWL Assistant script (slow, about a minute)"]
+
+[tool.coverage.run]
+source = ["jwl_analyzer"]
+branch = true

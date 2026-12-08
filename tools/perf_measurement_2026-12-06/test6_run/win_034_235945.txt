@@ -1,0 +1,6 @@
+process CPU over 30 s: -171.1 % of one core
+
+--- CPU by start module:
+
+
+WINDOW 23:59:45.513 -> 00:00:19.243 pid=62936

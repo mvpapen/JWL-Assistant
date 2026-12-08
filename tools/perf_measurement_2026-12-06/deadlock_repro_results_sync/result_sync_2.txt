@@ -1,0 +1,1 @@
+OK mode=sync stop+reopen took 127 ms; track after = 1916x1096; pictures displayed since reopen = 126; UI ticks=157; longest UI gap=187 ms; player state=Playing

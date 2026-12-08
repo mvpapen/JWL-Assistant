@@ -1,0 +1,177 @@
+connect-called 23:04:00.646
+23:04:00.658 [Debug] main: Creating an input for 'dshow://'
+23:04:00.659 [Debug] main: `dshow://' gives access `dshow' demux `any' path `'
+23:04:00.659 [Debug] main: creating demux: access='dshow' demux='any' location='' file='(null)'
+23:04:00.659 [Debug] main: looking for access_demux module matching "dshow": 12 candidates
+23:04:00.659 [Debug] dshow: dshow-vdev: OBS Virtual Camera
+23:04:00.659 [Debug] dshow: dshow-adev: none
+23:04:00.673 [Debug] dshow: found device: OBSBOT Virtual Camera
+23:04:00.673 [Debug] dshow: found device: OBSBOT Tiny 2 Lite StreamCamera
+23:04:00.673 [Debug] dshow: found device: OBS Virtual Camera
+23:04:00.673 [Debug] dshow: found device: Streamfog VirtualCam
+23:04:00.673 [Debug] dshow: asking for device: OBS Virtual Camera
+23:04:00.674 [Debug] dshow: asked for OBS Virtual Camera, binding to OBS Virtual Camera
+23:04:00.676 [Debug] dshow: using device: OBS Virtual Camera
+23:04:00.676 [Debug] dshow: EnumDeviceCaps: output pin: Video Output
+23:04:00.676 [Debug] dshow: EnumDeviceCaps: trying pin Video Output
+23:04:00.676 [Debug] dshow: EnumDeviceCaps: input pin default format configured
+23:04:00.676 [Debug] dshow: EnumDeviceCaps: input pin media: unsupported format (video NV12)
+23:04:00.676 [Debug] dshow: EnumDeviceCaps: input pin accepts chroma: I420, width:1916, height:1096, fps:30.000031
+23:04:00.676 [Debug] dshow: EnumDeviceCaps: input pin accepts chroma: YUY2, width:1916, height:1096, fps:30.000031
+23:04:00.676 [Debug] dshow: CaptureFilter::JoinFilterGraph
+23:04:00.676 [Debug] dshow: connecting filters
+23:04:01.299 [Debug] dshow: CaptureFilter::EnumPins
+23:04:01.299 [Debug] dshow: CapturePin::QueryDirection
+23:04:01.299 [Debug] dshow: CaptureFilter::QueryFilterInfo
+23:04:01.299 [Debug] dshow: CapturePin::ConnectedTo [not connected]
+23:04:01.299 [Debug] dshow: CapturePin::QueryPinInfo
+23:04:01.299 [Debug] dshow: CapturePin::QueryPinInfo
+23:04:01.299 [Debug] dshow: CaptureFilter::EnumPins
+23:04:01.299 [Debug] dshow: CapturePin::QueryDirection
+23:04:01.299 [Debug] dshow: CapturePin::QueryDirection
+23:04:01.299 [Debug] dshow: CapturePin::QueryAccept [OK] (width=1916, height=1096, chroma=I420, fps=30.000031)
+23:04:01.299 [Debug] dshow: CapturePin::ReceiveConnection [OK]
+23:04:01.299 [Debug] dshow: CapturePin::NotifyAllocator
+23:04:01.299 [Debug] dshow: CapturePin::QueryAccept [OK] (width=1916, height=1096, chroma=I420, fps=30.000031)
+23:04:01.299 [Debug] dshow: CapturePin::Disconnect [OK]
+23:04:01.299 [Debug] dshow: CapturePin::QueryDirection
+23:04:01.299 [Debug] dshow: CapturePin::QueryAccept [OK] (width=1916, height=1096, chroma=I420, fps=30.000031)
+23:04:01.299 [Debug] dshow: CapturePin::ReceiveConnection [OK]
+23:04:01.299 [Debug] dshow: CapturePin::NotifyAllocator
+23:04:01.299 [Debug] dshow: ConnectFilters: graph_builder2 available.
+23:04:01.299 [Warning] dshow: ConnectFilters: No crossBar routes found (incompatible pin types)
+23:04:01.299 [Debug] dshow: filters connected successfully !
+23:04:01.299 [Debug] dshow: MEDIATYPE_Video
+23:04:01.299 [Debug] dshow: selected video pin accepts format: I420
+23:04:01.299 [Debug] dshow: skipping audio device
+23:04:01.299 [Debug] dshow: Playing...
+23:04:01.299 [Debug] dshow: CapturePin::QueryPinInfo
+23:04:01.299 [Debug] dshow: CaptureFilter::EnumPins
+23:04:01.299 [Debug] dshow: CapturePin::QueryDirection
+23:04:01.299 [Debug] dshow: CaptureFilter::EnumPins
+23:04:01.299 [Debug] dshow: CapturePin::QueryDirection
+23:04:01.299 [Debug] dshow: CapturePin::QueryPinInfo
+23:04:01.299 [Debug] dshow: CapturePin::QueryDirection
+23:04:01.299 [Debug] dshow: CaptureFilter::EnumPins
+23:04:01.299 [Debug] dshow: CaptureFilter::EnumPins
+23:04:01.299 [Debug] dshow: CapturePin::QueryDirection
+23:04:01.299 [Debug] dshow: CapturePin::ConnectedTo [OK]
+23:04:01.299 [Debug] dshow: CaptureFilter::SetSyncSource
+23:04:01.299 [Debug] dshow: CaptureFilter::Pause
+23:04:01.300 [Debug] dshow: CaptureFilter::QueryFilterInfo
+23:04:01.300 [Debug] dshow: CaptureFilter::Run
+23:04:01.300 [Debug] main: using access_demux module "dshow"
+23:04:01.300 [Debug] main: looking for video decoder module matching "any": 18 candidates
+23:04:01.300 [Debug] main: using video decoder module "rawvideo"
+23:04:01.300 [Debug] main: `dshow://' successfully opened
+23:04:01.323 [Debug] swscale: 32x32 (32x32) chroma: YUVA -> 16x16 (16x16) chroma: RGBA with scaling using Bicubic (good quality)
+23:04:01.325 [Debug] main: Opening vout display wrapper
+23:04:01.325 [Debug] main: looking for vout display module matching "any": 12 candidates
+23:04:01.327 [Debug] main: VoutDisplayEvent 'resize' 1916x1096
+23:04:01.503 [Debug] direct3d11: Using pixel format I420 for chroma I420
+23:04:01.509 [Debug] main: VoutDisplayEvent 'resize' 1934x1484
+23:04:01.533 [Debug] main: using vout display module "direct3d11"
+23:04:01.533 [Debug] direct3d11: D3D11 pool succeed with 22 surfaces (1916x1096) context 0x0000029447B45148
+23:04:01.533 [Debug] main: original format sz 1916x1096, of (0,0), vsz 1916x1096, 4cc I420, sar 1096:1437, msk r0x0 g0x0 b0x0
+23:04:01.534 [Debug] main: VoutDisplayEvent 'resize' 540x304
+23:04:01.535 [Debug] direct3d11: Detected size change 405x304
+23:04:01.536 [Debug] main: Decoder wait done in 102 ms
+23:04:01.541 [Debug] direct3d11: Detected size change 540x304
+RECONNECT begin 23:08:08.877
+RECONNECT done 23:08:10.246 stop=117ms play=0ms firstPicture=1248ms track=1276x730@30.0
+23:08:08.907 [Debug] main: killing decoder fourcc `I420'
+23:08:08.907 [Debug] main: removing module "dshow"
+23:08:08.907 [Debug] dshow: CaptureFilter::Pause
+23:08:08.907 [Debug] dshow: CaptureFilter::Stop
+23:08:08.907 [Debug] dshow: CapturePin::EndFlush
+23:08:08.908 [Debug] dshow: releasing DirectShow
+23:08:08.908 [Debug] dshow: DeleteDirectShowGraph: Removing filters
+23:08:08.908 [Debug] dshow: DeleteDirectShowGraph: Removing capture filter
+23:08:08.908 [Debug] dshow: CaptureFilter::EnumPins
+23:08:08.908 [Debug] dshow: CapturePin::QueryDirection
+23:08:08.908 [Debug] dshow: CapturePin::ConnectedTo [OK]
+23:08:08.908 [Debug] dshow: CapturePin::Disconnect [OK]
+23:08:08.908 [Debug] dshow: CaptureFilter::SetSyncSource
+23:08:08.908 [Debug] dshow: CaptureFilter::JoinFilterGraph
+23:08:08.908 [Debug] dshow: CaptureFilter::GetState 0
+23:08:08.908 [Debug] dshow: CaptureFilter::~CaptureFilter
+23:08:08.908 [Debug] dshow: CapturePin::~CapturePin
+23:08:08.908 [Debug] dshow: DeleteDirectShowGraph: Removing device filter
+23:08:08.996 [Debug] main: Creating an input for 'dshow://'
+23:08:08.997 [Debug] main: `dshow://' gives access `dshow' demux `any' path `'
+23:08:08.997 [Debug] main: creating demux: access='dshow' demux='any' location='' file='(null)'
+23:08:08.997 [Debug] main: looking for access_demux module matching "dshow": 12 candidates
+23:08:08.997 [Debug] dshow: dshow-vdev: OBS Virtual Camera
+23:08:08.997 [Debug] dshow: dshow-adev: none
+23:08:09.007 [Debug] dshow: found device: OBS Virtual Camera
+23:08:09.007 [Debug] dshow: found device: OBSBOT Virtual Camera
+23:08:09.007 [Debug] dshow: found device: Streamfog VirtualCam
+23:08:09.007 [Debug] dshow: asking for device: OBS Virtual Camera
+23:08:09.008 [Debug] dshow: found device: OBSBOT Tiny 2 Lite StreamCamera
+23:08:09.008 [Debug] dshow: asked for OBS Virtual Camera, binding to OBS Virtual Camera
+23:08:09.009 [Debug] dshow: using device: OBS Virtual Camera
+23:08:09.009 [Debug] dshow: EnumDeviceCaps: output pin: Video Output
+23:08:09.009 [Debug] dshow: EnumDeviceCaps: trying pin Video Output
+23:08:09.009 [Debug] dshow: EnumDeviceCaps: input pin default format configured
+23:08:09.009 [Debug] dshow: EnumDeviceCaps: input pin media: unsupported format (video NV12)
+23:08:09.009 [Debug] dshow: EnumDeviceCaps: input pin accepts chroma: I420, width:1276, height:730, fps:30.000031
+23:08:09.009 [Debug] dshow: EnumDeviceCaps: input pin accepts chroma: YUY2, width:1276, height:730, fps:30.000031
+23:08:09.009 [Debug] dshow: CaptureFilter::JoinFilterGraph
+23:08:09.009 [Debug] dshow: connecting filters
+23:08:09.703 [Debug] dshow: CaptureFilter::EnumPins
+23:08:09.703 [Debug] dshow: CapturePin::QueryDirection
+23:08:09.703 [Debug] dshow: CapturePin::ConnectedTo [not connected]
+23:08:09.703 [Debug] dshow: CapturePin::QueryPinInfo
+23:08:09.703 [Debug] dshow: CaptureFilter::QueryFilterInfo
+23:08:09.703 [Debug] dshow: CapturePin::QueryPinInfo
+23:08:09.703 [Debug] dshow: CaptureFilter::EnumPins
+23:08:09.703 [Debug] dshow: CapturePin::QueryDirection
+23:08:09.703 [Debug] dshow: CapturePin::QueryDirection
+23:08:09.704 [Debug] dshow: CapturePin::QueryAccept [OK] (width=1276, height=730, chroma=I420, fps=30.000031)
+23:08:09.704 [Debug] dshow: CapturePin::ReceiveConnection [OK]
+23:08:09.704 [Debug] dshow: CapturePin::NotifyAllocator
+23:08:09.704 [Debug] dshow: CapturePin::QueryAccept [OK] (width=1276, height=730, chroma=I420, fps=30.000031)
+23:08:09.704 [Debug] dshow: CapturePin::Disconnect [OK]
+23:08:09.704 [Debug] dshow: CapturePin::QueryDirection
+23:08:09.704 [Debug] dshow: CapturePin::QueryAccept [OK] (width=1276, height=730, chroma=I420, fps=30.000031)
+23:08:09.704 [Debug] dshow: CapturePin::ReceiveConnection [OK]
+23:08:09.704 [Debug] dshow: CapturePin::NotifyAllocator
+23:08:09.704 [Debug] dshow: ConnectFilters: graph_builder2 available.
+23:08:09.704 [Warning] dshow: ConnectFilters: No crossBar routes found (incompatible pin types)
+23:08:09.704 [Debug] dshow: filters connected successfully !
+23:08:09.704 [Debug] dshow: MEDIATYPE_Video
+23:08:09.704 [Debug] dshow: selected video pin accepts format: I420
+23:08:09.704 [Debug] dshow: skipping audio device
+23:08:09.704 [Debug] dshow: Playing...
+23:08:09.704 [Debug] dshow: CapturePin::QueryPinInfo
+23:08:09.704 [Debug] dshow: CaptureFilter::EnumPins
+23:08:09.704 [Debug] dshow: CapturePin::QueryDirection
+23:08:09.704 [Debug] dshow: CaptureFilter::EnumPins
+23:08:09.704 [Debug] dshow: CapturePin::QueryDirection
+23:08:09.704 [Debug] dshow: CapturePin::QueryPinInfo
+23:08:09.704 [Debug] dshow: CaptureFilter::EnumPins
+23:08:09.704 [Debug] dshow: CapturePin::QueryDirection
+23:08:09.704 [Debug] dshow: CaptureFilter::EnumPins
+23:08:09.704 [Debug] dshow: CapturePin::QueryDirection
+23:08:09.704 [Debug] dshow: CapturePin::ConnectedTo [OK]
+23:08:09.704 [Debug] dshow: CaptureFilter::SetSyncSource
+23:08:09.704 [Debug] dshow: CaptureFilter::Pause
+23:08:09.704 [Debug] dshow: CaptureFilter::QueryFilterInfo
+23:08:09.704 [Debug] dshow: CaptureFilter::Run
+23:08:09.705 [Debug] main: using access_demux module "dshow"
+23:08:09.705 [Debug] main: looking for video decoder module matching "any": 18 candidates
+23:08:09.705 [Debug] main: using video decoder module "rawvideo"
+23:08:09.705 [Debug] main: `dshow://' successfully opened
+23:08:09.711 [Debug] swscale: 32x32 (32x32) chroma: YUVA -> 16x16 (16x16) chroma: RGBA with scaling using Bicubic (good quality)
+23:08:09.712 [Debug] main: Opening vout display wrapper
+23:08:09.712 [Debug] main: looking for vout display module matching "any": 12 candidates
+23:08:09.715 [Debug] main: VoutDisplayEvent 'resize' 1276x730
+23:08:09.913 [Debug] direct3d11: Using pixel format I420 for chroma I420
+23:08:09.919 [Debug] main: VoutDisplayEvent 'resize' 1294x1004
+23:08:09.932 [Debug] main: using vout display module "direct3d11"
+23:08:09.933 [Debug] direct3d11: D3D11 pool succeed with 22 surfaces (1276x730) context 0x00000294478150F8
+23:08:09.933 [Debug] main: original format sz 1276x730, of (0,0), vsz 1276x730, 4cc I420, sar 730:957, msk r0x0 g0x0 b0x0
+23:08:09.933 [Debug] main: VoutDisplayEvent 'resize' 540x304
+23:08:09.934 [Debug] main: Decoder wait done in 97 ms
+23:08:09.934 [Debug] direct3d11: Detected size change 405x304
+23:08:09.938 [Debug] direct3d11: Detected size change 540x304

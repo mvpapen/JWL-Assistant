@@ -1,0 +1,15 @@
+22:44:39.141 TEST 4 ORCHESTRATOR START  dryRun=False  RunDir=C:\Users\mvpap\.copilot\session-state\71c9160f-f99e-40d6-b3d8-448b8546c211\files\test4_run  harnessPS=7.6.6
+22:44:39.202 pre-state: stored VC file '1916x1096x333333' (mtime 22:26:31); OBS output 1276x730 @ 30/1 (set 22:26:47.524); VC state On=False
+22:44:39.208 waiting for OBS + JWL Assistant window...
+22:46:02.179 app window found: PID 57284 (powershell) started 22:45:58
+22:46:05.572 app log: camera preview started at 22:46:05
+22:46:06.026 at preview start: VC On=False; stored '1916x1096x333333' (mtime 22:26:31); OBS output 1276x730 @ 30/1; mismatch=True (stored size LARGER than OBS output (filter must upscale))
+22:46:06.092 shadow consumer started PID 2884
+22:46:39.902 Virtual Camera turned ON (OBS log) at 22:46:37.266
+22:46:41.921 after VC ON: stored file '1276x730x333333' (mtime 22:46:37); OBS output 1276x730 @ 30/1
+22:48:44.877 shadow consumer stopped at T+128 s
+22:49:18.425 stabilisation done at T+161 s - starting 3 x 60 s windows (mixer open: True)
+22:50:23.336 window 1 finished
+22:51:28.137 window 2 finished
+22:52:32.952 window 3 finished
+22:52:55.711 ALL DONE

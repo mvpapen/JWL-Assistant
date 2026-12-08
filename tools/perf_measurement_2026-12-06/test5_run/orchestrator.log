@@ -1,0 +1,17 @@
+23:01:13.903 TEST 5 ORCHESTRATOR START dryRun=False RunDir=C:\Users\mvpap\.copilot\session-state\71c9160f-f99e-40d6-b3d8-448b8546c211\files\test5_run
+23:01:13.966 pre-state: stored '1276x730x333333' (mtime 22:46:37); OBS output 1276x730 @ 30/1; VC On=True
+23:01:13.972 waiting for the JWL Assistant window...
+23:03:56.040 app window found: PID 57368 (powershell) started 23:03:51
+23:03:59.430 app log: camera preview started at 23:03:59
+23:03:59.869 at preview start: VC On=False; stored '1916x1096x333333' (mtime 23:03:18); OBS output 1276x730; mismatch=True
+23:03:59.933 twin started PID 60244
+23:04:33.786 Virtual Camera turned ON (OBS log) at 23:04:23.815
+23:07:01.944 BEFORE window starts at T+158 s; twin receives 1916x1096@30.0 I420; OBS output 1276x730 @ 30/1; mixer open: True
+23:08:08.681 window 'before' 23:07:01 -> 23:08:08
+23:08:08.685 writing reconnect flag (twin: Stop -> new Media -> Play)
+23:08:10.336 reconnect ack: begin=23:08:08.877 done=23:08:10.246 stopMs=117 playCallMs=0 firstPictureAfterPlayMs=1248 track=1276x730@30.0 state=Playing
+23:08:10.354 new format 1276x730@30.0 vs OBS output 1276x730 @ 30/1: match=True
+23:08:40.364 AFTER window starts 30 s after the reconnect finished
+23:09:46.230 window 'after' 23:08:40 -> 23:09:46
+23:10:52.660 window 'after2' 23:09:46 -> 23:10:52
+23:11:15.410 ALL DONE

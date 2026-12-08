@@ -1,0 +1,400 @@
+23:28:09.721 [events] recorder started
+23:28:09.778 [obs] now following OBS log 2026-12-06 21-54-26.txt from byte 33598
+23:28:09.805 [obs] obs64 process running = True
+23:28:09.814 [file] obs-virtualcam.txt = 1276x730x333333 (mtime 23:04:23)
+23:28:11.387 [app] [23:28:10] Zoom participant not found (no_window)
+23:28:21.315 [app] [23:28:20] Zoom participant not found (no_window)
+23:28:26.025 [app] [23:28:25] Zoom participant not found (no_window)
+23:28:35.947 [app] [23:28:35] Zoom participant not found (no_window)
+23:28:46.370 [app] [23:28:45] Zoom participant not found (no_window)
+23:28:56.289 [app] [23:28:55] Zoom participant not found (no_window)
+23:29:00.987 [app] [23:29:00] Zoom participant not found (no_window)
+23:29:11.420 [app] [23:29:10] Zoom participant not found (no_window)
+23:29:16.126 [app] [23:29:15] Zoom participant not found (no_window)
+23:29:21.364 [app] [23:29:20] Zoom participant not found (no_window)
+23:29:31.271 [app] [23:29:30] Zoom participant not found (no_window)
+23:29:34.413 [app] [23:29:34] Closing: confirmed - showing the close options
+23:29:35.989 [app] [23:29:35] Closing: option chosen = AssistantOnly
+23:29:35.994 [app] [23:29:35] Closing: OBS window brought back into view
+23:29:35.999 [app] [23:29:35] Closing: Zoom scanners stopped (26 ms)
+23:29:36.004 [app] [23:29:35] Closing: OnlyT window handled
+23:29:36.530 [app] [23:29:36] Disconnecting OBS before closing...
+23:29:36.535 [app] [23:29:36] OBS status: waiting…
+23:29:36.539 [app] [23:29:36] OBS status: waiting…
+23:29:36.543 [app] ===== Session ended 2026-12-06 23:29:36 =====
+23:29:47.471 [obs] 23:29:47.209: Virtual output stopping
+23:29:47.476 [obs] 23:29:47.214: Virtual output stopped
+23:29:47.480 [obs] 23:29:47.223: ==== Virtual Camera Stop ===========================================
+23:30:08.815 [app] ===== Session started 2026-12-06 23:30:08 =====
+23:30:09.354 [app] [23:30:09] Auto Frame: ROI restored X=238 Y=36 W=184 H=314
+23:30:09.360 [app] [23:30:09] OBS status: waiting…
+23:30:10.413 [app] [23:30:10] Ready (v7.0.23). Auto-reconnect enabled.
+23:30:10.417 [app] [23:30:10] Zoom status runspace: persistent STA runspace ready
+23:30:10.422 [app] [23:30:10] Zoom status monitoring started (polling every 5 s)
+23:30:10.948 [app] [23:30:10] UI stall: the app was busy and could not react for 1298 ms (clicks in this window are delayed)
+23:30:13.061 [app] [23:30:12] UI stall: the app was busy and could not react for 2141 ms (clicks in this window are delayed)
+23:30:13.067 [app] [23:30:13] Auto-connect: attempting connection...
+23:30:13.604 [app] [23:30:13] WPF shell preview: camera preview started using 'OBS Virtual Camera' (independent WindowsFormsHost instance)
+23:30:14.144 [app] [23:30:13] OBS: Connected with event subscriptions: 76 (Inputs + Outputs + Scenes)
+23:30:14.149 [app] [23:30:13] Virtual Camera status: OFF
+23:30:14.154 [app] [23:30:13] OBS status: online
+23:30:14.158 [app] [23:30:13] OBS status: online
+23:30:14.162 [app] [23:30:13] OBS: Auto-switched to 'Speaker'
+23:30:14.166 [app] [23:30:13] OBS status: auto-connected
+23:30:14.170 [app] [23:30:13] Auto-connect: SUCCESS!
+23:30:14.703 [app] [23:30:14] UI stall: the app was busy and could not react for 673 ms (clicks in this window are delayed)
+23:30:15.761 [app] [23:30:15] Zoom participant not found (no_window)
+23:30:15.765 [app] [23:30:15] Auto Frame: 'Speaker' live — controls shown (AF=False Speed=180)
+23:30:25.694 [app] [23:30:25] Zoom participant not found (no_window)
+23:30:29.867 [app] [23:30:29] Virtual Camera: Starting virtual camera...
+23:30:29.871 [app] [23:30:29] Virtual Camera: Start command sent
+23:30:29.883 [obs] 23:30:29.837: Virtual output started
+23:30:29.888 [obs] 23:30:29.844: ==== Virtual Camera Start ==========================================
+23:30:29.893 [obs] 23:30:29.844: Starting Virtual Camera output to Program
+23:30:29.907 [file] obs-virtualcam.txt = 1276x730x333333 (mtime 23:30:29)
+23:30:30.948 [app] [23:30:30] Virtual Camera: ON
+23:30:31.472 [app] [23:30:31] Auto Toggle: Stopping background music
+23:30:31.477 [app] [23:30:31] Auto Toggle: Music button disabled
+23:30:31.483 [app] [23:30:31] Auto Toggle: Virtual Camera already on, continuing
+23:30:31.487 [app] [23:30:31] Auto started (OCR → scenes)
+23:30:35.623 [app] [23:30:35] Zoom participant not found (no_window)
+23:30:45.536 [app] [23:30:45] Zoom participant not found (no_window)
+23:30:50.754 [app] [23:30:50] Zoom participant not found (no_window)
+23:30:55.979 [app] [23:30:55] Virtual Camera: Stopping virtual camera...
+23:30:55.984 [app] [23:30:55] Virtual Camera: Stop command sent
+23:30:55.989 [app] [23:30:55] Virtual Camera: OFF
+23:30:56.001 [obs] 23:30:55.607: Virtual output stopping
+23:30:56.007 [obs] 23:30:55.627: Virtual output stopped
+23:30:56.012 [obs] 23:30:55.627: ==== Virtual Camera Stop ===========================================
+23:31:00.705 [app] [23:31:00] Zoom participant not found (no_window)
+23:31:05.927 [app] [23:31:05] Zoom participant not found (no_window)
+23:31:11.669 [app] [23:31:11] Virtual Camera: Starting virtual camera...
+23:31:11.674 [app] [23:31:11] Virtual Camera: Start command sent
+23:31:11.684 [obs] 23:31:11.299: Virtual output started
+23:31:11.689 [obs] 23:31:11.303: ==== Virtual Camera Start ==========================================
+23:31:11.693 [obs] 23:31:11.303: Starting Virtual Camera output to Program
+23:31:11.707 [file] obs-virtualcam.txt = 1276x730x333333 (mtime 23:31:11)
+23:31:12.757 [app] [23:31:12] Virtual Camera: ON
+23:31:15.899 [app] [23:31:15] Zoom participant not found (no_window)
+23:31:20.613 [app] [23:31:20] Zoom participant not found (no_window)
+23:31:25.843 [app] [23:31:25] Zoom participant not found (no_window)
+23:31:30.543 [app] [23:31:30] Virtual Camera: Stopping virtual camera...
+23:31:30.548 [app] [23:31:30] Virtual Camera: Stop command sent
+23:31:30.558 [obs] 23:31:30.414: Virtual output stopping
+23:31:30.563 [obs] 23:31:30.433: Virtual output stopped
+23:31:30.567 [obs] 23:31:30.433: ==== Virtual Camera Stop ===========================================
+23:31:31.095 [app] [23:31:31] Virtual Camera: OFF
+23:31:35.799 [app] [23:31:35] Zoom participant not found (no_window)
+23:31:44.147 [obs] 23:31:43.836: video settings reset:
+23:31:44.152 [obs] 23:31:43.836: 	output resolution: 1916x1096
+23:31:44.157 [obs] 23:31:43.836: 	fps:               30/1
+23:31:45.725 [app] [23:31:45] Zoom participant not found (no_window)
+23:31:50.943 [app] [23:31:50] Zoom participant not found (no_window)
+23:31:55.662 [app] [23:31:55] Zoom participant not found (no_window)
+23:31:59.320 [app] [23:31:58] Virtual Camera: Starting virtual camera...
+23:31:59.325 [app] [23:31:58] Virtual Camera: Start command sent
+23:31:59.330 [app] [23:31:59] Virtual Camera: ON
+23:31:59.341 [obs] 23:31:58.887: Virtual output started
+23:31:59.347 [obs] 23:31:58.892: ==== Virtual Camera Start ==========================================
+23:31:59.353 [obs] 23:31:58.892: Starting Virtual Camera output to Program
+23:31:59.366 [file] obs-virtualcam.txt = 1916x1096x333333 (mtime 23:31:58)
+23:32:00.929 [app] [23:32:00] Zoom participant not found (no_window)
+23:32:01.983 [app] [23:32:01] WPF shell preview: camera format mismatch - receiving 1276x730 but the OBS Virtual Camera output is 1916x1096 (OBS size file written 23:31:58) - reconnecting the camera media on the same player (attempt 1 of 3)
+23:48:57.551 [obs] 23:48:57.274: Virtual output stopping
+23:48:57.552 [obs] 23:48:57.290: ==== Virtual Camera Stop ===========================================
+23:48:57.557 [obs] 23:48:57.290: Virtual output stopped
+23:49:09.015 [app] ===== Session started 2026-12-06 23:49:08 =====
+23:49:09.550 [app] [23:49:09] Auto Frame: ROI restored X=238 Y=36 W=184 H=314
+23:49:09.555 [app] [23:49:09] OBS status: waiting…
+23:49:10.612 [app] [23:49:10] Ready (v7.0.23). Auto-reconnect enabled.
+23:49:10.618 [app] [23:49:10] Zoom status runspace: persistent STA runspace ready
+23:49:10.623 [app] [23:49:10] Zoom status monitoring started (polling every 5 s)
+23:49:10.628 [app] [23:49:10] UI stall: the app was busy and could not react for 1316 ms (clicks in this window are delayed)
+23:49:12.745 [app] [23:49:12] UI stall: the app was busy and could not react for 2143 ms (clicks in this window are delayed)
+23:49:13.273 [app] [23:49:13] Auto-connect: attempting connection...
+23:49:13.818 [app] [23:49:13] WPF shell preview: camera preview started using 'OBS Virtual Camera' (independent WindowsFormsHost instance)
+23:49:14.359 [app] [23:49:13] OBS: Connected with event subscriptions: 76 (Inputs + Outputs + Scenes)
+23:49:14.365 [app] [23:49:13] Virtual Camera status: OFF
+23:49:14.370 [app] [23:49:13] OBS status: online
+23:49:14.375 [app] [23:49:13] OBS status: online
+23:49:14.379 [app] [23:49:13] OBS: Auto-switched to 'Speaker'
+23:49:14.384 [app] [23:49:13] OBS status: auto-connected
+23:49:14.388 [app] [23:49:13] Auto-connect: SUCCESS!
+23:49:14.930 [app] [23:49:14] UI stall: the app was busy and could not react for 706 ms (clicks in this window are delayed)
+23:49:15.987 [app] [23:49:15] Zoom participant not found (no_window)
+23:49:15.993 [app] [23:49:15] Auto Frame: 'Speaker' live — controls shown (AF=False Speed=180)
+23:49:25.868 [app] [23:49:25] Zoom participant not found (no_window)
+23:49:25.873 [app] [23:49:25] Virtual Camera: Starting virtual camera...
+23:49:25.879 [app] [23:49:25] Virtual Camera: Start command sent
+23:49:25.890 [obs] 23:49:25.750: Virtual output started
+23:49:25.895 [obs] 23:49:25.756: ==== Virtual Camera Start ==========================================
+23:49:25.900 [obs] 23:49:25.756: Starting Virtual Camera output to Program
+23:49:25.916 [file] obs-virtualcam.txt = 1916x1096x333333 (mtime 23:49:25)
+23:49:26.440 [app] [23:49:26] Virtual Camera: ON
+23:49:26.968 [app] [23:49:26] Auto Toggle: Stopping background music
+23:49:26.974 [app] [23:49:26] Auto Toggle: Music button disabled
+23:49:26.980 [app] [23:49:26] Auto Toggle: Virtual Camera already on, continuing
+23:49:26.985 [app] [23:49:26] Auto started (OCR → scenes)
+23:49:35.857 [app] [23:49:35] Zoom participant not found (no_window)
+23:49:38.995 [app] [23:49:38] Auto Toggle: Music button re-enabled
+23:49:40.571 [app] [23:49:40] Zoom participant not found (no_window)
+23:49:45.795 [app] [23:49:45] Zoom participant not found (no_window)
+23:49:55.710 [app] [23:49:55] Zoom participant not found (no_window)
+23:50:00.930 [app] [23:50:00] Zoom participant not found (no_window)
+23:50:10.821 [app] [23:50:10] Zoom participant not found (no_window)
+23:50:13.435 [app] [23:50:13] Virtual Camera: Stopping virtual camera...
+23:50:13.440 [app] [23:50:13] Virtual Camera: Stop command sent
+23:50:13.453 [obs] 23:50:13.423: Virtual output stopping
+23:50:13.459 [obs] 23:50:13.433: Virtual output stopped
+23:50:13.464 [obs] 23:50:13.437: ==== Virtual Camera Stop ===========================================
+23:50:15.039 [app] [23:50:14] Virtual Camera: OFF
+23:50:17.138 [app] [23:50:16] Virtual Camera: Starting virtual camera...
+23:50:17.144 [app] [23:50:16] Virtual Camera: Start command sent
+23:50:17.149 [app] [23:50:17] Virtual Camera: ON
+23:50:17.162 [obs] 23:50:16.825: Virtual output started
+23:50:17.167 [obs] 23:50:16.829: ==== Virtual Camera Start ==========================================
+23:50:17.172 [obs] 23:50:16.829: Starting Virtual Camera output to Program
+23:50:17.186 [file] obs-virtualcam.txt = 1916x1096x333333 (mtime 23:50:16)
+23:50:20.822 [app] [23:50:20] Zoom participant not found (no_window)
+23:50:22.396 [app] [23:50:21] Virtual Camera: Stopping virtual camera...
+23:50:22.401 [app] [23:50:21] Virtual Camera: Stop command sent
+23:50:22.413 [obs] 23:50:21.883: Virtual output stopping
+23:50:22.419 [obs] 23:50:21.901: Virtual output stopped
+23:50:22.424 [obs] 23:50:21.901: ==== Virtual Camera Stop ===========================================
+23:50:24.000 [app] [23:50:23] Virtual Camera: OFF
+23:50:25.574 [app] [23:50:25] Zoom participant not found (no_window)
+23:50:36.007 [app] [23:50:35] Zoom participant not found (no_window)
+23:50:45.898 [app] [23:50:45] Zoom participant not found (no_window)
+23:50:46.431 [obs] 23:50:45.971: video settings reset:
+23:50:46.436 [obs] 23:50:45.971: 	output resolution: 1276x730
+23:50:46.441 [obs] 23:50:45.971: 	fps:               30/1
+23:50:50.086 [app] [23:50:49] Virtual Camera: Starting virtual camera...
+23:50:50.091 [app] [23:50:49] Virtual Camera: Start command sent
+23:50:50.102 [obs] 23:50:49.770: Virtual output started
+23:50:50.107 [obs] 23:50:49.775: ==== Virtual Camera Start ==========================================
+23:50:50.112 [obs] 23:50:49.775: Starting Virtual Camera output to Program
+23:50:50.125 [file] obs-virtualcam.txt = 1276x730x333333 (mtime 23:50:49)
+23:50:50.653 [app] [23:50:50] Zoom participant not found (no_window)
+23:50:51.187 [app] [23:50:51] Virtual Camera: ON
+23:50:53.802 [app] [23:50:53] WPF shell preview: camera format mismatch - receiving 1916x1096 but the OBS Virtual Camera output is 1276x730 (OBS size file written 23:50:49) - reconnecting the camera media on the same player (attempt 1 of 2)
+23:50:55.899 [app] [23:50:55] Zoom participant not found (no_window)
+23:51:02.174 [app] [23:51:01] WPF shell preview: camera format now 1276x730 = OBS output - reconnect OK after 1 attempt(s)
+23:51:05.839 [app] [23:51:05] Zoom participant not found (no_window)
+23:51:15.743 [app] [23:51:15] Zoom participant not found (no_window)
+23:51:25.653 [app] [23:51:25] Zoom participant not found (no_window)
+23:51:35.581 [app] [23:51:35] Zoom participant not found (no_window)
+23:51:46.017 [app] [23:51:45] Zoom participant not found (no_window)
+23:51:55.924 [app] [23:51:55] Zoom participant not found (no_window)
+23:52:05.813 [app] [23:52:05] Zoom participant not found (no_window)
+23:52:15.718 [app] [23:52:15] Zoom participant not found (no_window)
+23:52:20.933 [app] [23:52:20] Zoom participant not found (no_window)
+23:52:25.624 [app] [23:52:25] Zoom participant not found (no_window)
+23:52:30.840 [app] [23:52:30] Zoom participant not found (no_window)
+23:52:33.455 [app] [23:52:33] Auto Toggle: Music button disabled
+23:52:33.460 [app] [23:52:33] Auto Toggle: Virtual Camera already on, continuing
+23:52:33.465 [app] [23:52:33] Auto started (OCR → scenes)
+23:52:36.073 [app] [23:52:35] Zoom participant not found (no_window)
+23:52:45.990 [app] [23:52:45] Zoom participant not found (no_window)
+23:52:45.994 [app] [23:52:45] Virtual Camera: Stopping virtual camera...
+23:52:45.999 [app] [23:52:45] Virtual Camera: Stop command sent
+23:52:46.004 [app] [23:52:45] Virtual Camera: OFF
+23:52:46.016 [obs] 23:52:45.628: Virtual output stopping
+23:52:46.022 [obs] 23:52:45.656: Virtual output stopped
+23:52:46.027 [obs] 23:52:45.656: ==== Virtual Camera Stop ===========================================
+23:52:55.922 [app] [23:52:55] Zoom participant not found (no_window)
+23:53:02.696 [obs] 23:53:02.392: video settings reset:
+23:53:02.701 [obs] 23:53:02.392: 	output resolution: 1916x1096
+23:53:02.706 [obs] 23:53:02.392: 	fps:               30/1
+23:53:05.831 [app] [23:53:05] Zoom participant not found (no_window)
+23:53:06.368 [file] obs-virtualcam.txt = 1916x1096x333333 (mtime 23:53:06)
+23:53:06.886 [app] [23:53:06] Virtual Camera: Starting virtual camera...
+23:53:06.891 [app] [23:53:06] Virtual Camera: Start command sent
+23:53:06.902 [obs] 23:53:06.366: Virtual output started
+23:53:06.907 [obs] 23:53:06.369: ==== Virtual Camera Start ==========================================
+23:53:06.911 [obs] 23:53:06.370: Starting Virtual Camera output to Program
+23:53:07.437 [app] [23:53:07] Virtual Camera: ON
+23:53:12.137 [app] [23:53:11] WPF shell preview: camera format mismatch - receiving 1276x730 but the OBS Virtual Camera output is 1916x1096 (OBS size file written 23:53:06) - reconnecting the camera media on the same player (attempt 1 of 2)
+23:53:15.805 [app] [23:53:15] Zoom participant not found (no_window)
+23:53:19.985 [app] [23:53:19] WPF shell preview: camera format now 1916x1096 = OBS output - reconnect OK after 1 attempt(s)
+23:53:21.045 [app] [23:53:20] Zoom participant not found (no_window)
+23:53:25.750 [app] [23:53:25] Zoom participant not found (no_window)
+23:53:35.659 [app] [23:53:35] Zoom participant not found (no_window)
+23:53:40.885 [app] [23:53:40] Zoom participant not found (no_window)
+23:53:50.814 [app] [23:53:50] Zoom participant not found (no_window)
+23:53:56.035 [app] [23:53:55] Zoom participant not found (no_window)
+23:54:05.940 [app] [23:54:05] Zoom participant not found (no_window)
+23:54:15.846 [app] [23:54:15] Zoom participant not found (no_window)
+23:54:25.744 [app] [23:54:25] Zoom participant not found (no_window)
+23:54:35.669 [app] [23:54:35] Zoom participant not found (no_window)
+23:54:42.971 [app] [23:54:42] PTZ: OBS_KEY_UP
+23:54:43.507 [app] [23:54:43] PTZ: OBS_KEY_UP
+23:54:44.042 [app] [23:54:43] PTZ: OBS_KEY_UP
+23:54:44.577 [app] [23:54:44] PTZ: OBS_KEY_UP
+23:54:44.583 [app] [23:54:44] PTZ: OBS_KEY_UP
+23:54:45.632 [app] [23:54:45] Zoom participant not found (no_window)
+23:54:45.637 [app] [23:54:45] PTZ: OBS_KEY_DOWN
+23:54:46.167 [app] [23:54:45] PTZ: OBS_KEY_DOWN
+23:54:46.172 [app] [23:54:46] PTZ: OBS_KEY_DOWN
+23:54:47.226 [app] [23:54:47] PTZ: OBS_KEY_LEFT
+23:54:47.761 [app] [23:54:47] PTZ: OBS_KEY_LEFT
+23:54:48.819 [app] [23:54:48] PTZ: OBS_KEY_RIGHT
+23:54:49.877 [app] [23:54:49] PTZ: OBS_KEY_RIGHT
+23:54:50.935 [app] [23:54:50] Zoom participant not found (no_window)
+23:54:51.469 [app] [23:54:51] PTZ: OBS_KEY_LEFT
+23:54:57.729 [app] [23:54:57] Auto Frame: ENABLED — click inside green ROI to centre camera
+23:54:59.307 [app] [23:54:58] Auto Frame: DISABLED
+23:55:00.887 [app] [23:55:00] Zoom participant not found (no_window)
+23:55:10.814 [app] [23:55:10] Zoom participant not found (no_window)
+23:55:16.032 [app] [23:55:15] Zoom participant not found (no_window)
+23:55:20.736 [app] [23:55:20] Zoom participant not found (no_window)
+23:55:30.641 [app] [23:55:30] Zoom participant not found (no_window)
+23:55:35.864 [app] [23:55:35] Zoom participant not found (no_window)
+23:55:45.780 [app] [23:55:45] Zoom participant not found (no_window)
+23:55:55.697 [app] [23:55:55] Zoom participant not found (no_window)
+23:56:05.598 [app] [23:56:05] Zoom participant not found (no_window)
+23:56:16.036 [app] [23:56:15] Zoom participant not found (no_window)
+23:56:25.935 [app] [23:56:25] Zoom participant not found (no_window)
+23:56:27.509 [obs] 23:56:27.377: ==== Shutting down ==================================================
+23:56:27.515 [obs] 23:56:27.377: Virtual output stopping
+23:56:27.521 [obs] 23:56:27.382: Virtual output stopped
+23:56:27.528 [obs] 23:56:27.410: ==== Virtual Camera Stop ===========================================
+23:56:28.059 [obs] 23:56:27.620: [obs-websocket] [obs_module_unload] Shutting down...
+23:56:28.594 [app] [23:56:28] OBS status: waiting…
+23:56:28.599 [app] [23:56:28] OBS status: waiting…
+23:56:32.771 [obs] 23:56:32.623: [obs-websocket] [obs_module_unload] Finished shutting down.
+23:56:33.297 [obs] obs64 process running = False
+23:56:33.815 [app] [23:56:33] OBS: Scene change FAILED 'Speaker' : OBS request skipped (OBS is not responding): SetCurrentProgramScene
+23:56:33.820 [app] [23:56:33] UI stall: the app was busy and could not react for 5136 ms (clicks in this window are delayed)
+23:56:33.825 [app] [23:56:33] Zoom participant not found (no_window)
+23:56:33.830 [app] [23:56:33] Auto Frame: scene '' — controls hidden (AF was False, will restore on return)
+23:56:35.405 [app] [23:56:34] OBS: Scene change FAILED 'Speaker' : OBS request skipped (OBS is not responding): SetCurrentProgramScene
+23:56:35.942 [app] [23:56:35] OBS: started C:\Program Files\obs-studio\bin\64bit\obs64.exe
+23:56:35.949 [obs] now following OBS log 2026-12-06 23-56-35.txt from byte 0
+23:56:35.972 [obs] obs64 process running = True
+23:56:36.493 [app] [23:56:36] OBS: Scene change FAILED 'Speaker' : OBS request skipped (OBS is not responding): SetCurrentProgramScene
+23:56:36.499 [app] [23:56:36] Auto-connect: attempting connection...
+23:56:36.511 [obs] 23:56:36.178: video settings reset:
+23:56:36.516 [obs] 23:56:36.178: 	output resolution: 1916x1096
+23:56:36.521 [obs] 23:56:36.178: 	fps:               30/1
+23:56:37.051 [app] [23:56:36] Connect-Obs error: Connect timed out or failed to ws://127.0.0.1:4456/
+23:56:37.057 [app] [23:56:36] OBS status: connect failed
+23:56:37.062 [app] [23:56:36] OBS status: waiting…
+23:56:37.067 [app] [23:56:36] Auto-connect: Connect-Obs returned false
+23:56:37.603 [app] [23:56:37] OBS: Scene change FAILED 'Speaker' : Send failed (SetCurrentProgramScene)
+23:56:38.659 [app] [23:56:38] OBS: Connected with event subscriptions: 76 (Inputs + Outputs + Scenes)
+23:56:38.664 [app] [23:56:38] Virtual Camera status: OFF
+23:56:38.669 [app] [23:56:38] OBS status: online
+23:56:38.674 [app] [23:56:38] OBS status: online
+23:56:38.679 [app] [23:56:38] OBS: Auto-switched to 'Speaker'
+23:56:38.683 [app] [23:56:38] OBS status: auto-connected
+23:56:38.688 [app] [23:56:38] Auto-connect: SUCCESS!
+23:56:40.267 [app] [23:56:40] Auto Frame: 'Speaker' live — controls shown (AF=False Speed=180)
+23:56:40.801 [app] [23:56:40] Zoom participant not found (no_window)
+23:56:41.336 [app] [23:56:41] Virtual Camera: Starting virtual camera...
+23:56:41.341 [app] [23:56:41] Virtual Camera: Start command sent
+23:56:41.352 [obs] 23:56:41.272: Virtual output started
+23:56:41.357 [obs] 23:56:41.277: ==== Virtual Camera Start ==========================================
+23:56:41.362 [obs] 23:56:41.277: Starting Virtual Camera output to Program
+23:56:41.376 [file] obs-virtualcam.txt = 1916x1096x333333 (mtime 23:56:41)
+23:56:42.946 [app] [23:56:42] Virtual Camera: ON
+23:56:50.781 [app] [23:56:50] Zoom participant not found (no_window)
+23:57:00.686 [app] [23:57:00] Zoom participant not found (no_window)
+23:57:10.581 [app] [23:57:10] Zoom participant not found (no_window)
+23:57:15.801 [app] [23:57:15] Zoom participant not found (no_window)
+23:57:25.734 [app] [23:57:25] Zoom participant not found (no_window)
+23:57:30.956 [app] [23:57:30] Zoom participant not found (no_window)
+23:57:35.660 [app] [23:57:35] Zoom participant not found (no_window)
+23:57:46.096 [app] [23:57:45] Zoom participant not found (no_window)
+23:57:55.984 [app] [23:57:55] Zoom participant not found (no_window)
+23:58:05.901 [app] [23:58:05] Zoom participant not found (no_window)
+23:58:11.126 [app] [23:58:10] Zoom participant not found (no_window)
+23:58:13.745 [app] [23:58:13] Closing: confirmed - showing the close options
+23:58:15.324 [app] [23:58:14] Closing: option chosen = AssistantOnly
+23:58:17.424 [app] [23:58:17] Closing: OBS window brought back into view
+23:58:17.430 [app] [23:58:17] Closing: Zoom scanners stopped (13 ms)
+23:58:17.436 [app] [23:58:17] Closing: OnlyT window handled
+23:58:17.975 [app] [23:58:17] Disconnecting OBS before closing...
+23:58:17.980 [app] [23:58:17] OBS status: waiting…
+23:58:17.984 [app] [23:58:17] OBS status: waiting…
+23:58:17.989 [app] ===== Session ended 2026-12-06 23:58:17 =====
+23:58:29.468 [app] ===== Session started 2026-12-06 23:58:29 =====
+23:58:30.004 [app] [23:58:29] Auto Frame: ROI restored X=238 Y=36 W=184 H=314
+23:58:30.010 [app] [23:58:29] OBS status: waiting…
+23:58:31.067 [app] [23:58:30] Ready (v7.0.23). Auto-reconnect enabled.
+23:58:31.073 [app] [23:58:30] Zoom status runspace: persistent STA runspace ready
+23:58:31.079 [app] [23:58:30] Zoom status monitoring started (polling every 5 s)
+23:58:31.085 [app] [23:58:30] UI stall: the app was busy and could not react for 1320 ms (clicks in this window are delayed)
+23:58:33.197 [app] [23:58:33] UI stall: the app was busy and could not react for 2227 ms (clicks in this window are delayed)
+23:58:33.737 [app] [23:58:33] Auto-connect: attempting connection...
+23:58:34.281 [app] [23:58:34] WPF shell preview: camera preview started using 'OBS Virtual Camera' (independent WindowsFormsHost instance)
+23:58:34.808 [app] [23:58:34] OBS: Connected with event subscriptions: 76 (Inputs + Outputs + Scenes)
+23:58:34.814 [app] [23:58:34] Virtual Camera status: ON
+23:58:34.818 [app] [23:58:34] OBS status: online
+23:58:34.824 [app] [23:58:34] OBS status: online
+23:58:34.829 [app] [23:58:34] OBS: Auto-switched to 'Speaker'
+23:58:34.833 [app] [23:58:34] OBS status: auto-connected
+23:58:34.839 [app] [23:58:34] Auto-connect: SUCCESS!
+23:58:35.372 [app] [23:58:34] UI stall: the app was busy and could not react for 677 ms (clicks in this window are delayed)
+23:58:35.898 [app] [23:58:35] Zoom participant not found (no_window)
+23:58:36.425 [app] [23:58:36] Auto Frame: 'Speaker' live — controls shown (AF=False Speed=180)
+23:58:46.274 [app] [23:58:45] Zoom participant not found (no_window)
+23:58:50.953 [app] [23:58:50] Zoom participant not found (no_window)
+23:59:01.334 [app] [23:59:00] Zoom participant not found (no_window)
+23:59:05.956 [app] [23:59:05] Zoom participant not found (no_window)
+23:59:11.129 [app] [23:59:11] Zoom participant not found (no_window)
+23:59:20.977 [app] [23:59:20] Zoom participant not found (no_window)
+23:59:31.291 [app] [23:59:30] Zoom participant not found (no_window)
+23:59:41.144 [app] [23:59:40] Zoom participant not found (no_window)
+23:59:45.808 [app] [23:59:45] Closing: confirmed - showing the close options
+23:59:46.337 [app] [23:59:45] Zoom participant not found (no_window)
+23:59:47.902 [app] [23:59:47] Closing: option chosen = AssistantOnly
+23:59:49.981 [app] [23:59:49] Closing: OBS window brought back into view
+23:59:49.987 [app] [23:59:49] Closing: Zoom scanners stopped (13 ms)
+23:59:49.992 [app] [23:59:49] Closing: OnlyT window handled
+23:59:50.519 [app] [23:59:50] Disconnecting OBS before closing...
+23:59:50.524 [app] [23:59:50] OBS status: waiting…
+23:59:50.529 [app] [23:59:50] OBS status: waiting…
+23:59:50.533 [app] ===== Session ended 2026-12-06 23:59:50 =====
+23:59:54.192 [obs] 23:59:54.011: Virtual output stopping
+23:59:54.197 [obs] 23:59:54.035: ==== Virtual Camera Stop ===========================================
+23:59:54.202 [obs] 23:59:54.036: Virtual output stopped
+00:00:11.349 [obs] 00:00:11.170: video settings reset:
+00:00:11.354 [obs] 00:00:11.170: 	output resolution: 1276x730
+00:00:11.359 [obs] 00:00:11.170: 	fps:               30/1
+00:00:42.023 [app] ===== Session started 2026-12-07 00:00:41 =====
+00:00:42.560 [app] [00:00:42] Auto Frame: ROI restored X=238 Y=36 W=184 H=314
+00:00:42.564 [app] [00:00:42] OBS status: waiting…
+00:00:43.624 [app] [00:00:43] Ready (v7.0.23). Auto-reconnect enabled.
+00:00:43.629 [app] [00:00:43] Zoom status runspace: persistent STA runspace ready
+00:00:43.633 [app] [00:00:43] Zoom status monitoring started (polling every 5 s)
+00:00:43.639 [app] [00:00:43] UI stall: the app was busy and could not react for 1328 ms (clicks in this window are delayed)
+00:00:45.765 [app] [00:00:45] UI stall: the app was busy and could not react for 2144 ms (clicks in this window are delayed)
+00:00:46.294 [app] [00:00:46] Auto-connect: attempting connection...
+00:00:46.839 [app] [00:00:46] WPF shell preview: camera preview started using 'OBS Virtual Camera' (independent WindowsFormsHost instance)
+00:00:47.381 [app] [00:00:46] OBS: Connected with event subscriptions: 76 (Inputs + Outputs + Scenes)
+00:00:47.386 [app] [00:00:46] Virtual Camera status: OFF
+00:00:47.391 [app] [00:00:46] OBS status: online
+00:00:47.396 [app] [00:00:46] OBS status: online
+00:00:47.401 [app] [00:00:46] OBS: Auto-switched to 'Speaker'
+00:00:47.405 [app] [00:00:46] OBS status: auto-connected
+00:00:47.410 [app] [00:00:46] Auto-connect: SUCCESS!
+00:00:47.937 [app] [00:00:47] UI stall: the app was busy and could not react for 731 ms (clicks in this window are delayed)
+00:00:48.984 [app] [00:00:48] Zoom participant not found (no_window)
+00:00:48.989 [app] [00:00:48] Auto Frame: 'Speaker' live — controls shown (AF=False Speed=180)
+00:00:52.117 [app] [00:00:51] Virtual Camera: Starting virtual camera...
+00:00:52.122 [app] [00:00:51] Virtual Camera: Start command sent
+00:00:52.135 [obs] 00:00:51.685: Virtual output started
+00:00:52.142 [obs] 00:00:51.687: ==== Virtual Camera Start ==========================================
+00:00:52.147 [obs] 00:00:51.687: Starting Virtual Camera output to Program
+00:00:52.162 [file] obs-virtualcam.txt = 1276x730x333333 (mtime 00:00:51)
+00:00:53.213 [app] [00:00:53] Virtual Camera: ON
+00:00:58.911 [app] [00:00:58] Zoom participant not found (no_window)
+00:00:58.917 [app] [00:00:58] WPF shell preview: camera format mismatch - receiving 1916x1096 but the OBS Virtual Camera output is 1276x730 (OBS size file written 00:00:51) - reconnecting the camera media on the same player (attempt 1 of 2)
+00:01:02.056 [app] [00:01:01] Auto Toggle: Stopping background music
+00:01:02.056 [app] [00:01:01] Auto Toggle: Music button disabled
+00:01:02.060 [app] [00:01:01] Auto Toggle: Virtual Camera already on, continuing
+00:01:02.065 [app] [00:01:01] Auto started (OCR → scenes)
+00:01:06.743 [app] [00:01:06] WPF shell preview: camera format now 1276x730 = OBS output - reconnect OK after 1 attempt(s)
+00:01:08.847 [app] [00:01:08] Zoom participant not found (no_window)
+00:01:13.556 [app] [00:01:13] Zoom participant not found (no_window)
+00:01:18.773 [app] [00:01:18] Zoom participant not found (no_window)

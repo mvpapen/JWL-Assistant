@@ -1,0 +1,16 @@
+process CPU over 30 s: 2 % of one core
+
+Thread CpuPct Name StartIn
+------ ------ ---- -------
+ 54452   1.80      clr.dll
+
+
+--- CPU by start module:
+
+StartModule Threads CpuPct
+----------- ------- ------
+clr.dll           1   1.80
+
+
+
+WINDOW 23:33:06.525 -> 23:33:40.144 pid=58508

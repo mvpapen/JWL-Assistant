@@ -1,0 +1,14 @@
+
+   L  T    W   H Title
+   -  -    -   - -----
+4456 46  572  36 
+4423 83  667  60 JWL+OBS Assistant overlay
+4414 45  684 729  
+3392 45 1016 729 XR Mixer Panel  
+4414 45  702 727 JWL Assistant v7.0.23
+   0  0    0   0 
+
+
+capturing window at 4414,45 size 684x729
+mean per-pixel colour change between two captures 0.7 s apart (preview area): 6.44  (0 = identical picture; camera noise normally gives a small non-zero value)
+

@@ -1,0 +1,13 @@
+{
+  "Started": "2026-12-06T22:01:03",
+  "AppPid": 43836,
+  "PreviewStartedAt": "22:03:03",
+  "VcOnAtPreviewStart": false,
+  "ShadowPid": 59228,
+  "ShadowStartedAt": "22:03:04.368",
+  "VcOnAt": "22:03:43.987",
+  "ShadowStoppedAt": "22:05:51.683",
+  "MainStartedAt": "22:06:25.070",
+  "MixerPanelOpen": true,
+  "Finished": "2026-12-06T22:10:01"
+}

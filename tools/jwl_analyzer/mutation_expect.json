@@ -1,0 +1,1083 @@
+{
+ "extractor: `AddScript($var)` no longer traced": {
+  "tests": [
+   "test_runspace_blocks_are_grouped_by_receiver_and_traced",
+   "test_sleeps_in_runspace_blocks_are_background_not_ui_blocking",
+   "test_add_type_kinds_and_compile_tiers"
+  ]
+ },
+ "extractor: every AddScript gets its own runspace group": {
+  "tests": [
+   "test_runspace_blocks_are_grouped_by_receiver_and_traced",
+   "test_runspace_local_function_is_visible_only_inside_its_runspace"
+  ]
+ },
+ "extractor: wrapper functions not detected": {
+  "tests": [
+   "test_runspace_blocks_are_grouped_by_receiver_and_traced",
+   "test_sleeps_in_runspace_blocks_are_background_not_ui_blocking"
+  ]
+ },
+ "extractor: positional Add-Type treated as unknown": {
+  "tests": [
+   "test_add_type_kinds_and_compile_tiers"
+  ]
+ },
+ "extractor: call conditionality flag always 0": {
+  "tests": [
+   "test_startup_closure_distinguishes_conditional_calls"
+  ]
+ },
+ "extractor: function body hash constant": {
+  "tests": [
+   "test_duplicate_function_verdicts"
+  ]
+ },
+ "context: runspace-local functions visible everywhere": {
+  "tests": [
+   "test_runspace_local_function_is_visible_only_inside_its_runspace",
+   "test_session_function_called_from_runspace_is_reported_not_an_edge"
+  ]
+ },
+ "context: guarded fallback never recognised": {
+  "tests": [
+   "test_duplicate_function_verdicts",
+   "test_guarded_fallback_never_replaces_primary"
+  ]
+ },
+ "context: runspace variable refs counted as shared state": {
+  "tests": [
+   "test_runspace_variables_are_not_shared_session_state"
+  ]
+ },
+ "context: area inference accepts any share": {
+  "tests": [
+   "test_area_inference_requires_clear_dominance"
+  ]
+ },
+ "context: area inference needs only one reference": {
+  "tests": [
+   "test_area_inference_requires_clear_dominance"
+  ]
+ },
+ "graph: deferred calls counted as immediate": {
+  "tests": [
+   "test_immediate_and_deferred_edges_are_separated"
+  ]
+ },
+ "graph: runspace calls become host dependencies": {
+  "tests": [
+   "test_runspace_local_function_is_visible_only_inside_its_runspace"
+  ]
+ },
+ "graph: shadowed definitions reported as dead": {
+  "tests": [
+   "test_dead_code_ignores_shadowed_and_runspace_local"
+  ]
+ },
+ "JWL003: used-between check disabled": {
+  "tests": [
+   "test_duplicate_function_verdicts"
+  ]
+ },
+ "JWL003: identical bodies reported as different": {
+  "tests": [
+   "test_duplicate_function_verdicts"
+  ]
+ },
+ "JWL004: runspace sleeps treated as UI-thread": {
+  "tests": [
+   "test_sleeps_in_runspace_blocks_are_background_not_ui_blocking"
+  ]
+ },
+ "perf: type-exists guards count as real conditions": {
+  "tests": [
+   "test_add_type_kinds_and_compile_tiers"
+  ]
+ },
+ "perf: catch fallback not recognised": {
+  "tests": [
+   "test_add_type_kinds_and_compile_tiers"
+  ]
+ },
+ "perf: code after the main loop counted as startup": {
+  "tests": [
+   "test_add_type_kinds_and_compile_tiers"
+  ]
+ },
+ "perf: positional compiles ignored": {
+  "tests": [
+   "test_add_type_kinds_and_compile_tiers"
+  ]
+ },
+ "extractor: no call is ever attributed to a try": {
+  "tests": [
+   "test_empty_catch_is_classified_not_blanket_error",
+   "test_jwl001_classification_and_confidence",
+   "test_unclassified_findings_name_what_was_not_recognised",
+   "test_unknown_in_a_helper_is_not_downgraded_by_a_comment_or_type",
+   "test_name_only_action_is_never_high",
+   "test_jwl010_confidence",
+   "test_logged_failures_say_visibility_is_unverified",
+   "test_review_separates_confirmed_from_unconfirmed_highs",
+   "test_review_keeps_every_unclassified_catch_visible",
+   "test_function_failure_mode",
+   "test_empty_catch_classification"
+  ]
+ },
+ "extractor: try/finally with no catch counted as protection": {
+  "tests": [
+   "test_pester_suite_passes"
+  ]
+ },
+ "extractor: handler scriptblock does not stop the try search": {
+  "tests": [
+   "test_obs_request_failure_handling"
+  ]
+ },
+ "extractor: a typed catch is treated as catching everything": {
+  "tests": [
+   "test_try_disposition",
+   "test_function_failure_mode"
+  ]
+ },
+ "extractor: calls in catch blocks not flagged": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_empty_catch_classification",
+   "test_logger_and_error_handling_calls_do_not_count_as_effects"
+  ]
+ },
+ "extractor: rethrow not recognised as in-catch": {
+  "tests": [
+   "test_pester_suite_passes"
+  ]
+ },
+ "extractor: empty @() return not seen as a default value": {
+  "tests": [
+   "test_catch_kind",
+   "test_function_failure_mode",
+   "test_default_value_catches_are_reported_as_jwl002",
+   "test_obs_request_failure_handling"
+  ]
+ },
+ "extractor: catch rethrow not recorded": {
+  "tests": [
+   "test_catch_kind",
+   "test_try_disposition"
+  ]
+ },
+ "extractor: whole-body try never recognised": {
+  "tests": [
+   "test_catch_kind",
+   "test_function_failure_mode"
+  ]
+ },
+ "extractor: property assignments not counted": {
+  "tests": [
+   "test_empty_catch_classification"
+  ]
+ },
+ "catch_kind: logger calls not recognised": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_jwl010_confidence",
+   "test_logged_failures_say_visibility_is_unverified",
+   "test_catch_kind",
+   "test_try_disposition",
+   "test_function_failure_mode",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence",
+   "test_obs_request_failure_handling",
+   "test_failure_is_traced_through_callers"
+  ]
+ },
+ "try_disposition: typed-only catch counted as handling everything": {
+  "tests": [
+   "test_try_disposition",
+   "test_function_failure_mode"
+  ]
+ },
+ "try_disposition: a catch that logs is not 'logged'": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_jwl010_confidence",
+   "test_logged_failures_say_visibility_is_unverified",
+   "test_try_disposition",
+   "test_function_failure_mode",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence",
+   "test_obs_request_failure_handling",
+   "test_failure_is_traced_through_callers"
+  ]
+ },
+ "try_disposition: rethrow not recognised": {
+  "tests": [
+   "test_try_disposition"
+  ]
+ },
+ "failure modes: exceptions do not propagate through callers": {
+  "tests": [
+   "test_function_failure_mode"
+  ]
+ },
+ "failure modes: whole-body test ignores the single-statement rule": {
+  "tests": [
+   "test_function_failure_mode"
+  ]
+ },
+ "failure modes: a logging whole-body catch reported as swallowing": {
+  "tests": [
+   "test_function_failure_mode"
+  ]
+ },
+ "failure modes: origin mode ignores the enclosing try": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_logged_failures_say_visibility_is_unverified",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "effects: logger calls count as effects (Log writes a file)": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_logger_and_error_handling_calls_do_not_count_as_effects"
+  ]
+ },
+ "effects: calls inside catch blocks count as the callee's effect": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_logger_and_error_handling_calls_do_not_count_as_effects"
+  ]
+ },
+ "effects: SendKeys counted as a network send": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_sendkeys_is_input_not_network"
+  ]
+ },
+ "effects: read-style callees counted as actions": {
+  "tests": [
+   "test_empty_catch_classification"
+  ]
+ },
+ "category: request/response probe not recognised": {
+  "tests": [
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "category: send inside a find-style function not a probe": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "category: UI Automation reads not recognised": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "category: helper-only try reported as pure-expression": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_unclassified_findings_name_what_was_not_recognised",
+   "test_unknown_in_a_helper_is_not_downgraded_by_a_comment_or_type",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "category: unrecognised member calls reported as pure-expression": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "severity: mixer action downgraded": {
+  "tests": [
+   "test_empty_catch_classification"
+  ]
+ },
+ "severity: obs live-output downgraded": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_empty_catch_classification",
+   "test_default_value_catches_are_reported_as_jwl002"
+  ]
+ },
+ "downgrade: callee that logs no longer makes the catch redundant": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_logged_failures_say_visibility_is_unverified",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "downgrade: documented catch not lowered": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "downgrade: typed catch not lowered": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "downgrade: name-only action not marked": {
+  "tests": [
+   "test_empty_catch_classification"
+  ]
+ },
+ "escalation: batch of silent actions not escalated": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence",
+   "test_escalation_changes_severity_only_with_stated_evidence"
+  ]
+ },
+ "escalation: exit-path function not escalated": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_exit_path_function_is_escalated"
+  ]
+ },
+ "config: request tier for persistent OBS settings removed": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_obs_request_failure_handling"
+  ]
+ },
+ "config: dynamic Stop member not treated as an action": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_jwl010_confidence",
+   "test_review_separates_confirmed_from_unconfirmed_highs",
+   "test_obs_request_failure_handling"
+  ]
+ },
+ "JWL002: default-value catches not reported": {
+  "tests": [
+   "test_default_value_catches_are_reported_as_jwl002"
+  ]
+ },
+ "JWL010: failure not traced through callers": {
+  "tests": [
+   "test_obs_request_failure_handling",
+   "test_failure_is_traced_through_callers"
+  ]
+ },
+ "JWL010: handler escape not recognised": {
+  "tests": [
+   "test_obs_request_failure_handling",
+   "test_failure_is_traced_through_callers"
+  ]
+ },
+ "JWL010: logged requests not downgraded to info": {
+  "tests": [
+   "test_jwl010_confidence",
+   "test_obs_request_failure_handling"
+  ]
+ },
+ "JWL010: exit path not escalated": {
+  "tests": [
+   "test_obs_request_failure_handling",
+   "test_escalation_changes_severity_only_with_stated_evidence"
+  ]
+ },
+ "JWL010: batch of OBS actions not escalated": {
+  "tests": [
+   "test_escalation_changes_severity_only_with_stated_evidence"
+  ]
+ },
+ "01 variables: `mutate` access counted as an assignment": {
+  "tests": [
+   "TestStructure::test_variable_access_kinds"
+  ]
+ },
+ "02 extractor: Register-ObjectEvent handlers not recorded": {
+  "tests": [
+   "TestStructure::test_handlers_and_runspaces"
+  ]
+ },
+ "03a complexity: if/switch clauses count as one decision": {
+  "tests": [
+   "TestStructure::test_complexity_and_nesting"
+  ]
+ },
+ "03b complexity: -and/-or not counted": {
+  "tests": [
+   "TestStructure::test_complexity_and_nesting"
+  ]
+ },
+ "04 loop detection: nothing is marked as inside a loop": {
+  "tests": [
+   "TestPerformanceRules::test_jwl103_gdi_objects",
+   "TestPerformanceRules::test_jwl105_waits_and_web_calls",
+   "TestPerformanceRules::test_jwl004_sleep_severity_by_context_and_duration",
+   "TestStructure::test_loop_flag_on_calls"
+  ]
+ },
+ "05a cycles: only components larger than 5 reported": {
+  "tests": [
+   "TestStructure::test_cycle_detected"
+  ]
+ },
+ "05b cycles: back-edges ignored": {
+  "tests": [
+   "TestStructure::test_cycle_detected"
+  ]
+ },
+ "06a area matrix: same-area calls counted as dependencies": {
+  "tests": [
+   "TestStructure::test_area_matrix"
+  ]
+ },
+ "06b area matrix: call counts always 1": {
+  "tests": [
+   "TestStructure::test_area_matrix"
+  ]
+ },
+ "07 refactor: outbound dependencies dropped": {
+  "tests": [
+   "TestStructure::test_module_report_boundary"
+  ]
+ },
+ "08a refactor: 'written on both sides' never reported": {
+  "tests": [
+   "TestStructure::test_module_report_boundary"
+  ]
+ },
+ "08b refactor: written-outside and written-inside swapped": {
+  "tests": [
+   "TestStructure::test_module_report_boundary"
+  ]
+ },
+ "09 refactor: every handler listed as the module's": {
+  "tests": [
+   "TestStructure::test_module_report_boundary"
+  ]
+ },
+ "10a compat: -AsHashtable not detected": {
+  "tests": [
+   "TestCompatRuntime::test_each_pwsh7_only_construct_is_flagged_once"
+  ]
+ },
+ "10b compat: -AsByteStream not detected": {
+  "tests": [
+   "TestCompatRuntime::test_each_pwsh7_only_construct_is_flagged_once"
+  ]
+ },
+ "10c compat: Test-Json not detected": {
+  "tests": [
+   "TestCompatRuntime::test_each_pwsh7_only_construct_is_flagged_once"
+  ]
+ },
+ "10d compat: utf8NoBOM encoding not detected": {
+  "tests": [
+   "TestCompatRuntime::test_each_pwsh7_only_construct_is_flagged_once"
+  ]
+ },
+ "11a reliability: a comment in the catch no longer lowers severity": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "11b reliability: a typed catch no longer lowers severity": {
+  "tests": [
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence"
+  ]
+ },
+ "12 JWL102: repeated reads always low": {
+  "tests": [
+   "TestPerformanceRules::test_jwl102_repeated_reads"
+  ]
+ },
+ "13 JWL103: leaking Paint brushes not high": {
+  "tests": [
+   "TestPerformanceRules::test_jwl103_gdi_objects"
+  ]
+ },
+ "14 JWL104: unguarded compile not medium": {
+  "tests": [
+   "TestPerformanceRules::test_jwl104_runtime_compilation"
+  ]
+ },
+ "15a JWL105: waits in loops not medium": {
+  "tests": [
+   "TestPerformanceRules::test_jwl105_waits_and_web_calls"
+  ]
+ },
+ "15b JWL105: web calls in UI handlers not medium": {
+  "tests": [
+   "TestPerformanceRules::test_jwl105_waits_and_web_calls"
+  ]
+ },
+ "16 tick reachability: depth limit removed": {
+  "tests": [
+   "TestPerformanceRules::test_jwl101_tick_reachability_and_depth"
+  ]
+ },
+ "17 dead code: textual mentions ignored": {
+  "tests": [
+   "TestStructure::test_dead_code_confidence"
+  ]
+ },
+ "18 areas: function patterns must match at the start of the name": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_name_only_action_is_never_high",
+   "test_review_keeps_every_unclassified_catch_visible",
+   "test_empty_catch_classification",
+   "test_finding_states_its_evidence",
+   "TestStructure::test_area_matrix",
+   "TestStructure::test_module_report_boundary",
+   "TestAreaPatterns::test_hand_raise_names_still_classify"
+  ]
+ },
+ "19 report: empty-function guard removed": {
+  "tests": [
+   "TestCompat51::test_cli_compat51_reports_high_findings",
+   "TestCli::test_empty_script_produces_a_report"
+  ]
+ },
+ "20a extractor cache: key ignores the script content": {
+  "tests": [
+   "TestExtract::test_cache_hit_and_miss",
+   "TestExtract::test_cache_key_depends_on_content_mode_host_and_extractor"
+  ]
+ },
+ "20b extractor cache: key ignores the extractor version": {
+  "tests": [
+   "TestExtract::test_cache_key_depends_on_content_mode_host_and_extractor"
+  ]
+ },
+ "20c extractor cache: key ignores parse-only vs full": {
+  "tests": [
+   "TestExtract::test_cache_key_depends_on_content_mode_host_and_extractor"
+  ]
+ },
+ "20d extractor cache: key ignores the host": {
+  "tests": [
+   "TestExtract::test_cache_key_depends_on_content_mode_host_and_extractor"
+  ]
+ },
+ "cli: existing analysis is overwritten without --overwrite": {
+  "tests": [
+   "TestCli::test_existing_analysis_is_not_overwritten_without_flag"
+  ]
+ },
+ "cli: --strict does not exit 3": {
+  "tests": [
+   "TestCli::test_parse_errors_warn_and_strict_exits_3"
+  ]
+ },
+ "cli: unknown rule ids accepted": {
+  "tests": [
+   "TestCli::test_unknown_rule_id_is_an_error"
+  ]
+ },
+ "cli: parse-error warning not printed": {
+  "tests": [
+   "TestCli::test_parse_errors_warn_and_strict_exits_3"
+  ]
+ },
+ "cli: --fail-on ignored": {
+  "tests": [
+   "TestCli::test_fail_on"
+  ]
+ },
+ "safety: output next to the script allowed": {
+  "tests": [
+   "test_output_directory_cannot_be_the_targets_directory",
+   "TestCli::test_output_beside_the_script_is_refused"
+  ]
+ },
+ "extract: missing host not reported clearly": {
+  "tests": [
+   "TestExtract::test_missing_host"
+  ]
+ },
+ "extract: timeout not reported clearly": {
+  "tests": [
+   "TestExtract::test_timeout"
+  ]
+ },
+ "extract: corrupt cache entry crashes": {
+  "tests": [
+   "TestExtract::test_corrupt_cache_entry_is_regenerated"
+  ]
+ },
+ "extract: explicit --pwsh path not validated": {
+  "tests": [
+   "TestExtract::test_find_pwsh_explicit_path_and_missing"
+  ]
+ },
+ "compare: findings on one line collide": {
+  "tests": [
+   "TestCompare::test_findings_sharing_a_line_are_compared_individually"
+  ]
+ },
+ "compare: severity changes not detected": {
+  "tests": [
+   "TestCompare::test_counts_and_per_finding_diff",
+   "TestCompare::test_findings_sharing_a_line_are_compared_individually"
+  ]
+ },
+ "compare: member names truncated at trailing digits": {
+  "tests": [
+   "TestCompare::test_module_compare"
+  ]
+ },
+ "compare: area moves not reported": {
+  "tests": [
+   "TestCompare::test_area_moves_and_model_facts"
+  ]
+ },
+ "report: parse-error banner removed": {
+  "tests": [
+   "TestCli::test_parse_errors_warn_and_strict_exits_3"
+  ]
+ },
+ "graph: Invoke-Expression not counted as dynamic": {
+  "tests": [
+   "TestUnusualConstructs::test_invoke_expression_counts_as_dynamic"
+  ]
+ },
+ "areas.toml: Hand matches Handle/Handler again": {
+  "tests": [
+   "TestAreaPatterns::test_window_handle_and_handler_names_are_not_hand_alert"
+  ]
+ },
+ "extractor: memberCalls omitted": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_unclassified_findings_name_what_was_not_recognised",
+   "test_member_calls_are_extracted_for_every_member"
+  ]
+ },
+ "extractor: memberCalls not de-duplicated": {
+  "tests": [
+   "test_pester_suite_passes"
+  ]
+ },
+ "extractor: memberCalls include Add_ registrations": {
+  "tests": [
+   "test_pester_suite_passes"
+  ]
+ },
+ "extractor: memberCalls never marked as inside a catch": {
+  "tests": [
+   "test_pester_suite_passes"
+  ]
+ },
+ "extractor: schema number not bumped": {
+  "tests": [
+   "test_pester_suite_passes"
+  ]
+ },
+ "reliability: helper unknown calls not propagated": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_unclassified_findings_name_what_was_not_recognised",
+   "test_unknown_in_a_helper_is_not_downgraded_by_a_comment_or_type"
+  ]
+ },
+ "reliability: unknown propagation limited to 0 hops": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "reliability: unknown propagation unlimited": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "reliability: unknown members in helpers ignored": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_unclassified_findings_name_what_was_not_recognised"
+  ]
+ },
+ "reliability: unknown calls in catch blocks counted": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "reliability: unknown commands in helpers ignored": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_unclassified_findings_name_what_was_not_recognised",
+   "test_unknown_in_a_helper_is_not_downgraded_by_a_comment_or_type"
+  ]
+ },
+ "reliability: confirmed action reported as name-only never": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_review_keeps_every_unclassified_catch_visible"
+  ]
+ },
+ "reliability: dynamic OBS request reported as confirmed": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_review_separates_confirmed_from_unconfirmed_highs"
+  ]
+ },
+ "reliability: heuristics reported as confirmed": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "reliability: unclassified not reported as uncertain": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "vocabulary: file writes not recognised": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_review_keeps_every_unclassified_catch_visible"
+  ]
+ },
+ "vocabulary: file reads not recognised": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "vocabulary: path helpers not benign": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "vocabulary: pure lookups not benign": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "vocabulary: pure_lookup list ignored by the loader": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "vocabulary: I/O member (Flush) treated as harmless": {
+  "tests": [
+   "test_jwl001_classification_and_confidence"
+  ]
+ },
+ "JWL001: operator-visibility caveat dropped": {
+  "tests": [
+   "test_logged_failures_say_visibility_is_unverified"
+  ]
+ },
+ "JWL001: confidence not recorded": {
+  "tests": [
+   "test_jwl001_classification_and_confidence",
+   "test_review_separates_confirmed_from_unconfirmed_highs",
+   "test_review_keeps_every_unclassified_catch_visible"
+  ]
+ },
+ "JWL010: operator-visibility caveat dropped": {
+  "tests": [
+   "test_logged_failures_say_visibility_is_unverified"
+  ]
+ },
+ "JWL010: dynamic request reported as confirmed": {
+  "tests": [
+   "test_jwl010_confidence",
+   "test_review_separates_confirmed_from_unconfirmed_highs"
+  ]
+ },
+ "JWL010: depth-limited trace reported as confirmed": {
+  "tests": [
+   "test_jwl010_confidence",
+   "test_review_separates_confirmed_from_unconfirmed_highs"
+  ]
+ },
+ "JWL010: unrecognised handling reported as confirmed": {
+  "tests": [
+   "test_jwl010_confidence"
+  ]
+ },
+ "review: unclassified catches not listed for investigation": {
+  "tests": [
+   "test_review_keeps_every_unclassified_catch_visible"
+  ]
+ },
+ "review: name-only / inferred findings not listed": {
+  "tests": [
+   "test_review_keeps_every_unclassified_catch_visible"
+  ]
+ },
+ "review: unconfirmed highs counted as confirmed": {
+  "tests": [
+   "test_review_separates_confirmed_from_unconfirmed_highs"
+  ]
+ },
+ "review: other rules mixed into the reliability review": {
+  "tests": [
+   "test_review_ignores_other_rules"
+  ]
+ },
+ "report: confidence section removed": {
+  "tests": [
+   "test_json_and_report_expose_the_review"
+  ]
+ },
+ "membership: one boundary mention makes a function core": {
+  "tests": [
+   "TestMembershipIsEvidence::test_one_boundary_mention_in_an_unrelated_function_is_incidental"
+  ]
+ },
+ "membership: endpoint-setting (config) counted as transport": {
+  "tests": [
+   "TestMembershipIsEvidence::test_name_match_plus_a_call_or_settings_or_state_is_support",
+   "TestMembershipIsEvidence::test_config_reference_alone_is_not_transport"
+  ]
+ },
+ "membership: name-only functions promoted to support": {
+  "tests": [
+   "TestMembershipIsEvidence::test_a_matching_name_without_evidence_is_not_membership"
+  ]
+ },
+ "membership: functions only called by the component not pulled in": {
+  "tests": [
+   "TestMembershipIsEvidence::test_a_function_not_named_for_the_component_joins_when_only_it_calls_it",
+   "TestVariableOwnership::test_home_follows_the_writers_not_the_readers",
+   "TestVariableOwnership::test_groups_for_the_xr_component",
+   "TestVariableOwnership::test_top_level_initialisation_does_not_make_main_an_owner",
+   "TestHandlersAndTimers::test_a_helper_only_called_by_a_member_handler_joins_after_the_handler_does",
+   "TestPlanInputs::test_movability_grades",
+   "TestPlanInputs::test_consumers_outside_and_shared_utilities"
+  ]
+ },
+ "membership: second by-callers pass after handler assignment removed": {
+  "tests": [
+   "TestHandlersAndTimers::test_a_helper_only_called_by_a_member_handler_joins_after_the_handler_does",
+   "TestPlanInputs::test_consumers_outside_and_shared_utilities"
+  ]
+ },
+ "membership: component settings not counted as evidence": {
+  "tests": [
+   "TestMembershipIsEvidence::test_name_match_plus_a_call_or_settings_or_state_is_support"
+  ]
+ },
+ "membership: hubs count as 'inside' the component": {
+  "tests": [
+   "TestHandlersAndTimers::test_a_unit_that_is_core_for_two_components_does_not_pull_in_its_helper"
+  ]
+ },
+ "settings: other sections' keys attributed to this component": {
+  "tests": [
+   "TestVariableOwnership::test_settings_keys_are_attributed_by_section"
+  ]
+ },
+ "variables: top-level initialisation makes main an owner": {
+  "tests": [
+   "TestVariableOwnership::test_home_follows_the_writers_not_the_readers",
+   "TestVariableOwnership::test_groups_for_the_xr_component",
+   "TestVariableOwnership::test_top_level_initialisation_does_not_make_main_an_owner",
+   "TestDependencies::test_zoom_reading_xr_state_is_a_dependency",
+   "TestPlanInputs::test_top_level_touchpoints",
+   "TestPlanInputs::test_movability_grades",
+   "TestReportAndCli::test_render_all_contents"
+  ]
+ },
+ "variables: infrastructure treated as component-owned": {
+  "tests": [
+   "TestVariableOwnership::test_a_variable_written_by_a_component_and_by_ordinary_code_is_infrastructure"
+  ]
+ },
+ "variables: component state used outside not separated from private": {
+  "tests": [
+   "TestVariableOwnership::test_groups_for_the_xr_component"
+  ]
+ },
+ "variables: top-level initialisation lines not recorded": {
+  "tests": [
+   "TestVariableOwnership::test_top_level_initialisation_does_not_make_main_an_owner"
+  ]
+ },
+ "handlers: every handler assigned to its top component": {
+  "tests": [
+   "TestVariableOwnership::test_groups_for_the_xr_component",
+   "TestDependencies::test_obs_pushes_into_xr_with_a_call",
+   "TestDependencies::test_independent_pairs_are_reported_independent",
+   "TestHandlersAndTimers::test_one_sided_top_level_handlers_join_their_component",
+   "TestHandlersAndTimers::test_orchestration_and_bridge_handlers_stay_in_main",
+   "TestHandlersAndTimers::test_obs_to_xr_calls_are_exact_or_adjacent",
+   "TestMixerBoundary::test_send_xrosc_callers_and_addresses",
+   "TestPlanInputs::test_interface_lists_functions_called_from_outside",
+   "TestPlanInputs::test_consumers_outside_and_shared_utilities",
+   "TestRegions::test_code_inside_large_units_counts_only_this_components_lines",
+   "TestReportAndCli::test_render_all_contents"
+  ]
+ },
+ "handlers: orchestrating handlers assigned to a component": {
+  "tests": [
+   "TestHandlersAndTimers::test_one_sided_top_level_handlers_join_their_component",
+   "TestHandlersAndTimers::test_a_big_one_sided_handler_that_orchestrates_other_features_stays_in_main",
+   "TestRegions::test_code_inside_large_units_counts_only_this_components_lines"
+  ]
+ },
+ "handlers: touches-only-one rule changed to any share": {
+  "tests": [
+   "TestDependencies::test_obs_pushes_into_xr_with_a_call",
+   "TestDependencies::test_independent_pairs_are_reported_independent",
+   "TestHandlersAndTimers::test_one_sided_top_level_handlers_join_their_component",
+   "TestHandlersAndTimers::test_orchestration_and_bridge_handlers_stay_in_main",
+   "TestMixerBoundary::test_send_xrosc_callers_and_addresses",
+   "TestPlanInputs::test_interface_lists_functions_called_from_outside",
+   "TestRegions::test_code_inside_large_units_counts_only_this_components_lines",
+   "TestReportAndCli::test_render_all_contents"
+  ]
+ },
+ "edges: infrastructure variables create dependencies": {
+  "tests": [
+   "TestVariableOwnership::test_a_variable_written_by_a_component_and_by_ordinary_code_is_infrastructure",
+   "TestDependencies::test_infrastructure_creates_no_edge"
+  ]
+ },
+ "independence: dependencies never reported": {
+  "tests": [
+   "TestDependencies::test_zoom_reading_xr_state_is_a_dependency"
+  ]
+ },
+ "independence: bridge needs only XR": {
+  "tests": [
+   "TestDependencies::test_units_that_use_both_xr_and_zoom_are_bridges"
+  ]
+ },
+ "OBS-to-XR: adjacent calls not detected": {
+  "tests": [
+   "TestHandlersAndTimers::test_obs_to_xr_calls_are_exact_or_adjacent"
+  ]
+ },
+ "consumers: every consumer reported as serving only the component": {
+  "tests": [
+   "TestPlanInputs::test_consumers_outside_and_shared_utilities"
+  ]
+ },
+ "timers: a reused local name is shared between functions": {
+  "tests": [
+   "TestHandlersAndTimers::test_a_reused_local_timer_name_is_scoped_to_its_function"
+  ]
+ },
+ "timers: operations of a reused local name not scoped": {
+  "tests": [
+   "TestHandlersAndTimers::test_a_reused_local_timer_name_is_scoped_to_its_function"
+  ]
+ },
+ "mixer: OSC addresses not extracted": {
+  "tests": [
+   "TestMixerBoundary::test_send_xrosc_callers_and_addresses"
+  ]
+ },
+ "shutdown: timers named for the component not recognised": {
+  "tests": [
+   "TestPlanInputs::test_shutdown_records_calls_and_stops_in_the_closing_handler"
+  ]
+ },
+ "load: separate definition blocks merged": {
+  "tests": [
+   "TestPlanInputs::test_load_blocks_split_around_unrelated_code"
+  ]
+ },
+ "scope: duplicate definition listed once per definition": {
+  "tests": [
+   "TestPlanInputs::test_scope_risks"
+  ]
+ },
+ "order: every function placed at level 0": {
+  "tests": [
+   "TestPlanInputs::test_extraction_order_puts_leaves_first"
+  ]
+ },
+ "movability: shared infrastructure not graded B": {
+  "tests": [
+   "TestPlanInputs::test_movability_grades"
+  ]
+ },
+ "interface: callers outside not listed": {
+  "tests": [
+   "TestPlanInputs::test_interface_lists_functions_called_from_outside"
+  ]
+ },
+ "spec: OSC address evidence removed": {
+  "tests": [
+   "TestMembershipIsEvidence::test_boundary_code_makes_a_function_core",
+   "TestVariableOwnership::test_home_follows_the_writers_not_the_readers",
+   "TestVariableOwnership::test_groups_for_the_xr_component",
+   "TestVariableOwnership::test_top_level_initialisation_does_not_make_main_an_owner",
+   "TestHandlersAndTimers::test_a_unit_that_is_core_for_two_components_does_not_pull_in_its_helper",
+   "TestPlanInputs::test_shutdown_records_calls_and_stops_in_the_closing_handler",
+   "TestPlanInputs::test_interface_lists_functions_called_from_outside",
+   "TestPlanInputs::test_movability_grades",
+   "TestPlanInputs::test_consumers_outside_and_shared_utilities",
+   "TestRegions::test_code_inside_large_units_counts_only_this_components_lines"
+  ]
+ },
+ "spec: Zoom window evidence removed": {
+  "tests": [
+   "TestMembershipIsEvidence::test_one_boundary_mention_in_an_unrelated_function_is_incidental",
+   "TestHandlersAndTimers::test_a_unit_that_is_core_for_two_components_does_not_pull_in_its_helper"
+  ]
+ },
+ "spec: XR mention pattern becomes case-insensitive": {
+  "tests": [
+   "TestSpecs::test_mention_patterns_are_case_sensitive"
+  ]
+ },
+ "cli: existing architecture analysis overwritten": {
+  "tests": [
+   "TestReportAndCli::test_cli_refuses_to_overwrite_and_to_write_beside_the_script"
+  ]
+ },
+ "report: regression-test section renamed": {
+  "tests": [
+   "TestReportAndCli::test_render_all_contents"
+  ]
+ },
+ "report: Zoom-to-XR dependency missing from the diagram": {
+  "tests": [
+   "TestReportAndCli::test_render_all_contents"
+  ]
+ },
+ "regions: other components' lines counted in a large unit": {
+  "tests": [
+   "TestRegions::test_code_inside_large_units_counts_only_this_components_lines"
+  ]
+ },
+ "report: bridging units drawn as one repeated node id": {
+  "tests": [
+   "TestReportAndCli::test_render_all_contents"
+  ]
+ },
+ "variables: original spelling not recovered": {
+  "tests": [
+   "TestVariableOwnership::test_a_variable_written_by_a_component_and_by_ordinary_code_is_infrastructure",
+   "TestVariableOwnership::test_groups_for_the_xr_component",
+   "TestVariableOwnership::test_ui_elements_are_found_by_name_and_by_how_they_are_created",
+   "TestVariableOwnership::test_display_names_use_the_spelling_in_the_script",
+   "TestVariableOwnership::test_top_level_initialisation_does_not_make_main_an_owner",
+   "TestDependencies::test_zoom_reading_xr_state_is_a_dependency",
+   "TestReportAndCli::test_render_all_contents"
+  ]
+ },
+ "ui: controls found only by name, not by creation": {
+  "tests": [
+   "TestVariableOwnership::test_ui_elements_are_found_by_name_and_by_how_they_are_created"
+  ]
+ },
+ "ui: timers counted as controls": {
+  "tests": [
+   "TestVariableOwnership::test_ui_elements_are_found_by_name_and_by_how_they_are_created"
+  ]
+ }
+}

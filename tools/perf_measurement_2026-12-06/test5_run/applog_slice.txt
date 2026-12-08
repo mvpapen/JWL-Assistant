@@ -1,0 +1,151 @@
+:01:14] Zoom participant not found (no_window)
+[23:01:19] Zoom participant not found (no_window)
+[23:01:29] Zoom participant not found (no_window)
+[23:01:39] Zoom participant not found (no_window)
+[23:01:44] Zoom participant not found (no_window)
+[23:01:54] Zoom participant not found (no_window)
+[23:01:59] Zoom participant not found (no_window)
+[23:02:04] Zoom participant not found (no_window)
+[23:02:14] Zoom participant not found (no_window)
+[23:02:19] Zoom participant not found (no_window)
+[23:02:24] Zoom participant not found (no_window)
+[23:02:34] Zoom participant not found (no_window)
+[23:02:36] Closing: confirmed - showing the close options
+[23:02:38] Closing: option chosen = AssistantOnly
+[23:02:38] Closing: OBS window brought back into view
+[23:02:38] Closing: Zoom scanners stopped (16 ms)
+[23:02:38] Cut hotkey unregistered: F1
+[23:02:38] Closing: OnlyT window handled
+[23:02:38] WPF shell position: saving X=3531.2 Y=36 W=547.2 H=583.2
+[23:02:38] Settings saved to: C:\Users\mvpap\AppData\Roaming\JWL-OBS-Assistant\settings.json
+[23:02:38] Zoom join settings in saved config: ID='420 461 5073', Name='Michel von Papen'
+[23:02:38] Settings saved to: C:\Users\mvpap\AppData\Roaming\JWL-OBS-Assistant\settings.json
+[23:02:38] Zoom join settings in saved config: ID='420 461 5073', Name='Michel von Papen'
+[23:02:38] Disconnecting OBS before closing...
+[23:02:38] OBS status: waiting…
+[23:02:38] OBS status: waiting…
+[23:02:38] Shutdown: cleanup finished in 213 ms
+===== Session ended 2026-12-06 23:02:38 =====
+
+===== Session started 2026-12-06 23:03:54 =====
+[23:03:54] Settings Load Debug: JoinMeetingID='420 461 5073'
+[23:03:54] Settings Load Debug: JoinDisplayName='Michel von Papen'
+[23:03:54] Settings loaded.
+[23:03:54] PSw34 helper: OK
+[23:03:54] Auto Frame: ROI restored X=238 Y=36 W=184 H=314
+[23:03:54] OBS status: waiting…
+[23:03:54] OnlyT: background monitor started
+[23:03:55] Auto-connect timer started (checks every 2 seconds)
+[23:03:55] LibVLC preload: loading engine in background...
+[23:03:55] Ready (v7.0.23). Auto-reconnect enabled.
+[23:03:55] Zoom status runspace: persistent STA runspace ready
+[23:03:55] Zoom status monitoring started (polling every 5 s)
+[23:03:55] Zoom Auto-Admit: loaded 3 known participant(s)
+[23:03:55] Zoom Auto-Admit: Waiting Room monitor started (polling every 3 s)
+[23:03:55] Auto Hand Alert: monitor started
+[23:03:55] UI stall: the app was busy and could not react for 1330 ms (clicks in this window are delayed)
+[23:03:55] Cut hotkey registered: F1 (VK=112)
+[23:03:56] LibVLC: loaded from cache
+[23:03:56] Music engine initialised using LibVLC (clean fade/stop, no noise)
+[23:03:56] Background music: auto-started.
+[23:03:56] Audio ducking timer started (XR mixer meters).
+[23:03:56] Zoom audio raise timer started.
+[23:03:56] Sent OSC test query (fader read)
+[23:03:56] Mixer size: opening at S scale 1 ; panel 1016 x 727 (main window scale 1, height 727, 100% height 727, own height 0)
+[23:03:57] WPF shell position: saved X=3531.2 Y=36 W=547.2 H=583.2 dpi=1.25 onScreen=True screens=\\.\DISPLAY1 {X=0,Y=0,Width=5120,Height=2100} | \\.\DISPLAY2 {X=5120,Y=-13,Width=1280,Height=720} | \\.\DISPLAY3 {X=-1920,Y=-11,Width=1920,Height=1080}
+[23:03:57] Mouse lock: ready, pointer locked to the main monitor, hotkey Ctrl+Alt+L registered
+[23:03:57] WPF shell position: after Show Left=3531.2 Top=36 restored=True
+[23:03:57] WPF shell preview: opened
+[23:03:57] New UI: active - classic window is hidden (Ctrl+Shift+O shows/hides it).
+[23:03:57] UI stall: the app was busy and could not react for 2117 ms (clicks in this window are delayed)
+[23:03:58] LibVLC preload: engine ready in background (Play will start instantly)
+[23:03:58] Auto Hand Alert: SLOW scanning (no live meeting - slow test scanning)
+[23:03:58] Next meeting: Fri 17:10:00
+[23:03:58] Auto-connect: attempting connection...
+[23:03:58] Mixer reconnected ✓ — syncing faders
+[23:03:58] Startup splash: first painted after 244 ms, closed after 5735 ms
+[23:03:58] Waiting Room scan: skipped (not started yet - waiting for lead-time or manual click)
+[23:03:59] WPF shell preview: camera preview started using 'OBS Virtual Camera' (independent WindowsFormsHost instance)
+[23:03:59] OBS: Connected with event subscriptions: 76 (Inputs + Outputs + Scenes)
+[23:03:59] Virtual Camera status: OFF
+[23:03:59] OBS status: online
+[23:03:59] OBS status: online
+[23:03:59] Using default SceneCam: 'Speaker'
+[23:03:59] OBS: Auto-switched to 'Speaker'
+[23:03:59] OBS status: auto-connected
+[23:03:59] Auto-connect: SUCCESS!
+[23:03:59] Checking for Auto Start scenes...
+[23:03:59] Auto Start triggered: Setting scene 'Speaker'
+[23:03:59] UI stall: the app was busy and could not react for 668 ms (clicks in this window are delayed)
+[23:04:00] Update check: dev build (v7.0.23, latest release v7.0.22)
+[23:04:01] Zoom participant not found (no_window)
+[23:04:01] Auto Frame: 'Speaker' live — controls shown (AF=False Speed=180)
+[23:04:01] OBS auto-hide: OBS was already open at the app start - window hidden (5 s after the app started)
+[23:04:04] OBS auto-minimize: OBS window minimized (5 s after the app saw OBS running)
+[23:04:07] [JWL] Startup OCR probe: display is ON (keyword=found)
+[23:04:10] Zoom participant not found (no_window)
+[23:04:12] [JWL] Fix-mode Auto Check: keyword FOUND | keyword='5:3' | OCR='5:3.'
+[23:04:15] Zoom participant not found (no_window)
+[23:04:20] Zoom participant not found (no_window)
+[23:04:23] Virtual Camera: Starting virtual camera...
+[23:04:23] Virtual Camera: Start command sent
+[23:04:24] Virtual Camera: ON
+[23:04:25] Auto Toggle: Stopping background music
+[23:04:25] Auto Toggle: Music button disabled
+[23:04:25] Auto Toggle: Virtual Camera already on, continuing
+[23:04:25] Auto started (OCR → scenes)
+[23:04:25] Zoom participant not found (no_window)
+[23:04:30] Zoom participant not found (no_window)
+[23:04:40] Zoom participant not found (no_window)
+[23:04:50] Zoom participant not found (no_window)
+[23:05:00] Zoom participant not found (no_window)
+[23:05:05] Zoom participant not found (no_window)
+[23:05:15] Zoom participant not found (no_window)
+[23:05:20] Zoom participant not found (no_window)
+[23:05:30] Zoom participant not found (no_window)
+[23:05:35] Zoom participant not found (no_window)
+[23:05:45] Zoom participant not found (no_window)
+[23:05:55] Zoom participant not found (no_window)
+[23:06:00] Zoom participant not found (no_window)
+[23:06:10] Zoom participant not found (no_window)
+[23:06:20] Zoom participant not found (no_window)
+[23:06:25] Zoom participant not found (no_window)
+[23:06:35] Zoom participant not found (no_window)
+[23:06:40] Zoom participant not found (no_window)
+[23:06:50] Zoom participant not found (no_window)
+[23:07:00] Zoom participant not found (no_window)
+[23:07:10] Zoom participant not found (no_window)
+[23:07:15] Zoom participant not found (no_window)
+[23:07:25] Zoom participant not found (no_window)
+[23:07:35] Zoom participant not found (no_window)
+[23:07:40] Zoom participant not found (no_window)
+[23:07:50] Zoom participant not found (no_window)
+[23:07:55] Zoom participant not found (no_window)
+[23:08:00] Zoom participant not found (no_window)
+[23:08:10] Zoom participant not found (no_window)
+[23:08:20] Zoom participant not found (no_window)
+[23:08:25] Zoom participant not found (no_window)
+[23:08:35] Zoom participant not found (no_window)
+[23:08:40] Zoom participant not found (no_window)
+[23:08:50] Zoom participant not found (no_window)
+[23:08:55] Zoom participant not found (no_window)
+[23:09:00] Zoom scan load (last 5 min): Zoom queried by no scan 96% / one scan 4% / two or more at once 0% | Status: 61 scans, avg 204ms, max 426ms, busy 4%
+[23:09:05] Zoom participant not found (no_window)
+[23:09:10] Zoom participant not found (no_window)
+[23:09:15] [JWL] Fix-mode Auto Check: keyword FOUND | keyword='5:3' | OCR='5:3.'
+[23:09:15] Zoom participant not found (no_window)
+[23:09:20] Zoom participant not found (no_window)
+[23:09:30] Zoom participant not found (no_window)
+[23:09:40] Zoom participant not found (no_window)
+[23:09:50] Zoom participant not found (no_window)
+[23:10:00] Zoom participant not found (no_window)
+[23:10:05] Zoom participant not found (no_window)
+[23:10:15] Zoom participant not found (no_window)
+[23:10:25] Zoom participant not found (no_window)
+[23:10:30] Zoom participant not found (no_window)
+[23:10:40] Zoom participant not found (no_window)
+[23:10:45] Zoom participant not found (no_window)
+[23:10:55] Zoom participant not found (no_window)
+[23:11:00] Zoom participant not found (no_window)
+[23:11:05] Zoom participant not found (no_window)
+

@@ -1,0 +1,25 @@
+process CPU over 30 s: 53.8 % of one core
+
+Thread CpuPct Name StartIn
+------ ------ ---- -------
+ 17384  42.00      clr.dll
+ 54468   1.70      clr.dll
+ 49052   0.90      wpfgfx_v0400.dll
+ 47884   0.50      clr.dll
+ 44068   0.40      clr.dll
+ 55684   0.40      msvcrt.dll
+ 62360   0.30      clr.dll
+ 51316   0.30      clr.dll
+
+
+--- CPU by start module:
+
+StartModule      Threads CpuPct
+-----------      ------- ------
+clr.dll                6  45.20
+wpfgfx_v0400.dll       1   0.90
+msvcrt.dll             1   0.40
+
+
+
+WINDOW 23:50:25.652 -> 23:50:59.416 pid=64356

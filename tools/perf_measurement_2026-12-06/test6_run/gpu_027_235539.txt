@@ -1,0 +1,6 @@
+app PID 64356: threads 157, working set 512 MB, private 576 MB at start
+app at end: threads 155, working set 524 MB, private 588 MB
+GPU utilization averaged over 30 s (percent of that engine; summed over the process's engine instances):
+  JWL Assistant (pwsh)  engine: 3d           0.53 %
+  OBS  engine: 3d                            1.62 %
+JWL Assistant: 3D engine 0.53 %, VideoDecode engine 0.00 %

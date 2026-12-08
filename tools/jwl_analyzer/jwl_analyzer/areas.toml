@@ -1,0 +1,112 @@
+# Functional areas used for dependency, shared-variable and refactoring-safety analysis.
+#
+# Functions are matched by the first area (top to bottom) whose `fn_patterns` match the function
+# name (case-sensitive regex). Variables are matched by `var_patterns` against the lower-cased
+# variable name. Functions that match nothing are inferred from the variables they use.
+# Edit freely: this file is the only place that encodes knowledge about JWL Assistant's layout.
+
+[[area]]
+name = "xr_mixer"
+description = "Behringer X-Air / XR mixer control and meters"
+fn_patterns = ['XAir', 'XR\d*', 'Xr[A-Z]', 'Mixer', 'Meter', 'KHSound', 'Osc[A-Z]', 'Decibels', 'LinearFader', 'AutoMode']
+var_patterns = ['xr', 'xair', 'mixer', 'meter']
+
+[[area]]
+name = "obs"
+description = "OBS Studio connection, scenes and recording"
+fn_patterns = ['Obs', 'Scene', 'Recording', 'Ftb', 'WsMessage', 'WsAuth', 'StudioMode', 'InputList', 'SourceScreenshot', 'ReqId']
+var_patterns = ['obs', 'pbobs', 'scene', 'recording', 'ftb']
+
+[[area]]
+name = "zoom"
+description = "Zoom automation, waiting room and attendance"
+fn_patterns = ['Zoom', 'WaitingRoom', 'Participant', 'Admit', 'Attendance', 'Polls']
+var_patterns = ['zoom', 'waiting', 'admit', 'attend', 'uiautoma', 'polls']
+
+[[area]]
+name = "hand_alert"
+description = "Raised-hand scanning and overlay alerts"
+fn_patterns = ['Hand(?!le)', 'Alert']
+var_patterns = ['hand(?!le)', 'alert']
+
+[[area]]
+name = "camera_af"
+description = "Cameras, PTZ, auto-framing and previews"
+fn_patterns = ['Camera', 'PTZ', 'Ptz', 'Vcam', 'Af[A-Z]', 'Af$', 'Preview', 'Roi', 'ROI', 'Autoframe', 'DirectShow', 'DShow']
+var_patterns = ['^(btn|lbl|chk|pb|pnl|txt|cmb|sb|chip)?(af|vcam|ptz|camera|ppreview|preview)']
+
+[[area]]
+name = "ocr"
+description = "Tesseract OCR"
+fn_patterns = ['Ocr', 'Tesseract']
+var_patterns = ['ocr', 'tesseract']
+
+[[area]]
+name = "music_media"
+description = "Music/media players, PiP, audio ducking"
+fn_patterns = ['Music', 'Player', 'Pip', 'Vlc', 'Media', 'Audio', 'Duck', 'Projector']
+var_patterns = ['music', 'player', 'pip', 'vlc', 'media', 'audio', 'duck']
+
+[[area]]
+name = "web_presenter"
+description = "Web presenter / WebView2 mirroring"
+fn_patterns = ['Presenter', 'WebView', 'Web[A-Z]']
+var_patterns = ['web', 'presenter']
+
+[[area]]
+name = "onlyt_onlym"
+description = "OnlyT / OnlyM companion apps and meeting timers"
+fn_patterns = ['OnlyT', 'OnlyM', 'Timer', 'Countdown']
+var_patterns = ['onlyt', 'onlym', 'countdown']
+
+[[area]]
+name = "jwl_app"
+description = "JW Library window automation"
+fn_patterns = ['Jwl', 'JwLibrary']
+var_patterns = ['jwl']
+
+[[area]]
+name = "startup_menu"
+description = "Startup menu, splash and progress"
+fn_patterns = ['StartMenu', 'Splash', 'Startup', 'CloseAllApps', 'CloseOptions']
+var_patterns = ['startmenu', 'splash', 'startup']
+
+[[area]]
+name = "help_update"
+description = "Help, bug report and update checks"
+fn_patterns = ['TagToVersion', 'IsNewerTag', 'ForAppUpdate', 'UpdateStatusLabel', 'UpdateBalloon', 'BugReport', 'HelpTopic', 'HelpImage']
+var_patterns = ['^lblupdat', 'update', 'bugreport']
+
+[[area]]
+name = "settings_config"
+description = "Settings dialog, configuration, theme, hotkeys"
+fn_patterns = ['Settings', 'Config', 'Cfg', 'Theme', 'Json', 'Hotkey', 'Registry']
+var_patterns = ['cfg', 'settings', 'config', 'theme', 'hotkey']
+
+[[area]]
+name = "meeting"
+description = "Meeting flow: reminders, auto-join, auto-start"
+fn_patterns = ['Meeting', 'Reminder', 'AutoJoin', 'AutoStart']
+var_patterns = ['meeting', 'reminder', 'autojoin', 'autostart']
+
+[[area]]
+name = "core_util"
+description = "Logging and tiny shared helpers"
+fn_patterns = ['^(Log|Pt|Sz|Rect)$', '^Write-(Log|Jwl)', 'Invoke-OnUI', 'FileLogging', 'LogFileDir', 'RootErrorMessage', '^Invoke-Bounded$', '^New-(Cts|ReqId)$', 'PerfProbe', '^Invoke-Prof$', 'RunspaceAsync', 'SettingSecret', '^New-Object$', 'TimeOfDay', 'DayIndex']
+var_patterns = ['^log', '^ps$', 'shutting']
+
+[[area]]
+name = "ui_helpers"
+description = "Dialogs, bitmaps, chips and small WinForms helpers"
+fn_patterns = ['Dialog', 'MessageBox', 'Bitmap', 'Chip', 'Anchor', 'Dpi', 'UIScale', 'DarkTitleBar', 'RoundedCorners', 'DoubleBuffer', 'MouseWheel', 'LabelText', 'CenteredHeader', 'OnScreenPoint', 'FormWithinScreen', 'UiPumped', 'AppCloseTick', 'AppBottomY', 'RunStateUI']
+var_patterns = []
+
+[[area]]
+name = "wpf_shell"
+description = "Generic WPF/WinForms shell, windows, popups, buttons"
+fn_patterns = ['Wpf', 'Shell', 'Legacy', 'Window', 'Popup', 'Panel', 'Button', 'Badge', 'Toggle', 'Menu', 'Tooltip']
+var_patterns = ['^form', '^tooltip', '^btn', '^lbl', '^chk', '^pnl', '^chip', '^sb']
+
+# Variable-name heuristic for "this variable is a UI control" (used by refactoring-safety reports).
+[ui_controls]
+var_pattern = '^(btn|lbl|chk|txt|cmb|pnl|pb|chip|sb|tip|tooltip|panel|form|menu|picture|cb|rb|num|trk|lst|grid|tab|ctx|mi|tsmi)[a-z0-9_]*$'

@@ -1,0 +1,1140 @@
+{
+ "events_total": 851171,
+ "event_types_top": [
+  [
+   "PerfInfo/SampleProf",
+   191217
+  ],
+  [
+   "Thread/SetName",
+   118901
+  ],
+  [
+   "{b3e675d7-2554-4f18-830b-2762732560de}/0",
+   104628
+  ],
+  [
+   "{b3e675d7-2554-4f18-830b-2762732560de}/38",
+   102220
+  ],
+  [
+   "{b3e675d7-2554-4f18-830b-2762732560de}/36",
+   81556
+  ],
+  [
+   "{b3e675d7-2554-4f18-830b-2762732560de}/40",
+   77986
+  ],
+  [
+   "Image/DCEnd",
+   26872
+  ],
+  [
+   "Image/DCStart",
+   26767
+  ]
+ ],
+ "app_samples": 25673,
+ "sample_interval_ms": 5.0,
+ "per_lp": [
+  {
+   "lp": 0,
+   "samples": 15207,
+   "busy_pct": 94.8,
+   "app_samples": 2443,
+   "app_share_of_lp_pct": 16.06,
+   "app_share_of_app_pct": 9.52
+  },
+  {
+   "lp": 1,
+   "samples": 27348,
+   "busy_pct": 95.8,
+   "app_samples": 8134,
+   "app_share_of_lp_pct": 29.74,
+   "app_share_of_app_pct": 31.68
+  },
+  {
+   "lp": 2,
+   "samples": 15339,
+   "busy_pct": 97.4,
+   "app_samples": 2880,
+   "app_share_of_lp_pct": 18.78,
+   "app_share_of_app_pct": 11.22
+  },
+  {
+   "lp": 3,
+   "samples": 13070,
+   "busy_pct": 97.2,
+   "app_samples": 2823,
+   "app_share_of_lp_pct": 21.6,
+   "app_share_of_app_pct": 11.0
+  },
+  {
+   "lp": 4,
+   "samples": 2855,
+   "busy_pct": 95.8,
+   "app_samples": 138,
+   "app_share_of_lp_pct": 4.83,
+   "app_share_of_app_pct": 0.54
+  },
+  {
+   "lp": 5,
+   "samples": 2344,
+   "busy_pct": 95.1,
+   "app_samples": 123,
+   "app_share_of_lp_pct": 5.25,
+   "app_share_of_app_pct": 0.48
+  },
+  {
+   "lp": 6,
+   "samples": 8129,
+   "busy_pct": 96.7,
+   "app_samples": 766,
+   "app_share_of_lp_pct": 9.42,
+   "app_share_of_app_pct": 2.98
+  },
+  {
+   "lp": 7,
+   "samples": 6508,
+   "busy_pct": 95.8,
+   "app_samples": 730,
+   "app_share_of_lp_pct": 11.22,
+   "app_share_of_app_pct": 2.84
+  },
+  {
+   "lp": 8,
+   "samples": 3986,
+   "busy_pct": 81.7,
+   "app_samples": 172,
+   "app_share_of_lp_pct": 4.32,
+   "app_share_of_app_pct": 0.67
+  },
+  {
+   "lp": 9,
+   "samples": 3423,
+   "busy_pct": 95.9,
+   "app_samples": 202,
+   "app_share_of_lp_pct": 5.9,
+   "app_share_of_app_pct": 0.79
+  },
+  {
+   "lp": 10,
+   "samples": 41823,
+   "busy_pct": 99.8,
+   "app_samples": 1438,
+   "app_share_of_lp_pct": 3.44,
+   "app_share_of_app_pct": 5.6
+  },
+  {
+   "lp": 11,
+   "samples": 5470,
+   "busy_pct": 98.3,
+   "app_samples": 1285,
+   "app_share_of_lp_pct": 23.49,
+   "app_share_of_app_pct": 5.01
+  },
+  {
+   "lp": 12,
+   "samples": 5741,
+   "busy_pct": 96.7,
+   "app_samples": 413,
+   "app_share_of_lp_pct": 7.19,
+   "app_share_of_app_pct": 1.61
+  },
+  {
+   "lp": 13,
+   "samples": 4721,
+   "busy_pct": 95.6,
+   "app_samples": 366,
+   "app_share_of_lp_pct": 7.75,
+   "app_share_of_app_pct": 1.43
+  },
+  {
+   "lp": 14,
+   "samples": 10726,
+   "busy_pct": 96.5,
+   "app_samples": 1509,
+   "app_share_of_lp_pct": 14.07,
+   "app_share_of_app_pct": 5.88
+  },
+  {
+   "lp": 15,
+   "samples": 9558,
+   "busy_pct": 96.4,
+   "app_samples": 1448,
+   "app_share_of_lp_pct": 15.15,
+   "app_share_of_app_pct": 5.64
+  },
+  {
+   "lp": 16,
+   "samples": 803,
+   "busy_pct": 91.9,
+   "app_samples": 43,
+   "app_share_of_lp_pct": 5.35,
+   "app_share_of_app_pct": 0.17
+  },
+  {
+   "lp": 17,
+   "samples": 730,
+   "busy_pct": 92.2,
+   "app_samples": 34,
+   "app_share_of_lp_pct": 4.66,
+   "app_share_of_app_pct": 0.13
+  },
+  {
+   "lp": 18,
+   "samples": 392,
+   "busy_pct": 88.3,
+   "app_samples": 13,
+   "app_share_of_lp_pct": 3.32,
+   "app_share_of_app_pct": 0.05
+  },
+  {
+   "lp": 19,
+   "samples": 333,
+   "busy_pct": 80.8,
+   "app_samples": 10,
+   "app_share_of_lp_pct": 3.0,
+   "app_share_of_app_pct": 0.04
+  },
+  {
+   "lp": 20,
+   "samples": 224,
+   "busy_pct": 77.2,
+   "app_samples": 5,
+   "app_share_of_lp_pct": 2.23,
+   "app_share_of_app_pct": 0.02
+  },
+  {
+   "lp": 21,
+   "samples": 256,
+   "busy_pct": 77.0,
+   "app_samples": 6,
+   "app_share_of_lp_pct": 2.34,
+   "app_share_of_app_pct": 0.02
+  },
+  {
+   "lp": 22,
+   "samples": 422,
+   "busy_pct": 87.4,
+   "app_samples": 25,
+   "app_share_of_lp_pct": 5.92,
+   "app_share_of_app_pct": 0.1
+  },
+  {
+   "lp": 23,
+   "samples": 405,
+   "busy_pct": 86.9,
+   "app_samples": 18,
+   "app_share_of_lp_pct": 4.44,
+   "app_share_of_app_pct": 0.07
+  },
+  {
+   "lp": 24,
+   "samples": 863,
+   "busy_pct": 90.8,
+   "app_samples": 46,
+   "app_share_of_lp_pct": 5.33,
+   "app_share_of_app_pct": 0.18
+  },
+  {
+   "lp": 25,
+   "samples": 752,
+   "busy_pct": 90.2,
+   "app_samples": 28,
+   "app_share_of_lp_pct": 3.72,
+   "app_share_of_app_pct": 0.11
+  },
+  {
+   "lp": 26,
+   "samples": 1247,
+   "busy_pct": 94.4,
+   "app_samples": 34,
+   "app_share_of_lp_pct": 2.73,
+   "app_share_of_app_pct": 0.13
+  },
+  {
+   "lp": 27,
+   "samples": 1023,
+   "busy_pct": 90.9,
+   "app_samples": 47,
+   "app_share_of_lp_pct": 4.59,
+   "app_share_of_app_pct": 0.18
+  },
+  {
+   "lp": 28,
+   "samples": 2323,
+   "busy_pct": 97.2,
+   "app_samples": 136,
+   "app_share_of_lp_pct": 5.85,
+   "app_share_of_app_pct": 0.53
+  },
+  {
+   "lp": 29,
+   "samples": 1819,
+   "busy_pct": 95.3,
+   "app_samples": 216,
+   "app_share_of_lp_pct": 11.87,
+   "app_share_of_app_pct": 0.84
+  },
+  {
+   "lp": 30,
+   "samples": 1698,
+   "busy_pct": 92.9,
+   "app_samples": 76,
+   "app_share_of_lp_pct": 4.48,
+   "app_share_of_app_pct": 0.3
+  },
+  {
+   "lp": 31,
+   "samples": 1679,
+   "busy_pct": 92.3,
+   "app_samples": 66,
+   "app_share_of_lp_pct": 3.93,
+   "app_share_of_app_pct": 0.26
+  }
+ ],
+ "distinct_lps_used_by_app": 32,
+ "lps_with_>=1pct_of_app_samples": 12,
+ "lps_with_>=5pct_of_app_samples": 8,
+ "effective_lps_(exp_entropy)": 10.5,
+ "threads_top": [
+  {
+   "tid": 33104,
+   "samples": 19508,
+   "cpu_pct_of_one_core": 40.6,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 32,
+   "top_lp": 1,
+   "top_lp_share_pct": 38.0,
+   "lp_changes_between_consecutive_samples": 10975,
+   "changes_per_100_samples": 56.3,
+   "lps": {
+    "1": 7408,
+    "3": 2129,
+    "2": 2097,
+    "10": 1155,
+    "0": 1097,
+    "14": 1090
+   }
+  },
+  {
+   "tid": 21312,
+   "samples": 1761,
+   "cpu_pct_of_one_core": 3.7,
+   "module": "obs-virtualcam-module64.dll",
+   "name": "",
+   "distinct_lps": 29,
+   "top_lp": 0,
+   "top_lp_share_pct": 18.1,
+   "lp_changes_between_consecutive_samples": 1482,
+   "changes_per_100_samples": 84.2,
+   "lps": {
+    "0": 319,
+    "1": 223,
+    "2": 211,
+    "3": 205,
+    "15": 146,
+    "14": 122
+   }
+  },
+  {
+   "tid": 45732,
+   "samples": 1486,
+   "cpu_pct_of_one_core": 3.1,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 29,
+   "top_lp": 0,
+   "top_lp_share_pct": 25.0,
+   "lp_changes_between_consecutive_samples": 941,
+   "changes_per_100_samples": 63.4,
+   "lps": {
+    "0": 372,
+    "1": 215,
+    "2": 188,
+    "3": 163,
+    "14": 95,
+    "15": 82
+   }
+  },
+  {
+   "tid": 10648,
+   "samples": 578,
+   "cpu_pct_of_one_core": 1.2,
+   "module": "wpfgfx_v0400.dll",
+   "name": "",
+   "distinct_lps": 25,
+   "top_lp": 0,
+   "top_lp_share_pct": 33.6,
+   "lp_changes_between_consecutive_samples": 467,
+   "changes_per_100_samples": 80.9,
+   "lps": {
+    "0": 194,
+    "3": 68,
+    "2": 68,
+    "1": 48,
+    "11": 41,
+    "15": 40
+   }
+  },
+  {
+   "tid": 50848,
+   "samples": 417,
+   "cpu_pct_of_one_core": 0.9,
+   "module": "msvcrt.dll",
+   "name": "",
+   "distinct_lps": 23,
+   "top_lp": 0,
+   "top_lp_share_pct": 18.0,
+   "lp_changes_between_consecutive_samples": 361,
+   "changes_per_100_samples": 86.8,
+   "lps": {
+    "0": 75,
+    "2": 59,
+    "1": 51,
+    "3": 50,
+    "14": 40,
+    "10": 32
+   }
+  },
+  {
+   "tid": 59400,
+   "samples": 395,
+   "cpu_pct_of_one_core": 0.8,
+   "module": "nvwgf2umx.dll",
+   "name": "",
+   "distinct_lps": 32,
+   "top_lp": 0,
+   "top_lp_share_pct": 16.5,
+   "lp_changes_between_consecutive_samples": 351,
+   "changes_per_100_samples": 89.1,
+   "lps": {
+    "0": 65,
+    "2": 65,
+    "1": 38,
+    "14": 38,
+    "3": 31,
+    "15": 22
+   }
+  },
+  {
+   "tid": 45364,
+   "samples": 393,
+   "cpu_pct_of_one_core": 0.8,
+   "module": "msvcrt.dll",
+   "name": "",
+   "distinct_lps": 25,
+   "top_lp": 0,
+   "top_lp_share_pct": 26.7,
+   "lp_changes_between_consecutive_samples": 324,
+   "changes_per_100_samples": 82.7,
+   "lps": {
+    "0": 105,
+    "3": 48,
+    "2": 45,
+    "14": 36,
+    "1": 28,
+    "15": 19
+   }
+  },
+  {
+   "tid": 14876,
+   "samples": 362,
+   "cpu_pct_of_one_core": 0.8,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 25,
+   "top_lp": 0,
+   "top_lp_share_pct": 18.8,
+   "lp_changes_between_consecutive_samples": 292,
+   "changes_per_100_samples": 80.9,
+   "lps": {
+    "0": 68,
+    "1": 51,
+    "2": 46,
+    "3": 41,
+    "11": 30,
+    "10": 24
+   }
+  },
+  {
+   "tid": 55844,
+   "samples": 238,
+   "cpu_pct_of_one_core": 0.5,
+   "module": "msvcrt.dll",
+   "name": "",
+   "distinct_lps": 18,
+   "top_lp": 3,
+   "top_lp_share_pct": 15.5,
+   "lp_changes_between_consecutive_samples": 208,
+   "changes_per_100_samples": 87.8,
+   "lps": {
+    "3": 37,
+    "1": 33,
+    "15": 30,
+    "0": 30,
+    "2": 27,
+    "7": 16
+   }
+  },
+  {
+   "tid": 64452,
+   "samples": 96,
+   "cpu_pct_of_one_core": 0.2,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 21,
+   "top_lp": 0,
+   "top_lp_share_pct": 25.0,
+   "lp_changes_between_consecutive_samples": 72,
+   "changes_per_100_samples": 75.8,
+   "lps": {
+    "0": 24,
+    "3": 15,
+    "2": 15,
+    "14": 6,
+    "15": 5,
+    "7": 4
+   }
+  },
+  {
+   "tid": 51056,
+   "samples": 95,
+   "cpu_pct_of_one_core": 0.2,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 17,
+   "top_lp": 0,
+   "top_lp_share_pct": 26.3,
+   "lp_changes_between_consecutive_samples": 77,
+   "changes_per_100_samples": 81.9,
+   "lps": {
+    "0": 25,
+    "2": 17,
+    "1": 12,
+    "14": 7,
+    "12": 6,
+    "15": 6
+   }
+  },
+  {
+   "tid": 63268,
+   "samples": 41,
+   "cpu_pct_of_one_core": 0.1,
+   "module": "nvwgf2umx.dll",
+   "name": "",
+   "distinct_lps": 18,
+   "top_lp": 0,
+   "top_lp_share_pct": 17.1,
+   "lp_changes_between_consecutive_samples": 38,
+   "changes_per_100_samples": 95.0,
+   "lps": {
+    "0": 7,
+    "15": 4,
+    "14": 4,
+    "4": 3,
+    "12": 3,
+    "6": 3
+   }
+  },
+  {
+   "tid": 52852,
+   "samples": 29,
+   "cpu_pct_of_one_core": 0.1,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 9,
+   "top_lp": 0,
+   "top_lp_share_pct": 44.8,
+   "lp_changes_between_consecutive_samples": 24,
+   "changes_per_100_samples": 85.7,
+   "lps": {
+    "0": 13,
+    "3": 4,
+    "11": 4,
+    "7": 2,
+    "10": 2,
+    "9": 1
+   }
+  },
+  {
+   "tid": 15172,
+   "samples": 27,
+   "cpu_pct_of_one_core": 0.1,
+   "module": "UIAutomationCore.dll",
+   "name": "",
+   "distinct_lps": 12,
+   "top_lp": 1,
+   "top_lp_share_pct": 22.2,
+   "lp_changes_between_consecutive_samples": 22,
+   "changes_per_100_samples": 84.6,
+   "lps": {
+    "1": 6,
+    "15": 4,
+    "0": 4,
+    "3": 3,
+    "2": 2,
+    "6": 2
+   }
+  },
+  {
+   "tid": 48836,
+   "samples": 20,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "qcap.dll",
+   "name": "",
+   "distinct_lps": 8,
+   "top_lp": 3,
+   "top_lp_share_pct": 30.0,
+   "lp_changes_between_consecutive_samples": 18,
+   "changes_per_100_samples": 94.7,
+   "lps": {
+    "3": 6,
+    "0": 4,
+    "7": 3,
+    "1": 2,
+    "10": 2,
+    "15": 1
+   }
+  },
+  {
+   "tid": 58756,
+   "samples": 18,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "ntdll.dll",
+   "name": "",
+   "distinct_lps": 10,
+   "top_lp": 2,
+   "top_lp_share_pct": 27.8,
+   "lp_changes_between_consecutive_samples": 12,
+   "changes_per_100_samples": 70.6,
+   "lps": {
+    "2": 5,
+    "1": 3,
+    "11": 2,
+    "14": 2,
+    "5": 1,
+    "0": 1
+   }
+  },
+  {
+   "tid": 43864,
+   "samples": 18,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "?",
+   "name": "",
+   "distinct_lps": 4,
+   "top_lp": 10,
+   "top_lp_share_pct": 66.7,
+   "lp_changes_between_consecutive_samples": 4,
+   "changes_per_100_samples": 23.5,
+   "lps": {
+    "10": 12,
+    "2": 3,
+    "14": 2,
+    "6": 1
+   }
+  },
+  {
+   "tid": 39980,
+   "samples": 17,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "(unreadable)",
+   "name": "",
+   "distinct_lps": 3,
+   "top_lp": 0,
+   "top_lp_share_pct": 70.6,
+   "lp_changes_between_consecutive_samples": 5,
+   "changes_per_100_samples": 31.2,
+   "lps": {
+    "0": 12,
+    "2": 3,
+    "6": 2
+   }
+  },
+  {
+   "tid": 62792,
+   "samples": 15,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "(unreadable)",
+   "name": "",
+   "distinct_lps": 3,
+   "top_lp": 0,
+   "top_lp_share_pct": 66.7,
+   "lp_changes_between_consecutive_samples": 6,
+   "changes_per_100_samples": 42.9,
+   "lps": {
+    "0": 10,
+    "2": 3,
+    "14": 2
+   }
+  },
+  {
+   "tid": 53116,
+   "samples": 12,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "ntdll.dll",
+   "name": "",
+   "distinct_lps": 5,
+   "top_lp": 2,
+   "top_lp_share_pct": 58.3,
+   "lp_changes_between_consecutive_samples": 8,
+   "changes_per_100_samples": 72.7,
+   "lps": {
+    "2": 7,
+    "10": 2,
+    "26": 1,
+    "6": 1,
+    "14": 1
+   }
+  },
+  {
+   "tid": 34340,
+   "samples": 11,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "UIAutomationCore.dll",
+   "name": "",
+   "distinct_lps": 7,
+   "top_lp": 3,
+   "top_lp_share_pct": 27.3,
+   "lp_changes_between_consecutive_samples": 8,
+   "changes_per_100_samples": 80.0,
+   "lps": {
+    "3": 3,
+    "0": 2,
+    "1": 2,
+    "14": 1,
+    "18": 1,
+    "11": 1
+   }
+  },
+  {
+   "tid": 48384,
+   "samples": 9,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "(unreadable)",
+   "name": "",
+   "distinct_lps": 4,
+   "top_lp": 1,
+   "top_lp_share_pct": 55.6,
+   "lp_changes_between_consecutive_samples": 7,
+   "changes_per_100_samples": 87.5,
+   "lps": {
+    "1": 5,
+    "3": 2,
+    "15": 1,
+    "7": 1
+   }
+  },
+  {
+   "tid": 48644,
+   "samples": 8,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 6,
+   "top_lp": 7,
+   "top_lp_share_pct": 25.0,
+   "lp_changes_between_consecutive_samples": 6,
+   "changes_per_100_samples": 85.7,
+   "lps": {
+    "7": 2,
+    "13": 2,
+    "12": 1,
+    "4": 1,
+    "24": 1,
+    "6": 1
+   }
+  },
+  {
+   "tid": 41768,
+   "samples": 8,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 6,
+   "top_lp": 12,
+   "top_lp_share_pct": 25.0,
+   "lp_changes_between_consecutive_samples": 7,
+   "changes_per_100_samples": 100.0,
+   "lps": {
+    "12": 2,
+    "2": 2,
+    "3": 1,
+    "1": 1,
+    "7": 1,
+    "5": 1
+   }
+  },
+  {
+   "tid": 63464,
+   "samples": 7,
+   "cpu_pct_of_one_core": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "distinct_lps": 6,
+   "top_lp": 15,
+   "top_lp_share_pct": 28.6,
+   "lp_changes_between_consecutive_samples": 5,
+   "changes_per_100_samples": 83.3,
+   "lps": {
+    "15": 2,
+    "5": 1,
+    "3": 1,
+    "9": 1,
+    "7": 1,
+    "30": 1
+   }
+  }
+ ],
+ "threads_with_samples": 69,
+ "app_cpu_pct_of_one_core_from_samples": 53.1,
+ "threads_exact_cpu_time": [
+  {
+   "tid": 33104,
+   "cpu_pct_of_one_core": 46.46,
+   "share_of_app_pct": 76.1,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "1/1/1"
+  },
+  {
+   "tid": 45732,
+   "cpu_pct_of_one_core": 4.22,
+   "share_of_app_pct": 6.9,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "26/26/26"
+  },
+  {
+   "tid": 21312,
+   "cpu_pct_of_one_core": 2.84,
+   "share_of_app_pct": 4.7,
+   "module": "obs-virtualcam-module64.dll",
+   "name": "",
+   "ideal_start_mid_end": "9/9/9"
+  },
+  {
+   "tid": 55844,
+   "cpu_pct_of_one_core": 1.79,
+   "share_of_app_pct": 2.9,
+   "module": "msvcrt.dll",
+   "name": "",
+   "ideal_start_mid_end": "17/17/17"
+  },
+  {
+   "tid": 59400,
+   "cpu_pct_of_one_core": 1.54,
+   "share_of_app_pct": 2.5,
+   "module": "nvwgf2umx.dll",
+   "name": "",
+   "ideal_start_mid_end": "31/31/31"
+  },
+  {
+   "tid": 45364,
+   "cpu_pct_of_one_core": 1.36,
+   "share_of_app_pct": 2.2,
+   "module": "msvcrt.dll",
+   "name": "",
+   "ideal_start_mid_end": "21/21/21"
+  },
+  {
+   "tid": 10648,
+   "cpu_pct_of_one_core": 0.79,
+   "share_of_app_pct": 1.3,
+   "module": "wpfgfx_v0400.dll",
+   "name": "",
+   "ideal_start_mid_end": "23/23/23"
+  },
+  {
+   "tid": 14876,
+   "cpu_pct_of_one_core": 0.61,
+   "share_of_app_pct": 1.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "12/12/12"
+  },
+  {
+   "tid": 50848,
+   "cpu_pct_of_one_core": 0.59,
+   "share_of_app_pct": 1.0,
+   "module": "msvcrt.dll",
+   "name": "",
+   "ideal_start_mid_end": "3/3/3"
+  },
+  {
+   "tid": 64452,
+   "cpu_pct_of_one_core": 0.19,
+   "share_of_app_pct": 0.3,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "11/11/11"
+  },
+  {
+   "tid": 51056,
+   "cpu_pct_of_one_core": 0.17,
+   "share_of_app_pct": 0.3,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "14/14/14"
+  },
+  {
+   "tid": 15172,
+   "cpu_pct_of_one_core": 0.08,
+   "share_of_app_pct": 0.1,
+   "module": "UIAutomationCore.dll",
+   "name": "",
+   "ideal_start_mid_end": "7/7/7"
+  },
+  {
+   "tid": 63268,
+   "cpu_pct_of_one_core": 0.07,
+   "share_of_app_pct": 0.1,
+   "module": "nvwgf2umx.dll",
+   "name": "",
+   "ideal_start_mid_end": "6/6/6"
+  },
+  {
+   "tid": 52852,
+   "cpu_pct_of_one_core": 0.04,
+   "share_of_app_pct": 0.1,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "3/3/3"
+  },
+  {
+   "tid": 58756,
+   "cpu_pct_of_one_core": 0.03,
+   "share_of_app_pct": 0.1,
+   "module": "ntdll.dll",
+   "name": "",
+   "ideal_start_mid_end": "/14/14"
+  },
+  {
+   "tid": 16640,
+   "cpu_pct_of_one_core": 0.03,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "27/27/27"
+  },
+  {
+   "tid": 63464,
+   "cpu_pct_of_one_core": 0.03,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "15/15/15"
+  },
+  {
+   "tid": 41768,
+   "cpu_pct_of_one_core": 0.03,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "5/5/5"
+  },
+  {
+   "tid": 48384,
+   "cpu_pct_of_one_core": 0.01,
+   "share_of_app_pct": 0.0,
+   "module": "(unreadable)",
+   "name": "",
+   "ideal_start_mid_end": "0/0/-1"
+  },
+  {
+   "tid": 28024,
+   "cpu_pct_of_one_core": 0.01,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "2/2/2"
+  },
+  {
+   "tid": 14288,
+   "cpu_pct_of_one_core": 0.01,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "15/15/15"
+  },
+  {
+   "tid": 51012,
+   "cpu_pct_of_one_core": 0.01,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "13/13/13"
+  },
+  {
+   "tid": 7720,
+   "cpu_pct_of_one_core": 0.01,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "26/26/26"
+  },
+  {
+   "tid": 48644,
+   "cpu_pct_of_one_core": 0.01,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "22/22/22"
+  },
+  {
+   "tid": 59716,
+   "cpu_pct_of_one_core": 0.01,
+   "share_of_app_pct": 0.0,
+   "module": "clr.dll",
+   "name": "",
+   "ideal_start_mid_end": "20/20/20"
+  }
+ ],
+ "app_cpu_pct_of_one_core_exact": 61.0,
+ "ui_thread_tid_(busiest_managed)": 33104,
+ "cpu_by_start_module_pct_of_one_core": {
+  "clr.dll": 51.89,
+  "msvcrt.dll": 3.75,
+  "obs-virtualcam-module64.dll": 2.84,
+  "nvwgf2umx.dll": 1.6,
+  "wpfgfx_v0400.dll": 0.79,
+  "UIAutomationCore.dll": 0.08,
+  "ntdll.dll": 0.04,
+  "(unreadable)": 0.03
+ },
+ "ui_thread_pct": 46.5,
+ "background_threads_pct": 14.6,
+ "top2_threads_share_of_app_cpu_pct": 83.0,
+ "top1_thread_share_of_app_cpu_pct": 76.1,
+ "threads_with_any_cpu": 36,
+ "threads_with_>=1pct_of_a_core": 6,
+ "threads_with_>=5pct_of_a_core": 1,
+ "system_lp_busy_pct_mean": [
+  32.2,
+  56.0,
+  33.3,
+  27.9,
+  6.5,
+  5.2,
+  18.4,
+  14.4,
+  9.2,
+  7.8,
+  84.9,
+  11.3,
+  13.0,
+  10.4,
+  24.1,
+  20.6,
+  2.1,
+  1.6,
+  0.8,
+  0.8,
+  0.6,
+  0.5,
+  1.0,
+  1.2,
+  2.1,
+  1.9,
+  2.9,
+  2.5,
+  4.6,
+  3.7,
+  4.0,
+  3.8
+ ],
+ "system_total_busy_pct_of_all_lps": 12.8,
+ "system_busy_in_cores_equiv": 4.09,
+ "lps_over_50pct_mean": 2,
+ "lps_over_25pct_mean": 5,
+ "lps_under_5pct_mean": 16,
+ "system_lp_peak_busy_pct": [
+  56.0,
+  100.0,
+  61.0,
+  50.0,
+  21.0,
+  16.0,
+  34.0,
+  30.0,
+  23.0,
+  25.0,
+  100.0,
+  100.0,
+  28.0,
+  30.0,
+  47.0,
+  42.0,
+  9.0,
+  8.0,
+  8.0,
+  8.0,
+  5.0,
+  5.0,
+  8.0,
+  16.0,
+  9.0,
+  8.0,
+  16.0,
+  9.0,
+  81.0,
+  62.0,
+  14.0,
+  13.0
+ ],
+ "other_processes_pct_of_one_core": [
+  [
+   "Code",
+   9364,
+   5.1
+  ],
+  [
+   "OnlyT",
+   29732,
+   4.3
+  ],
+  [
+   "CrossDeviceService",
+   7384,
+   2.0
+  ],
+  [
+   "aomhost64",
+   30648,
+   1.9
+  ],
+  [
+   "pwsh",
+   44740,
+   1.4
+  ],
+  [
+   "Zoom",
+   37328,
+   1.3
+  ],
+  [
+   "audiodg",
+   31568,
+   1.0
+  ],
+  [
+   "Code",
+   20444,
+   1.0
+  ],
+  [
+   "SamsungMagician",
+   24880,
+   0.8
+  ],
+  [
+   "logioptionsplus_agent",
+   39396,
+   0.5
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+video track: 1276x730  frame rate 10000000/333333 = 30.0 fps  fourcc I420  codec 0x30323449
+displayed pictures per second (5 s): 30.4   lost pictures so far: 3   player state: Playing
+[Debug] main: using video decoder module "rawvideo"
+[Debug] main: VoutDisplayEvent 'resize' 1276x730
+[Debug] direct3d11: Using pixel format I420 for chroma I420
+[Debug] main: VoutDisplayEvent 'resize' 1294x1004
+[Debug] direct3d11: D3D11 pool succeed with 22 surfaces (1276x730) context 0x000002B4A3311468

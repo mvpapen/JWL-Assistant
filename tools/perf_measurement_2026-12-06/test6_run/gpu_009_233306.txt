@@ -1,0 +1,5 @@
+app PID 58508: threads 33, working set 455 MB, private 454 MB at start
+app at end: threads 32, working set 461 MB, private 460 MB
+GPU utilization averaged over 30 s (percent of that engine; summed over the process's engine instances):
+  OBS  engine: 3d                            1.63 %
+JWL Assistant: 3D engine 0.00 %, VideoDecode engine 0.00 %

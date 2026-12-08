@@ -1,0 +1,24 @@
+process CPU over 10 s: 32.9 % of one core
+
+Thread CpuPct Name                           StartIn
+------ ------ ----                           -------
+ 56416  15.40 .NET Tiered Compilation Worker coreclr.dll
+ 33728   4.70                                (JIT / dynamic)
+  2096   3.30                                msvcrt.dll
+ 63288   2.50                                msvcrt.dll
+ 42060   2.50                                msvcrt.dll
+ 50464   2.30 Pipeline Execution Thread      coreclr.dll
+ 44308   1.10 .NET TP Worker                 coreclr.dll
+ 60752   0.50                                (JIT / dynamic)
+
+
+--- CPU by start module:
+
+StartModule     Threads CpuPct
+-----------     ------- ------
+coreclr.dll           3  18.80
+msvcrt.dll            3   8.30
+(JIT / dynamic)       2   5.20
+
+
+WINDOW 23:03:59.944 -> 23:04:11.280 vcOnAt=not yet

@@ -1,0 +1,27 @@
+process CPU over 10 s: 71.3 % of one core
+
+Thread CpuPct Name StartIn
+------ ------ ---- -------
+ 43424  46.60      clr.dll
+ 17812  16.40      obs-virtualcam-module64.dll
+ 49460   2.00      clr.dll
+ 32572   1.70      msvcrt.dll
+ 48540   1.20      msvcrt.dll
+ 29956   1.20      msvcrt.dll
+ 40228   1.20      wpfgfx_v0400.dll
+ 35536   0.50      nvwgf2umx.dll
+
+
+--- CPU by start module:
+
+StartModule                 Threads CpuPct
+-----------                 ------- ------
+clr.dll                           2  48.60
+obs-virtualcam-module64.dll       1  16.40
+msvcrt.dll                        3   4.10
+wpfgfx_v0400.dll                  1   1.20
+nvwgf2umx.dll                     1   0.50
+
+
+
+WINDOW 23:06:50.694 -> 23:07:01.917 vcOnAt=23:04:23.815

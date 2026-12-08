@@ -1,0 +1,141 @@
+{
+ "app_thread_names_(top by samples)": [
+  [
+   33104,
+   19508,
+   ""
+  ],
+  [
+   21312,
+   1761,
+   ""
+  ],
+  [
+   45732,
+   1486,
+   ""
+  ],
+  [
+   10648,
+   578,
+   ""
+  ],
+  [
+   50848,
+   417,
+   ""
+  ],
+  [
+   59400,
+   395,
+   ""
+  ],
+  [
+   45364,
+   393,
+   ""
+  ],
+  [
+   14876,
+   362,
+   ""
+  ],
+  [
+   55844,
+   238,
+   ""
+  ],
+  [
+   64452,
+   96,
+   ""
+  ],
+  [
+   51056,
+   95,
+   ""
+  ],
+  [
+   63268,
+   41,
+   ""
+  ],
+  [
+   52852,
+   29,
+   ""
+  ],
+  [
+   15172,
+   27,
+   ""
+  ],
+  [
+   48836,
+   20,
+   ""
+  ]
+ ],
+ "distinct_named_threads_in_app": 0,
+ "name_histogram": [],
+ "child_processes_started_by_app": [
+  [
+   "?",
+   393
+  ]
+ ],
+ "child_processes_total": 393,
+ "app_samples_by_physical_core_pct": {
+  "core0": 41.2,
+  "core1": 22.2,
+  "core2": 1.0,
+  "core3": 5.8,
+  "core4": 1.5,
+  "core5": 10.6,
+  "core6": 3.0,
+  "core7": 11.5,
+  "core8": 0.3,
+  "core9": 0.1,
+  "core10": 0.0,
+  "core11": 0.2,
+  "core12": 0.3,
+  "core13": 0.3,
+  "core14": 1.4,
+  "core15": 0.6
+ },
+ "app_samples_on_first_16_LPs_pct": 96.9,
+ "app_samples_on_last_16_LPs_pct": 3.1,
+ "app_samples_on_LP0_3_pct": 63.4,
+ "ui_thread_samples_by_physical_core_pct": {
+  "core0": 43.6,
+  "core1": 21.7,
+  "core2": 0.9,
+  "core3": 5.3,
+  "core4": 1.3,
+  "core5": 11.0,
+  "core6": 2.7,
+  "core7": 10.9,
+  "core8": 0.2,
+  "core9": 0.1,
+  "core10": 0.0,
+  "core11": 0.1,
+  "core12": 0.2,
+  "core13": 0.3,
+  "core14": 1.3,
+  "core15": 0.5
+ },
+ "ui_thread_samples_on_first_16_LPs_pct": 97.3,
+ "distinct_LPs_per_1s_mean": 13.8,
+ "distinct_LPs_per_1s_max": 22,
+ "distinct_LPs_per_100ms_mean": 4.86,
+ "distinct_LPs_per_100ms_max": 13,
+ "threads_running_per_100ms_mean": 2.74,
+ "threads_running_per_100ms_max": 8,
+ "concurrent_app_threads_per_5ms_bin_histogram": {
+  "1": 18529,
+  "2": 2329,
+  "3": 158,
+  "4": 10,
+  "5": 1
+ }
+}

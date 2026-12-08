@@ -1,0 +1,6 @@
+process CPU over 30 s: 0 % of one core
+
+--- CPU by start module:
+
+
+WINDOW 23:35:55.127 -> 23:36:28.728 pid=2332

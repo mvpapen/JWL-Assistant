@@ -1,0 +1,73 @@
+{
+ "tesseract_children": {
+  "label": "tesseract.exe (OCR)",
+  "processes": 382,
+  "samples": 4650,
+  "cpu_pct_of_one_core": 9.7,
+  "distinct_lps": 29,
+  "lp_share_top5": [
+   [
+    0,
+    37.7
+   ],
+   [
+    2,
+    19.1
+   ],
+   [
+    10,
+    14.2
+   ],
+   [
+    14,
+    8.6
+   ],
+   [
+    6,
+    4.7
+   ]
+  ],
+  "on_first_16_lps_pct": 97.5
+ },
+ "conhost_of_tesseract": {
+  "label": "conhost.exe",
+  "processes": 378,
+  "samples": 2369,
+  "cpu_pct_of_one_core": 4.9,
+  "distinct_lps": 28,
+  "lp_share_top5": [
+   [
+    0,
+    31.5
+   ],
+   [
+    2,
+    17.9
+   ],
+   [
+    10,
+    10.8
+   ],
+   [
+    14,
+    9.6
+   ],
+   [
+    6,
+    6.9
+   ]
+  ],
+  "on_first_16_lps_pct": 94.9
+ },
+ "app_itself": {
+  "cpu_pct_of_one_core": 53.5
+ },
+ "tesseract_threads_sampled_per_5ms_bin_histogram": {
+  "1": 4041,
+  "2": 106,
+  "3": 26,
+  "4": 6
+ },
+ "tesseract_launches_in_capture": 382,
+ "launch_interval_s": 0.64
+}

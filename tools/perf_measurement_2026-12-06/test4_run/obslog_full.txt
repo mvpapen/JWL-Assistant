@@ -1,0 +1,478 @@
+21:54:26.364: Command Line Arguments: --startvirtualcam
+21:54:26.364: CPU Name: AMD Ryzen 9 5950X 16-Core Processor            
+21:54:26.364: CPU Speed: 3400MHz
+21:54:26.364: Physical Cores: 16, Logical Cores: 32
+21:54:26.364: Physical Memory: 32687MB Total, 16816MB Free
+21:54:26.364: Windows Version: 10.0 Build 26200 (release: 25H2; revision: 9550; 64-bit)
+21:54:26.364: Running as administrator: true
+21:54:26.364: Windows 10/11 Gaming Features:
+21:54:26.364: 	Game Bar: On
+21:54:26.364: 	Game DVR: On
+21:54:26.364: 	Game DVR Background Recording: Off
+21:54:26.364: 	Game Mode: Probably On (no reg key set)
+21:54:26.365: Sec. Software Status:
+21:54:26.366: 	Microsoft Defender Antivirus: enabled (AV)
+21:54:26.366: 	Windows Firewall: enabled (FW)
+21:54:26.366: Current Date/Time: 2026-12-06, 21:54:26
+21:54:26.366: Browser Hardware Acceleration: true
+21:54:26.366: Hide OBS windows from screen capture: false
+21:54:26.366: Qt Version: 6.8.3 (runtime), 6.8.3 (compiled)
+21:54:26.366: Portable mode: false
+21:54:26.626: OBS 32.1.2 (64-bit, windows)
+21:54:26.627: ---------------------------------
+21:54:26.633: ---------------------------------
+21:54:26.633: audio settings reset:
+21:54:26.633: 	samples per sec: 48000
+21:54:26.633: 	speakers:        1
+21:54:26.633: 	max buffering:   960 milliseconds
+21:54:26.633: 	buffering type:  dynamically increasing
+21:54:26.635: ---------------------------------
+21:54:26.635: Initializing D3D11...
+21:54:26.635: Available Video Adapters: 
+21:54:26.646: 	Adapter 0: NVIDIA GeForce RTX 3060 Ti
+21:54:26.647: 	  Dedicated VRAM: 8413773824 (7.8 GiB)
+21:54:26.647: 	  Shared VRAM:    17137739776 (16.0 GiB)
+21:54:26.647: 	  PCI ID:         10de:2486
+21:54:26.647: 	  HAGS Status:    Enabled (Default: No, Driver status: Supported)
+21:54:26.647: 	  Driver Version: 32.0.16.1714
+21:54:26.647: 	  output 0:
+21:54:26.647: 	    name=40C1U
+21:54:26.647: 	    pos={0, 0}
+21:54:26.647: 	    size={5120, 2160}
+21:54:26.647: 	    attached=true
+21:54:26.647: 	    refresh=60
+21:54:26.647: 	    bits_per_color=8
+21:54:26.647: 	    space=RGB_FULL_G22_NONE_P709
+21:54:26.647: 	    primaries=[r=(0.679614, 0.315401), g=(0.280230, 0.673784), b=(0.152312, 0.049819), wp=(0.312513, 0.329100)]
+21:54:26.647: 	    relative_gamut_area=[709=1.316579, P3=0.970544, 2020=0.696300]
+21:54:26.647: 	    sdr_white_nits=80
+21:54:26.647: 	    nit_range=[min=0.000000, max=240.000000, max_full_frame=240.000000]
+21:54:26.647: 	    dpi=120 (125%)
+21:54:26.647: 	    id=\\?\DISPLAY#IOC90FA#5&1d04608&0&UID41219#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}
+21:54:26.647: 	    alt_id=\\.\DISPLAY1
+21:54:26.648: 	  output 1:
+21:54:26.648: 	    name=PM1561P
+21:54:26.648: 	    pos={5120, -13}
+21:54:26.648: 	    size={1280, 720}
+21:54:26.648: 	    attached=true
+21:54:26.648: 	    refresh=60
+21:54:26.648: 	    bits_per_color=8
+21:54:26.648: 	    space=RGB_FULL_G22_NONE_P709
+21:54:26.648: 	    primaries=[r=(0.639648, 0.330078), g=(0.299805, 0.599609), b=(0.150391, 0.059570), wp=(0.312500, 0.329102)]
+21:54:26.648: 	    relative_gamut_area=[709=0.998664, P3=0.736186, 2020=0.528164]
+21:54:26.648: 	    sdr_white_nits=80
+21:54:26.648: 	    nit_range=[min=0.000000, max=417.711792, max_full_frame=417.711792]
+21:54:26.648: 	    dpi=120 (125%)
+21:54:26.648: 	    id=\\?\DISPLAY#XYM1561#5&1d04608&0&UID41216#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}
+21:54:26.648: 	    alt_id=\\.\DISPLAY2
+21:54:26.648: 	  output 2:
+21:54:26.648: 	    name=PM1561P
+21:54:26.648: 	    pos={-1920, -11}
+21:54:26.648: 	    size={1920, 1080}
+21:54:26.648: 	    attached=true
+21:54:26.648: 	    refresh=60
+21:54:26.648: 	    bits_per_color=8
+21:54:26.648: 	    space=RGB_FULL_G22_NONE_P709
+21:54:26.648: 	    primaries=[r=(0.639648, 0.330078), g=(0.299805, 0.599609), b=(0.150391, 0.059570), wp=(0.312500, 0.329102)]
+21:54:26.648: 	    relative_gamut_area=[709=0.998664, P3=0.736186, 2020=0.528164]
+21:54:26.648: 	    sdr_white_nits=80
+21:54:26.648: 	    nit_range=[min=0.000000, max=417.711792, max_full_frame=417.711792]
+21:54:26.648: 	    dpi=120 (125%)
+21:54:26.648: 	    id=\\?\DISPLAY#XYM1561#5&1d04608&0&UID41218#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}
+21:54:26.648: 	    alt_id=\\.\DISPLAY3
+21:54:26.649: Loading up D3D11 on adapter NVIDIA GeForce RTX 3060 Ti (0)
+21:54:26.791: D3D11 loaded successfully, feature level used: b000
+21:54:26.791: DXGI increase maximum frame latency success
+21:54:26.791: Hardware-Accelerated GPU Scheduling enabled on adapter!
+21:54:26.793: D3D11 GPU priority setup success
+21:54:26.874: ---------------------------------
+21:54:26.874: video settings reset:
+21:54:26.874: 	base resolution:   3838x2193
+21:54:26.874: 	output resolution: 1916x1096
+21:54:26.874: 	downscale filter:  Bicubic
+21:54:26.874: 	fps:               30/1
+21:54:26.874: 	format:            NV12
+21:54:26.874: 	YUV mode:          Rec. 709/Partial
+21:54:26.874: NV12 texture support enabled
+21:54:26.874: P010 texture support not available
+21:54:26.875: Audio monitoring device:
+21:54:26.875: 	name: Default
+21:54:26.875: 	id: default
+21:54:26.879: ---------------------------------
+21:54:26.879: Skipping module '../../obs-plugins/64bit/advanced-scene-switcher-lib.dll', not an OBS plugin
+21:54:26.882: [adv-ss] version: 1.28.1
+21:54:26.882: [adv-ss] version: db50822b0518ed224d17b9537aef029c00188e43
+21:54:26.882: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-base.dll"
+21:54:26.884: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-base.dll"
+21:54:26.884: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-midi.dll"
+21:54:26.906: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-midi.dll"
+21:54:26.906: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-opencv.dll"
+21:54:26.911: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-opencv.dll"
+21:54:26.911: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-openvr.dll"
+21:54:26.912: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-openvr.dll"
+21:54:26.912: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-stream-deck.dll"
+21:54:26.912: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-stream-deck.dll"
+21:54:26.912: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-twitch.dll"
+21:54:26.915: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-twitch.dll"
+21:54:26.915: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-usb.dll"
+21:54:26.915: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/advanced-scene-switcher-usb.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/libcrypto-1_1-x64.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/libcrypto-1_1-x64.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/libssl-1_1-x64.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/libssl-1_1-x64.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/libusb-1.0.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/libusb-1.0.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_calib3d4100.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_calib3d4100.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_core4100.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_core4100.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_features2d4100.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_features2d4100.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_flann4100.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_flann4100.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_imgproc4100.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_imgproc4100.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_objdetect4100.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/opencv_objdetect4100.dll"
+21:54:26.916: [adv-ss] attempting to load "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/openvr_api.dll"
+21:54:26.916: [adv-ss] successfully loaded "C:/Program Files/obs-studio/obs-plugins/64bit/advanced-scene-switcher-plugins/openvr_api.dll"
+21:54:26.972: No AJA devices found, skipping loading AJA UI plugin
+21:54:26.972: Failed to initialize module 'aja-output-ui.dll'
+21:54:26.973: No AJA devices found, skipping loading AJA plugin
+21:54:26.973: Failed to initialize module 'aja.dll'
+21:54:26.973: Skipping module '../../obs-plugins/64bit/chrome_elf.dll', not an OBS plugin
+21:54:26.981: [CoreAudio encoder]: Adding CoreAudio AAC encoder
+21:54:26.982: Failed to load 'en-US' text for module: 'decklink-captions.dll'
+21:54:26.983: Failed to load 'en-US' text for module: 'decklink-output-ui.dll'
+21:54:26.984: A DeckLink iterator could not be created.  The DeckLink drivers may not be installed
+21:54:26.984: Failed to initialize module 'decklink.dll'
+21:54:26.984: Skipping module '../../obs-plugins/64bit/DirectML.dll', not an OBS plugin
+21:54:27.012: [AMF] Unable to load 'amfrt64.dll', error code 126.
+21:54:27.013: [AMF] AMF Test failed due to one or more errors.
+21:54:27.013: Failed to initialize module 'enc-amf.dll'
+21:54:27.020: Skipping module '../../obs-plugins/64bit/libcef.dll', not an OBS plugin
+21:54:27.020: Skipping module '../../obs-plugins/64bit/libEGL.dll', not an OBS plugin
+21:54:27.020: Skipping module '../../obs-plugins/64bit/libGLESv2.dll', not an OBS plugin
+21:54:27.021: [Move Transition] loaded version 3.2.0
+21:54:27.022: Failed to get nvARPose.dll version info size
+21:54:27.024: [NVIDIA Audio Effects:] NVIDIA denoiser disabled, redistributable not found or could not be loaded.
+21:54:27.025: Failed to get NVVideoEffects.dll version info size
+21:54:27.026: [NVIDIA VIDEO FX]: FX disabled, redistributable not found or could not be loaded.
+21:54:27.033: [obs-browser]: Version 2.26.8
+21:54:27.033: [obs-browser]: CEF Version 127.0.6533.120 (runtime), 127.145.7+g2b7d20b+chromium-127.0.6533.120 (compiled)
+21:54:27.036: [obs-detect] plugin loaded successfully (version 0.0.3)
+21:54:27.229: [obs-nvenc] NVENC version: 12.2 (compiled) / 13.1 (driver), CUDA driver version: 13.40, AV1 supported: false
+21:54:27.231: [obs-ocr] OCR plugin loaded successfully (version 0.0.8)
+21:54:27.285: [obs-websocket 4.9.1-compat] you can haz websockets (version 4.9.1-compat)
+21:54:27.285: [obs-websocket 4.9.1-compat] qt version (compile-time): 6.3.1 ; qt version (run-time): 6.8.3
+21:54:27.285: [obs-websocket 4.9.1-compat] [obs_module_load] Linked ASIO Version: 101201
+21:54:27.285: DEPRECATION: obs_frontend_get_global_config is deprecated. Use obs_frontend_get_app_config or obs_frontend_get_user_config explicitly instead.
+21:54:27.286: [obs-websocket 4.9.1-compat] module loaded!
+21:54:27.288: [obs-websocket] [obs_module_load] you can haz websockets (Version: 5.7.3 | RPC Version: 1)
+21:54:27.288: [obs-websocket] [obs_module_load] Qt version (compile-time): 6.8.3 | Qt version (run-time): 6.8.3
+21:54:27.288: [obs-websocket] [obs_module_load] Linked ASIO Version: 103200
+21:54:27.293: [obs-websocket] [obs_module_load] Module loaded.
+21:54:27.294: Skipping module '../../obs-plugins/64bit/Qt6SerialPort.dll', not an OBS plugin
+21:54:27.294: Skipping module '../../obs-plugins/64bit/Qt6SerialPortd.dll', not an OBS plugin
+21:54:27.295: Skipping module '../../obs-plugins/64bit/sdl2.dll', not an OBS plugin
+21:54:27.296: [Source Clone] loaded version 0.2.1
+21:54:27.299: [vlc-video]: VLC 3.0.23 Vetinari found, VLC video source enabled
+21:54:27.308: [obs-ptz] plugin loaded successfully (version v0.18.2-rc1)
+21:54:27.489: <StreamDeck Wrap> Failed Load
+21:54:27.489: Failed to initialize module 'StreamDeckPlugin.dll'
+21:54:27.490: ---------------------------------
+21:54:27.490:   Loaded Modules:
+21:54:27.490:     obs-ptz.dll
+21:54:27.490:     win-wasapi.dll
+21:54:27.490:     win-dshow.dll
+21:54:27.490:     win-capture.dll
+21:54:27.490:     vlc-video.dll
+21:54:27.490:     text-freetype2.dll
+21:54:27.490:     source-clone.dll
+21:54:27.490:     rtmp-services.dll
+21:54:27.490:     obs-x264.dll
+21:54:27.490:     obs-websocket.dll
+21:54:27.490:     obs-websocket-compat.dll
+21:54:27.490:     obs-webrtc.dll
+21:54:27.490:     obs-vst.dll
+21:54:27.490:     obs-transitions.dll
+21:54:27.490:     obs-text.dll
+21:54:27.490:     obs-qsv11.dll
+21:54:27.490:     obs-outputs.dll
+21:54:27.490:     obs-ocr.dll
+21:54:27.490:     obs-nvenc.dll
+21:54:27.490:     obs-filters.dll
+21:54:27.490:     obs-ffmpeg.dll
+21:54:27.490:     obs-detect.dll
+21:54:27.490:     obs-browser.dll
+21:54:27.490:     nv-filters.dll
+21:54:27.490:     move-transition.dll
+21:54:27.490:     image-source.dll
+21:54:27.490:     frontend-tools.dll
+21:54:27.490:     decklink-output-ui.dll
+21:54:27.490:     decklink-captions.dll
+21:54:27.490:     coreaudio-encoder.dll
+21:54:27.490:     advanced-scene-switcher.dll
+21:54:27.490: ---------------------------------
+21:54:27.490: [obs-websocket] [obs_module_post_load] WebSocket server is enabled, starting...
+21:54:27.490: [obs-websocket] [WebSocketServer::Start] Not locked to IPv4 bindings
+21:54:27.490: [obs-websocket] [WebSocketServer::ServerRunner] IO thread started.
+21:54:27.495: [obs-websocket] [WebSocketServer::Start] Server started successfully on port 4456. Possible connect address: 192.168.4.43
+21:54:27.496: ---------------------------------
+21:54:27.496: Available Encoders:
+21:54:27.496:   Video Encoders:
+21:54:27.496: 	- ffmpeg_svt_av1 (SVT-AV1)
+21:54:27.496: 	- ffmpeg_aom_av1 (AOM AV1)
+21:54:27.496: 	- obs_nvenc_h264_tex (NVIDIA NVENC H.264)
+21:54:27.496: 	- obs_nvenc_hevc_tex (NVIDIA NVENC HEVC)
+21:54:27.496: 	- obs_x264 (x264)
+21:54:27.496:   Audio Encoders:
+21:54:27.496: 	- CoreAudio_AAC (CoreAudio AAC)
+21:54:27.496: 	- ffmpeg_aac (FFmpeg AAC)
+21:54:27.496: 	- ffmpeg_opus (FFmpeg Opus)
+21:54:27.496: 	- ffmpeg_pcm_s16le (FFmpeg PCM (16-bit))
+21:54:27.496: 	- ffmpeg_pcm_s24le (FFmpeg PCM (24-bit))
+21:54:27.496: 	- ffmpeg_pcm_f32le (FFmpeg PCM (32-bit float))
+21:54:27.496: 	- ffmpeg_alac (FFmpeg ALAC (24-bit))
+21:54:27.496: 	- ffmpeg_flac (FFmpeg FLAC (16-bit))
+21:54:27.496: ==== Startup complete ===============================================
+21:54:27.555: All scene data cleared
+21:54:27.555: ------------------------------------------------
+21:54:27.558: [win-wasapi: 'Desktop Audio'] update settings:
+21:54:27.558: 	device id: {0.0.0.00000000}.{e1eebd89-9061-42e6-8888-07f8b4ba8309}
+21:54:27.558: 	use device timing: 1
+21:54:27.558: [Loaded global audio device]: 'Desktop Audio'
+21:54:27.558: [win-wasapi: 'Mic/Aux'] update settings:
+21:54:27.558: 	device id: {0.0.1.00000000}.{a792860c-3f1b-4756-94cb-95fd3c1bb684}
+21:54:27.558: 	use device timing: 0
+21:54:27.558: [Loaded global audio device]: 'Mic/Aux'
+21:54:27.558: [WASAPISource::TryInitialize]:[{0.0.0.00000000}.{e1eebd89-9061-42e6-8888-07f8b4ba8309}] Failed to enumerate device: 80070490
+21:54:27.558: WASAPI: Device '{0.0.0.00000000}.{e1eebd89-9061-42e6-8888-07f8b4ba8309}' failed to start (source: Desktop Audio)
+21:54:27.558: [WASAPISource::TryInitialize]:[{0.0.1.00000000}.{a792860c-3f1b-4756-94cb-95fd3c1bb684}] Failed to enumerate device: 80070490
+21:54:27.558: WASAPI: Device '{0.0.1.00000000}.{a792860c-3f1b-4756-94cb-95fd3c1bb684}' failed to start (source: Mic/Aux)
+21:54:27.559: [win-wasapi: 'JWL-Audio'] update settings:
+21:54:27.559: 	executable: JWLibrary.exe
+21:54:27.559: 	title: JW Library
+21:54:27.559: 	class: Windows.UI.Core.CoreWindow
+21:54:27.559: 	priority: 0
+21:54:27.560: [duplicator-monitor-capture: 'Display Capture'] update settings:
+21:54:27.560: 	display: PM1561P (1280x720)
+21:54:27.560: 	cursor: true
+21:54:27.560: 	method: DXGI
+21:54:27.560: 	id: \\?\DISPLAY#XYM1561#5&1d04608&0&UID41216#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}
+21:54:27.560: 	alt_id: \\.\DISPLAY2
+21:54:27.560: 	setting_id: \\?\DISPLAY#XYM1561#5&1d04608&0&UID41216#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}
+21:54:27.560: 	force SDR: false
+21:54:27.562: [duplicator-monitor-capture: 'Display Capture 2'] update settings:
+21:54:27.562: 	display: PM1561P (1280x720)
+21:54:27.562: 	cursor: true
+21:54:27.562: 	method: DXGI
+21:54:27.562: 	id: \\?\DISPLAY#XYM1561#5&1d04608&0&UID41216#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}
+21:54:27.562: 	alt_id: \\.\DISPLAY2
+21:54:27.562: 	setting_id: \\?\DISPLAY#XYM1561#5&1d04608&0&UID41216#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}
+21:54:27.562: 	force SDR: false
+21:54:27.562: [win-wasapi: 'Mixer input'] update settings:
+21:54:27.562: 	device id: {0.0.1.00000000}.{17ad7ad3-67f7-4850-9893-0f5c270556df}
+21:54:27.562: 	use device timing: 0
+21:54:27.562: [WASAPISource::TryInitialize]:[{0.0.1.00000000}.{17ad7ad3-67f7-4850-9893-0f5c270556df}] Failed to enumerate device: 80070490
+21:54:27.562: WASAPI: Device '{0.0.1.00000000}.{17ad7ad3-67f7-4850-9893-0f5c270556df}' failed to start (source: Mixer input)
+21:54:27.567: [WASAPISource::TryInitialize]:[[VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK]] Failed to find window
+21:54:27.567: WASAPI: Device '' failed to start (source: JWL-Audio)
+21:54:27.569: Switched to scene 'Speaker'
+21:54:27.579: [adv-ss] Cannot load image data from file '--enter path--'
+21:54:27.579: ------------------------------------------------
+21:54:27.579: Loaded scenes:
+21:54:27.579: - scene 'Speaker':
+21:54:27.579:     - source: 'PTZ Action' (ptz_action_source)
+21:54:27.579:     - source: 'Mixer input' (wasapi_input_capture)
+21:54:27.579:     - source: 'Tiny 2' (dshow_input)
+21:54:27.579: - scene 'Media':
+21:54:27.579:     - source: 'JWL-Audio' (wasapi_process_output_capture)
+21:54:27.579:     - source: 'Display Capture' (monitor_capture)
+21:54:27.579:     - source: 'Video Capture' (dshow_input)
+21:54:27.579: - scene 'Black':
+21:54:27.579: - scene 'Table':
+21:54:27.579:     - source: 'PTZ Table' (ptz_action_source)
+21:54:27.579:     - source: 'Tiny 2' (dshow_input)
+21:54:27.579: - scene 'Demo':
+21:54:27.579:     - source: 'PTZ Demo' (ptz_action_source)
+21:54:27.579:     - source: 'Tiny 2' (dshow_input)
+21:54:27.579: - scene 'Speaker+Rover':
+21:54:27.579:     - source: 'PTZ Action' (ptz_action_source)
+21:54:27.579:     - source: 'Tiny 2' (dshow_input)
+21:54:27.579: - scene 'Speaker+Rover+Reader':
+21:54:27.579:     - source: 'PTZ Action 5' (ptz_action_source)
+21:54:27.579:     - source: 'Tiny 2' (dshow_input)
+21:54:27.579: - scene 'Speaker Wide':
+21:54:27.579:     - source: 'PTZ Action 3' (ptz_action_source)
+21:54:27.579:     - source: 'Tiny 2' (dshow_input)
+21:54:27.579: - scene 'Monitor 3':
+21:54:27.579:     - source: 'Display Capture 2' (monitor_capture)
+21:54:27.579: - scene 'All Stage':
+21:54:27.579:     - source: 'PTZ Action 2' (ptz_action_source)
+21:54:27.579:     - source: 'Tiny 2' (dshow_input)
+21:54:27.579: ------------------------------------------------
+21:54:27.699: DEPRECATION: obs_frontend_get_global_config is deprecated. Use obs_frontend_get_app_config or obs_frontend_get_user_config explicitly instead.
+21:54:27.733: [obs-ptz] Switching PTZ USBUVC device from null to OBSBOT Tiny 2 Lite StreamCamera:\\?\usb#22vid_3564&pid_fef9&mi_00#22b&1d79e0e2&2&0000#22{65e8773d-8f56-11d0-a3b9-00a0c9223196}\global
+21:54:27.764: Virtual output started
+21:54:27.768: ==== Virtual Camera Start ==========================================
+21:54:27.768: Starting Virtual Camera output to Program
+21:54:27.780: ---------------------------------
+21:54:27.780: [DShow Device: 'Video Capture'] settings updated: 
+21:54:27.780: 	video device: OBSBOT Tiny 2 Lite StreamCamera
+21:54:27.780: 	video path: \\?\usb#vid_3564&pid_fef9&mi_00#b&1d79e0e2&2&0000#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\global
+21:54:27.780: 	resolution: 1920x1080
+21:54:27.780: 	flip: 0
+21:54:27.780: 	fps: 60.00 (interval: 166667)
+21:54:27.780: 	format: NV12
+21:54:27.780: 	buffering: disabled
+21:54:27.780: 	hardware decode: disabled
+21:54:27.780: DShow: AVerMedia tonemapper enable=1
+21:54:27.805: ---------------------------------
+21:54:27.805: [DShow Device: 'Tiny 2'] settings updated: 
+21:54:27.805: 	video device: OBSBOT Tiny 2 Lite StreamCamera
+21:54:27.805: 	video path: \\?\usb#vid_3564&pid_fef9&mi_00#b&1d79e0e2&2&0000#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\global
+21:54:27.805: 	resolution: 1920x1080
+21:54:27.805: 	flip: 0
+21:54:27.805: 	fps: 60.00 (interval: 166667)
+21:54:27.805: 	format: NV12
+21:54:27.805: 	buffering: disabled
+21:54:27.805: 	hardware decode: disabled
+21:54:27.805: DShow: AVerMedia tonemapper enable=1
+21:54:29.248: Virtual output stopping
+21:54:29.278: Output 'virtualcam_output': stopping
+21:54:29.278: Output 'virtualcam_output': Total frames output: 44
+21:54:29.278: Output 'virtualcam_output': Total drawn frames: 46
+21:54:29.279: ==== Virtual Camera Stop ===========================================
+21:54:29.279: Virtual output stopped
+21:56:11.406: [obs-websocket] [WebSocketServer::onOpen] New WebSocket client has connected from [::ffff:127.0.0.1]:64082
+21:56:12.023: User switched to scene 'Speaker'
+21:56:51.994: Virtual output started
+21:56:51.998: ==== Virtual Camera Start ==========================================
+21:56:51.998: Starting Virtual Camera output to Program
+22:01:59.807: Virtual output stopping
+22:01:59.811: Output 'virtualcam_output': stopping
+22:01:59.811: Output 'virtualcam_output': Total frames output: 9233
+22:01:59.811: Output 'virtualcam_output': Total drawn frames: 9235
+22:01:59.812: Virtual output stopped
+22:01:59.820: ==== Virtual Camera Stop ===========================================
+22:02:26.036: [obs-websocket] [WebSocketServer::onClose] WebSocket client `[::ffff:127.0.0.1]:64082` has disconnected with code `1006` and reason: End of File
+22:03:03.344: [obs-websocket] [WebSocketServer::onOpen] New WebSocket client has connected from [::ffff:127.0.0.1]:49993
+22:03:03.979: User switched to scene 'Speaker'
+22:03:43.987: Virtual output started
+22:03:43.990: ==== Virtual Camera Start ==========================================
+22:03:43.990: Starting Virtual Camera output to Program
+22:17:11.961: [obs-websocket] [WebSocketServer::onClose] WebSocket client `[::ffff:127.0.0.1]:49993` has disconnected with code `1006` and reason: End of File
+22:17:19.867: Virtual output stopping
+22:17:19.878: Output 'virtualcam_output': stopping
+22:17:19.878: Output 'virtualcam_output': Total frames output: 24475
+22:17:19.878: Output 'virtualcam_output': Total drawn frames: 24477
+22:17:19.879: Virtual output stopped
+22:17:19.880: ==== Virtual Camera Stop ===========================================
+22:17:45.445: ---------------------------------
+22:17:45.445: video settings reset:
+22:17:45.445: 	base resolution:   3838x2193
+22:17:45.445: 	output resolution: 1276x730
+22:17:45.445: 	downscale filter:  Bicubic
+22:17:45.445: 	fps:               30/1
+22:17:45.445: 	format:            NV12
+22:17:45.445: 	YUV mode:          Rec. 709/Partial
+22:17:45.445: NV12 texture support enabled
+22:17:45.446: P010 texture support not available
+22:17:45.459: Settings changed (video)
+22:17:45.459: ------------------------------------------------
+22:19:03.147: [obs-websocket] [WebSocketServer::onOpen] New WebSocket client has connected from [::ffff:127.0.0.1]:59370
+22:19:03.809: User switched to scene 'Speaker'
+22:19:20.826: Virtual output started
+22:19:20.830: ==== Virtual Camera Start ==========================================
+22:19:20.830: Starting Virtual Camera output to Program
+22:24:25.267: [obs-websocket] [WebSocketServer::onClose] WebSocket client `[::ffff:127.0.0.1]:59370` has disconnected with code `1006` and reason: End of File
+22:24:33.701: Virtual output stopping
+22:24:33.714: Output 'virtualcam_output': stopping
+22:24:33.714: Output 'virtualcam_output': Total frames output: 9385
+22:24:33.714: Output 'virtualcam_output': Total drawn frames: 9387
+22:24:33.715: Virtual output stopped
+22:24:33.715: ==== Virtual Camera Stop ===========================================
+22:24:52.815: ---------------------------------
+22:24:52.815: video settings reset:
+22:24:52.815: 	base resolution:   3838x2193
+22:24:52.815: 	output resolution: 1916x1096
+22:24:52.815: 	downscale filter:  Bicubic
+22:24:52.815: 	fps:               30/1
+22:24:52.815: 	format:            NV12
+22:24:52.815: 	YUV mode:          Rec. 709/Partial
+22:24:52.815: NV12 texture support enabled
+22:24:52.815: P010 texture support not available
+22:24:52.829: Settings changed (video)
+22:24:52.829: ------------------------------------------------
+22:25:16.222: Virtual output started
+22:25:16.225: ==== Virtual Camera Start ==========================================
+22:25:16.225: Starting Virtual Camera output to Program
+22:25:29.621: Virtual output stopping
+22:25:29.651: Output 'virtualcam_output': stopping
+22:25:29.651: Output 'virtualcam_output': Total frames output: 401
+22:25:29.651: Output 'virtualcam_output': Total drawn frames: 403
+22:25:29.652: ==== Virtual Camera Stop ===========================================
+22:25:29.652: Virtual output stopped
+22:25:43.685: ---------------------------------
+22:25:43.685: video settings reset:
+22:25:43.685: 	base resolution:   3838x2193
+22:25:43.685: 	output resolution: 1276x730
+22:25:43.685: 	downscale filter:  Bicubic
+22:25:43.685: 	fps:               30/1
+22:25:43.685: 	format:            NV12
+22:25:43.685: 	YUV mode:          Rec. 709/Partial
+22:25:43.685: NV12 texture support enabled
+22:25:43.685: P010 texture support not available
+22:25:43.692: Settings changed (video)
+22:25:43.692: ------------------------------------------------
+22:26:02.528: Virtual output started
+22:26:02.532: ==== Virtual Camera Start ==========================================
+22:26:02.532: Starting Virtual Camera output to Program
+22:26:13.280: Virtual output stopping
+22:26:13.287: Output 'virtualcam_output': stopping
+22:26:13.287: Output 'virtualcam_output': Total frames output: 321
+22:26:13.287: Output 'virtualcam_output': Total drawn frames: 323
+22:26:13.288: Virtual output stopped
+22:26:13.294: ==== Virtual Camera Stop ===========================================
+22:26:27.654: ---------------------------------
+22:26:27.654: video settings reset:
+22:26:27.654: 	base resolution:   3838x2193
+22:26:27.654: 	output resolution: 1916x1096
+22:26:27.654: 	downscale filter:  Bicubic
+22:26:27.654: 	fps:               30/1
+22:26:27.654: 	format:            NV12
+22:26:27.654: 	YUV mode:          Rec. 709/Partial
+22:26:27.655: NV12 texture support enabled
+22:26:27.655: P010 texture support not available
+22:26:27.661: Settings changed (video)
+22:26:27.661: ------------------------------------------------
+22:26:31.636: Virtual output started
+22:26:31.639: ==== Virtual Camera Start ==========================================
+22:26:31.639: Starting Virtual Camera output to Program
+22:26:35.309: Virtual output stopping
+22:26:35.323: Output 'virtualcam_output': stopping
+22:26:35.323: Output 'virtualcam_output': Total frames output: 109
+22:26:35.323: Output 'virtualcam_output': Total drawn frames: 111
+22:26:35.324: ==== Virtual Camera Stop ===========================================
+22:26:35.324: Virtual output stopped
+22:26:47.524: ---------------------------------
+22:26:47.524: video settings reset:
+22:26:47.524: 	base resolution:   3838x2193
+22:26:47.524: 	output resolution: 1276x730
+22:26:47.524: 	downscale filter:  Bicubic
+22:26:47.524: 	fps:               30/1
+22:26:47.524: 	format:            NV12
+22:26:47.524: 	YUV mode:          Rec. 709/Partial
+22:26:47.524: NV12 texture support enabled
+22:26:47.524: P010 texture support not available
+22:26:47.531: Settings changed (video)
+22:26:47.531: ------------------------------------------------
+22:31:28.662: [obs-websocket] [WebSocketServer::onOpen] New WebSocket client has connected from [::ffff:127.0.0.1]:56522
+22:31:28.874: [obs-websocket] [WebSocketServer::onClose] WebSocket client `[::ffff:127.0.0.1]:56522` has disconnected with code `1006` and reason: An existing connection was forcibly closed by the remote host.
+22:46:04.855: [obs-websocket] [WebSocketServer::onOpen] New WebSocket client has connected from [::ffff:127.0.0.1]:54301
+22:46:05.523: User switched to scene 'Speaker'
+22:46:37.266: Virtual output started
+22:46:37.273: ==== Virtual Camera Start ==========================================
+22:46:37.273: Starting Virtual Camera output to Program
+

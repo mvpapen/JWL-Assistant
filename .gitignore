@@ -1,3 +1,10 @@
 # Build outputs - publish these as GitHub Release assets instead of committing them
 JWL+OBS Assistant v*.exe
 Installer/JWL-Assistant-Setup-*.exe
+
+# Python analyzer tool: generated output and caches
+tools/jwl_analyzer/reports/
+tools/jwl_analyzer/.cache/
+__pycache__/
+.pytest_cache/
+*.egg-info/

@@ -1,0 +1,156 @@
+{
+ "ui_tid": 33104,
+ "samples": 19508,
+ "modules": [
+  {
+   "module": "clr.dll",
+   "samples": 5072,
+   "pct_of_ui_samples": 26.0
+  },
+  {
+   "module": "ntoskrnl.exe",
+   "samples": 5065,
+   "pct_of_ui_samples": 26.0
+  },
+  {
+   "module": "mscorlib.ni.dll",
+   "samples": 2787,
+   "pct_of_ui_samples": 14.3
+  },
+  {
+   "module": "system.management.automation.ni.dll",
+   "samples": 1896,
+   "pct_of_ui_samples": 9.7
+  },
+  {
+   "module": "(JIT/dynamic code)",
+   "samples": 963,
+   "pct_of_ui_samples": 4.9
+  },
+  {
+   "module": "win32kbase.sys",
+   "samples": 644,
+   "pct_of_ui_samples": 3.3
+  },
+  {
+   "module": "win32kfull.sys",
+   "samples": 424,
+   "pct_of_ui_samples": 2.2
+  },
+  {
+   "module": "ntdll.dll",
+   "samples": 368,
+   "pct_of_ui_samples": 1.9
+  },
+  {
+   "module": "vcruntime140_clr0400.dll",
+   "samples": 313,
+   "pct_of_ui_samples": 1.6
+  },
+  {
+   "module": "gdiplus.dll",
+   "samples": 218,
+   "pct_of_ui_samples": 1.1
+  },
+  {
+   "module": "nvlddmkm.sys",
+   "samples": 192,
+   "pct_of_ui_samples": 1.0
+  },
+  {
+   "module": "system.core.ni.dll",
+   "samples": 182,
+   "pct_of_ui_samples": 0.9
+  },
+  {
+   "module": "system.ni.dll",
+   "samples": 159,
+   "pct_of_ui_samples": 0.8
+  },
+  {
+   "module": "system.windows.forms.ni.dll",
+   "samples": 111,
+   "pct_of_ui_samples": 0.6
+  },
+  {
+   "module": "win32k.sys",
+   "samples": 103,
+   "pct_of_ui_samples": 0.5
+  },
+  {
+   "module": "kernel32.dll",
+   "samples": 87,
+   "pct_of_ui_samples": 0.4
+  },
+  {
+   "module": "kernelbase.dll",
+   "samples": 87,
+   "pct_of_ui_samples": 0.4
+  },
+  {
+   "module": "windowsbase.ni.dll",
+   "samples": 59,
+   "pct_of_ui_samples": 0.3
+  },
+  {
+   "module": "ucrtbase_clr0400.dll",
+   "samples": 58,
+   "pct_of_ui_samples": 0.3
+  },
+  {
+   "module": "user32.dll",
+   "samples": 53,
+   "pct_of_ui_samples": 0.3
+  },
+  {
+   "module": "ucrtbase.dll",
+   "samples": 49,
+   "pct_of_ui_samples": 0.3
+  },
+  {
+   "module": "presentationcore.ni.dll",
+   "samples": 47,
+   "pct_of_ui_samples": 0.2
+  },
+  {
+   "module": "ntfs.sys",
+   "samples": 40,
+   "pct_of_ui_samples": 0.2
+  },
+  {
+   "module": "system.drawing.ni.dll",
+   "samples": 40,
+   "pct_of_ui_samples": 0.2
+  },
+  {
+   "module": "dwrite.dll",
+   "samples": 36,
+   "pct_of_ui_samples": 0.2
+  },
+  {
+   "module": "win32kbase_rs.sys",
+   "samples": 34,
+   "pct_of_ui_samples": 0.2
+  },
+  {
+   "module": "dxgmms2.sys",
+   "samples": 33,
+   "pct_of_ui_samples": 0.2
+  },
+  {
+   "module": "gdi32full.dll",
+   "samples": 31,
+   "pct_of_ui_samples": 0.2
+  },
+  {
+   "module": "tcpip.sys",
+   "samples": 30,
+   "pct_of_ui_samples": 0.2
+  },
+  {
+   "module": "textshaping.dll",
+   "samples": 27,
+   "pct_of_ui_samples": 0.1
+  }
+ ]
+}
