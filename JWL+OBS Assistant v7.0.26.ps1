@@ -44,6 +44,18 @@ try {
 catch {}
 
 # =============================
+# == JWL Assistant v7.0.26 ==
+# =============================
+# New in v7.0.26 (includes everything from v7.0.25, listed below):
+# - Settings > User interface - Mouse - CPU Monitor: new "CPU Monitor" box with an Enable tick (off by default) and an interval list (5, 10, 30 or
+#   60 seconds, default 10). While on, the log gets one line per interval with the share of the whole CPU used by this app, Tesseract OCR, JW Library,
+#   Zoom, OBS and OnlyT (plus this app's memory); the status bar shows the live "app" and "all" (total) values next to the version
+# - Settings > CPU Monitor box: separate tick "Show the Zoom scan load in the status bar": live "Zoom scans N%" (share of time the background
+#   scans are asking Zoom something), green up to 45%, yellow up to 65%, red above; same interval list
+# - Zoom: when the meeting window is open but none of its controls can be read (Zoom hides its toolbar; seen after an app restart in a running
+#   meeting), the log now says so (with the Zoom setting that fixes it) after 20 s, and Join Zoom sends the meeting link again after 15 s
+#   instead of only refreshing the status
+# =============================
 # == JWL Assistant v7.0.25 ==
 # =============================
 # New in v7.0.25 (includes everything from v7.0.24, listed below):
@@ -230,7 +242,7 @@ catch {}
 # ever invoked across threads, so there is nothing to deadlock on.
 # Safety nets: background thread (dies with the process), hard limit of 45 s, TopMost dropped after 20 s,
 # Close-JwlSplash is idempotent and never throws. Set the environment variable JWL_NO_SPLASH=1 to start without it.
-$script:AppVersionTag = 'v7.0.25'   # single source of the version: splash, window title, update check, "Ready" log line
+$script:AppVersionTag = 'v7.0.26'   # single source of the version: splash, window title, update check, "Ready" log line
 $script:_jwlSplash = $null
 
 function Start-JwlSplash {
@@ -587,6 +599,7 @@ $script:_autoHandLastScanMs = 0            # duration of the last Auto Hand Aler
 $script:_attendanceNoDataStreak = 0        # Attendance reads in a row without poll data (the pause between reads grows with it)
 $script:_zoomLoad = $null                  # scan load measurement (see Register-ZoomScanLoad)
 $script:_zoomLoadSummarySec = 300          # how often the scan load summary is logged
+$script:_zoomLoadCum = @{ TotalMs = 0.0; IdleMs = 0.0; Scan = @{} }   # running totals of the scan load (see Register-ZoomScanLoad, Step-ZoomLoadReadout)
 $script:_zoomScansStopped = $false         # set when the app is closing: no Zoom scan starts any more (see Stop-ZoomScanners)
 $script:_attendanceYieldSince = $null      # since when Attendance is held back by a slow Waiting Room / Hand scan (see Test-ZoomAttendanceYield)
 # Pacing of the background Zoom scans: pause = Factor x last scan time, between Min and Max (see Get-ZoomScanPauseMs).
@@ -2825,7 +2838,10 @@ function Update-WpfShellStatusBar {
             $updText = [string]$updSrc.Text
             $updTag = [string]$updSrc.Tag
             # The main label stays short (fixed-width button above it); the status bar has room for the version.
-            if (-not [string]::IsNullOrWhiteSpace($updTag) -and ($updText -eq 'Up to date' -or $updText -eq 'Update available' -or $updText -eq 'Dev build')) { $updText = "${updText}: $updTag" }
+            if (-not [string]::IsNullOrWhiteSpace($updTag) -and ($updText -eq 'Up to date' -or $updText -eq 'Update available' -or $updText -eq 'Dev build')) {
+                # While the readouts need the room, the version alone is shown (the colour still tells the update status)
+                $updText = if ($script:_cpuMonLiveText -or $script:_zoomLoadLiveText) { $updTag } else { "${updText}: $updTag" }
+            }
             $updLabel.Text = $updText
             $uc = $updSrc.ForeColor
             if ($uc.ToArgb() -eq [System.Drawing.Color]::LightGray.ToArgb()) { $updLabel.Foreground = ConvertTo-WpfBrush (Get-ThemeKit (Test-IsDarkTheme)).Text }
@@ -2845,6 +2861,32 @@ function Update-WpfShellStatusBar {
             if ([string]$zoomHealthLabel.ToolTip -ne $zTip) { $zoomHealthLabel.ToolTip = $zTip }
         }
         $otUpdLabel = $w.FindName('OnlyTUpdateLabel')
+        $cpuLabel = $w.FindName('CpuMonLabel')
+        if ($cpuLabel) {
+            # Live CPU Monitor reading next to the version (Settings > User interface - Mouse - CPU Monitor); hidden while the start-up progress line takes the spot
+            $cpuText = [string]$script:_cpuMonLiveText   # cleared by Update-CpuMonitor when the CPU Monitor is off
+            $wantCpu = if ($cpuText -and -not $startupShown) { [System.Windows.Visibility]::Visible } else { [System.Windows.Visibility]::Collapsed }
+            if ($cpuLabel.Visibility -ne $wantCpu) { $cpuLabel.Visibility = $wantCpu }
+            if ($cpuText -and $cpuLabel.Text -ne $cpuText) {
+                $cpuLabel.Text = $cpuText
+                $cpuLabel.ToolTip = [string]$script:_cpuMonLiveTip
+                $cpuLabel.Foreground = ConvertTo-WpfBrush (Get-ThemeKit (Test-IsDarkTheme)).Text
+            }
+        }
+        $zlLabel = $w.FindName('ZoomLoadLabel')
+        if ($zlLabel) {
+            # Live Zoom scan load (green / yellow / red); the readout text and level come from Step-ZoomLoadReadout
+            $zlText = [string]$script:_zoomLoadLiveText   # cleared by Update-CpuMonitor when the readout is off
+            $wantZl = if ($zlText -and -not $startupShown) { [System.Windows.Visibility]::Visible } else { [System.Windows.Visibility]::Collapsed }
+            if ($zlLabel.Visibility -ne $wantZl) { $zlLabel.Visibility = $wantZl }
+            if ($zlText -and ($zlLabel.Text -ne $zlText -or $script:_zoomLoadLiveLevel -ne $script:_zoomLoadShownLevel)) {
+                $zlLabel.Text = $zlText
+                $zlLabel.ToolTip = [string]$script:_zoomLoadLiveTip
+                $script:_zoomLoadShownLevel = $script:_zoomLoadLiveLevel
+                $zlRgb = switch ([string]$script:_zoomLoadLiveLevel) { 'red' { [System.Drawing.Color]::FromArgb(230, 40, 40) } 'yellow' { [System.Drawing.Color]::FromArgb(230, 160, 0) } default { [System.Drawing.Color]::FromArgb(0, 170, 0) } }
+                $zlLabel.Foreground = ConvertTo-WpfBrush $zlRgb
+            }
+        }
         if ($otUpdLabel) {
             $wantOt = if ($script:_otUpdateAvail -and -not $startupShown) { [System.Windows.Visibility]::Visible } else { [System.Windows.Visibility]::Collapsed }
             if ($otUpdLabel.Visibility -ne $wantOt) { $otUpdLabel.Visibility = $wantOt }
@@ -6242,6 +6284,8 @@ function Show-WpfShellPreview {
         <TextBlock x:Name="ObsStatusLabel" Grid.Column="0" VerticalAlignment="Center" Margin="12,0" FontSize="12" FontWeight="SemiBold"/>
         <TextBlock x:Name="UpdateStatusLabel" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12" Cursor="Hand" ToolTip="App update status - click to check / open the download"/>
         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock x:Name="CpuMonLabel" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12" Visibility="Collapsed" ToolTip="CPU Monitor"/>
+          <TextBlock x:Name="ZoomLoadLabel" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12" FontWeight="SemiBold" Visibility="Collapsed" ToolTip="Zoom scan load"/>
           <TextBlock x:Name="ZoomHealthLabel" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12" FontWeight="SemiBold" Foreground="#FF9A1E" Cursor="Hand" Visibility="Collapsed" Text="&#x26A0; Zoom" ToolTip="Zoom is responding slowly or its status keeps flipping - click to pause all background Zoom scans for 2 minutes (restarting Zoom usually fixes it)"/>
           <TextBlock x:Name="OnlyTUpdateLabel" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12" FontWeight="SemiBold" Foreground="#2EB82E" Visibility="Collapsed" Text="OnlyT update available!" ToolTip="A new OnlyT version is available - its window is left open so you can see the green update button"/>
         </StackPanel>
@@ -9152,6 +9196,9 @@ $script:Cfg = [ordered]@{
         ScaleLevel = 0          # 0=Standard(100%) 1=Medium(125%) 2=Large(150%)
         UseNewUI   = $true      # Preview build defaults to the new WPF shell; the old WinForms window remains only as the engine
         MouseLockEnabled = $true   # row 1 button + Ctrl+Alt+L that keep the mouse pointer on the main monitor (Settings > User Interface)
+        CpuMonitorEnabled = $false # one log line per CpuMonitorSeconds with the CPU share of this app, JW Library, Zoom, OBS and OnlyT (Settings > User Interface)
+        CpuMonitorSeconds = 10     # reading interval of the CPU Monitor and of the Zoom scan readout: 5, 10, 30 or 60
+        ZoomLoadReadoutEnabled = $false   # live "Zoom scans N%" readout (green / yellow / red) next to the version in the status bar
     }
 
     OnlyT = [ordered]@{
@@ -9630,7 +9677,7 @@ function Import-Settings {
         }
 
         if ($c.UI) {
-            foreach ($k in 'Theme', 'ScaleLevel', 'UseNewUI', 'MouseLockEnabled') {
+            foreach ($k in 'Theme', 'ScaleLevel', 'UseNewUI', 'MouseLockEnabled', 'CpuMonitorEnabled', 'CpuMonitorSeconds', 'ZoomLoadReadoutEnabled') {
                 if ($c.UI.PSObject.Properties.Name -contains $k) { $script:Cfg.UI[$k] = $c.UI.$k }
             }
             # WPF shell preview (Phase 2 scaffold) window position/size memory.
@@ -19677,7 +19724,7 @@ function Show-SettingsDialog {
         @{ Key = 'OBS'; Title = 'OBS Control' },
         @{ Key = 'PiP'; Title = 'PiP Media' },
         @{ Key = 'CamPreview'; Title = 'Live Camera Preview' },
-        @{ Key = 'NewUI'; Title = 'User Interface' },
+        @{ Key = 'NewUI'; Title = 'User interface - Mouse - CPU Monitor' },
         @{ Key = 'OnlyT'; Title = 'OnlyT control' },
         @{ Key = 'StartMenu'; Title = 'Start menu (red power button)' },
         @{ Key = 'Zoom'; Title = 'Zoom Settings' },
@@ -20922,6 +20969,53 @@ THIS SETTING
         $grpNewUi.Controls.Add($btnMouseLockInfo)
 
         $y += 108 + 10
+
+        # CPU Monitor box: off by default; one log line a minute while it is on
+        $grpCpuMon = New-Object System.Windows.Forms.GroupBox
+        $grpCpuMon.Text = "CPU Monitor"
+        $grpCpuMon.Location = Pt 14 $y
+        $grpCpuMon.Size = Sz 792 78
+        $panel.Controls.Add($grpCpuMon)
+
+        $chkCpuMonitor = New-Object System.Windows.Forms.CheckBox
+        $chkCpuMonitor.Text = "Enable CPU Monitor - one log line every"
+        $chkCpuMonitor.AutoSize = $true
+        $chkCpuMonitor.Location = Pt 10 24
+        $chkCpuMonitor.Checked = [bool]$script:Cfg.UI.CpuMonitorEnabled
+        $grpCpuMon.Controls.Add($chkCpuMonitor)
+
+        $cmbCpuMonSecs = New-Object System.Windows.Forms.ComboBox
+        $cmbCpuMonSecs.DropDownStyle = 'DropDownList'
+        [void]$cmbCpuMonSecs.Items.AddRange(@('5', '10', '30', '60'))
+        $cpuSecsCfg = '10'; try { $cpuSecsCfg = [string][int]$script:Cfg.UI.CpuMonitorSeconds } catch {}
+        $cmbCpuMonSecs.SelectedItem = $cpuSecsCfg
+        if ($cmbCpuMonSecs.SelectedIndex -lt 0) { $cmbCpuMonSecs.SelectedItem = '10' }
+        $cmbCpuMonSecs.Size = Sz 56 24
+        $cmbCpuMonSecs.Location = Pt ([int]($chkCpuMonitor.Left + $chkCpuMonitor.PreferredSize.Width + 6)) 22
+        $grpCpuMon.Controls.Add($cmbCpuMonSecs)
+        $lblCpuMonSecs = New-Object System.Windows.Forms.Label
+        $lblCpuMonSecs.Text = "seconds"
+        $lblCpuMonSecs.AutoSize = $true
+        $lblCpuMonSecs.Location = Pt ([int]($cmbCpuMonSecs.Left + $cmbCpuMonSecs.Width + 6)) 26
+        $grpCpuMon.Controls.Add($lblCpuMonSecs)
+
+        $chkZoomLoad = New-Object System.Windows.Forms.CheckBox
+        $chkZoomLoad.Text = "Show the Zoom scan load in the status bar (how busy the app keeps Zoom: green = normal, yellow = high, red = too high)"
+        $chkZoomLoad.AutoSize = $true
+        $chkZoomLoad.Location = Pt 10 52
+        $chkZoomLoad.Checked = [bool]$script:Cfg.UI.ZoomLoadReadoutEnabled
+        $grpCpuMon.Controls.Add($chkZoomLoad)
+
+        $lblCpuMonHint = New-Object System.Windows.Forms.Label
+        $lblCpuMonHint.Text = "CPU Monitor: writes the share of the whole CPU used by this app (including the OCR capture), Tesseract OCR, JW Library, Zoom, OBS and OnlyT (and this app's memory) to the log and shows 'app' and 'all' (the total of these programs) next to the version. Zoom scan load: the share of time the app's background scans (status, Hand Alert, Waiting Room, Attendance) are asking Zoom something; green up to 45%, yellow up to 65%, red above. Both use the interval chosen above: 10 s is a good everyday choice, 5 s shows short spikes, 60 s keeps the log small. Changes take effect when you press OK."
+        $lblCpuMonHint.AutoSize = $true
+        $lblCpuMonHint.MaximumSize = Sz 770 0
+        $lblCpuMonHint.Location = Pt 10 78
+        $lblCpuMonHint.ForeColor = [System.Drawing.Color]::DarkSlateGray
+        $grpCpuMon.Controls.Add($lblCpuMonHint)
+
+        $grpCpuMon.Height = [int]($lblCpuMonHint.Top + $lblCpuMonHint.GetPreferredSize([System.Drawing.Size]::Empty).Height + 16)
+        $y += $grpCpuMon.Height + 10
     }   # end of page: User Interface
 
     # ======== OnlyT control (start / stop the OnlyT meeting timer from the main screen) ========
@@ -23419,6 +23513,10 @@ TIPS
             $mouseLockWasOn = [bool]$script:Cfg.UI.MouseLockEnabled
             $script:Cfg.UI.MouseLockEnabled = [bool]$chkMouseLock.Checked
             if ($mouseLockWasOn -ne [bool]$script:Cfg.UI.MouseLockEnabled) { try { Update-MouseLockEnabled } catch { Log "Mouse lock: $_" } }
+            $script:Cfg.UI.CpuMonitorEnabled = [bool]$chkCpuMonitor.Checked
+            if ($cmbCpuMonSecs.SelectedItem) { $script:Cfg.UI.CpuMonitorSeconds = [int]$cmbCpuMonSecs.SelectedItem }
+            $script:Cfg.UI.ZoomLoadReadoutEnabled = [bool]$chkZoomLoad.Checked
+            try { Update-CpuMonitor } catch { Log "CPU Monitor: $_" }
         }
         if ($stBuilt['OnlyT']) {
             $script:Cfg.OnlyT.Enabled = [bool]$chkOnlyT.Checked
@@ -24052,12 +24150,16 @@ function Register-ZoomScanLoad([string]$Name, [string]$Phase, [int]$ElapsedMs = 
         foreach ($stale in @($t.Active.Keys | Where-Object { ($now - $t.Active[$_]).TotalSeconds -gt 120 })) { $t.Active.Remove($stale) }
         # The time since the previous event counts for the number of scans that were running during it: none, one, or two and more
         $t.Overlap[[Math]::Min(2, $t.Active.Count)] += ($now - $t.Last).TotalMilliseconds
+        # Running totals that are never reset (the live Zoom scan readout in the status bar reads the difference between two readings)
+        $cum = $script:_zoomLoadCum
+        $cum.TotalMs += ($now - $t.Last).TotalMilliseconds
+        if ($t.Active.Count -eq 0) { $cum.IdleMs += ($now - $t.Last).TotalMilliseconds }
         $t.Last = $now
         if (-not $t.Scans.ContainsKey($Name)) { $t.Scans[$Name] = @{ N = 0; TotalMs = 0; MaxMs = 0; Skipped = 0; Paced = 0; Killed = 0 } }
         $s = $t.Scans[$Name]
         switch ($Phase) {
             'start' { $t.Active[$Name] = $now }
-            'end' { $t.Active.Remove($Name); $s.N++; $s.TotalMs += $ElapsedMs; if ($ElapsedMs -gt $s.MaxMs) { $s.MaxMs = $ElapsedMs } }
+            'end' { $t.Active.Remove($Name); $s.N++; $s.TotalMs += $ElapsedMs; if ($ElapsedMs -gt $s.MaxMs) { $s.MaxMs = $ElapsedMs }; $cum.Scan[$Name] = [double]$cum.Scan[$Name] + $ElapsedMs }
             'kill' { $t.Active.Remove($Name); $s.Killed++ }
             'skip' { $s.Skipped++ }
             'paced' { $s.Paced++ }
@@ -29410,6 +29512,11 @@ function Get-OcrText([System.Drawing.Bitmap]$bmp) {
     finally { $script:_ocrInFlight = $false }
 }
 
+function Add-TesseractCpu($p) {
+    # Tesseract runs for a fraction of a second per OCR pass, so the CPU Monitor (which only reads processes that are still running)
+    # would never see it: each pass adds its CPU time here just before the process object is released.
+    try { $script:_tessCpuMs = [double]$script:_tessCpuMs + $p.TotalProcessorTime.TotalMilliseconds } catch {}
+}
 function Invoke-OcrTextCore([System.Drawing.Bitmap]$bmp) {
     $tpath = $script:Cfg.Tesseract
     if (-not (Test-Path $tpath)) { Log "Tesseract not found: $tpath"; return "" }
@@ -29445,7 +29552,7 @@ function Invoke-OcrTextCore([System.Drawing.Bitmap]$bmp) {
             try { $txt = $stdoutTask.Result } catch { Log "Get-OcrText: failed reading tesseract output: $_" }
         }
     }
-    finally { try { $p.Dispose() }catch {}; try { Remove-Item $tmp -EA SilentlyContinue }catch {} }
+    finally { Add-TesseractCpu $p; try { $p.Dispose() }catch {}; try { Remove-Item $tmp -EA SilentlyContinue }catch {} }
     return ($txt -replace '\s+', ' ').Trim()
 }
 
@@ -29492,6 +29599,7 @@ function Get-OcrTextAsync([System.Drawing.Bitmap]$bmp, [scriptblock]$OnResult) {
             else {
                 try { $txt = ($c.Task.Result -replace '\s+', ' ').Trim() } catch { Log "Get-OcrTextAsync: failed reading tesseract output: $_" }
             }
+            Add-TesseractCpu $c.P
             try { $c.P.Dispose() } catch {}
             try { Remove-Item $c.Tmp -EA SilentlyContinue } catch {}
             $script:_ocrAsyncBusy = $false
@@ -31001,6 +31109,7 @@ function Start-ZoomStatusRunspace {
                 $script:_statusPS = $null
 
                 if ($status -and $status['Found']) {
+                    $script:_zoomUnreadableSince = $null   # the meeting window's controls can be read again
                     $st = $status['StatusText']
                     try {
                         $pm = $status['MicOn']
@@ -31090,9 +31199,16 @@ function Start-ZoomStatusRunspace {
                         # Zoom Meeting window is alive but UIA pane tree shuffled (e.g. participant admitted).
                         # Keep current green/grey state — don't go grey until the window itself disappears.
                         $script:_zoomGoneSince = $null
+                        # Zoom hides its toolbar when the mouse is away: the window is there but nothing in it can be read.
+                        # Remember since when, so Join Zoom can join again, and say what is going on (instead of only "pane not found").
+                        if (-not $script:_zoomUnreadableSince) { $script:_zoomUnreadableSince = Get-Date }
+                        if (((Get-Date) - $script:_zoomUnreadableSince).TotalSeconds -ge 20) {
+                            Write-ThrottledLog 'ZoomUnreadable' "Zoom: the meeting window is open but its controls cannot be read (Zoom hides its toolbar). Move the mouse over the Zoom window, turn on Zoom > Settings > Accessibility > 'Always show meeting controls', or press Join Zoom to join again" 120
+                        }
                         Write-ThrottledLog 'ZoomParticipant' "Zoom pane not found ($reason) but window alive — keeping status" 5
                     }
                     else {
+                        $script:_zoomUnreadableSince = $null   # no meeting window any more
                         if ($script:ZoomParticipantFound) {
                             Update-ZoomStatusIcons @{ Found = $false }
                             Log 'Refresh-ZoomStatus: Zoom participant no longer detected'
@@ -32739,7 +32855,17 @@ function Start-ZoomJoinOrRefresh {
         }
     }
 
-    if ($meetingProc) {
+    if ($meetingProc -and $script:_zoomUnreadableSince -and -not $script:ZoomParticipantFound -and (((Get-Date) - $script:_zoomUnreadableSince).TotalSeconds -ge 15)) {
+        # The meeting window is open, but for 15+ s none of its controls could be read (hidden toolbar / half-built window):
+        # refreshing the status would only repeat that, so send the meeting link again (Zoom brings the meeting forward or joins again)
+        Log "Zoom Join/Refresh: the meeting window is open but its controls cannot be read - sending the meeting link again"
+        $script:_zoomUnreadableSince = $null
+        try { Reset-ZoomMeetingPanelState } catch {}
+        $script:_joinWatchdogUsed = $false
+        Start-ZoomStartup 'run'
+        Start-ZoomJoinMeeting
+    }
+    elseif ($meetingProc) {
         # Already inside a meeting: refresh status synchronously (fast, like v5.1.1)
         Log "Zoom Join/Refresh: Zoom meeting window detected - refreshing status only"
         # Show a 'syncing' colour on mic/cam buttons so user knows something is happening
@@ -32807,6 +32933,156 @@ function Start-PerfProbe {
         })
     $script:_perfProbeTimer.Start()
 }
+
+# CPU Monitor (Settings > User interface - Mouse - CPU Monitor): once a minute one log line with the share of the WHOLE CPU used by
+# this app, Tesseract OCR, JW Library, Zoom, OBS and OnlyT. Reads only the processes' CPU time (no UI Automation, nothing is sent to any program).
+# When another program is added to the monitor, also update the text under Settings > CPU Monitor and the version notes.
+# Per process id, so a program that closed or restarted between two readings cannot produce a wrong number.
+$script:_cpuMonTimer = $null
+$script:_cpuMonPrev = @{}
+$script:_cpuMonPrevAt = $null
+$script:_tessCpuMs = 0.0         # CPU time of all finished Tesseract OCR passes (added by Add-TesseractCpu)
+$script:_cpuMonTessPrev = 0.0
+function Step-CpuMonitor {
+    if ($script:ShuttingDown) { return }
+    $now = Get-Date
+    $cores = [Environment]::ProcessorCount
+    $groups = [ordered]@{ 'JWL Assistant' = @('@self'); 'Tesseract OCR' = @('@tess'); 'JW Library' = @('JWLibrary'); 'Zoom' = @('Zoom', 'CptHost'); 'OBS' = @('obs64'); 'OnlyT' = @('OnlyT') }
+    $cur = @{}
+    $sums = [ordered]@{}
+    $appMb = 0
+    foreach ($g in $groups.Keys) {
+        $sum = 0.0; $any = $false
+        foreach ($n in $groups[$g]) {
+            if ($n -eq '@tess') {
+                # CPU time of the Tesseract passes that finished since the last reading (see Add-TesseractCpu)
+                $tessNow = [double]$script:_tessCpuMs
+                $sum += [Math]::Max(0.0, $tessNow - [double]$script:_cpuMonTessPrev)
+                $script:_cpuMonTessPrev = $tessNow
+                $any = $true
+                continue
+            }
+            $procs = if ($n -eq '@self') { @([System.Diagnostics.Process]::GetCurrentProcess()) } else { @([System.Diagnostics.Process]::GetProcessesByName($n)) }
+            foreach ($p in $procs) {
+                try {
+                    $key = "$g|$($p.Id)"
+                    $t = $p.TotalProcessorTime.TotalMilliseconds
+                    $cur[$key] = $t
+                    $any = $true
+                    if ($n -eq '@self') { $appMb = [int]($p.WorkingSet64 / 1MB) }
+                    if ($script:_cpuMonPrev.ContainsKey($key)) { $sum += [Math]::Max(0.0, $t - $script:_cpuMonPrev[$key]) }
+                }
+                catch {}
+                finally { try { $p.Dispose() } catch {} }
+            }
+        }
+        $sums[$g] = if ($any) { $sum } else { $null }
+    }
+    $wallMs = if ($script:_cpuMonPrevAt) { ($now - $script:_cpuMonPrevAt).TotalMilliseconds } else { 0 }
+    $script:_cpuMonPrev = $cur
+    $script:_cpuMonPrevAt = $now
+    if ($wallMs -lt 1000) { return }   # first reading only sets the starting point
+    $pcts = [ordered]@{}
+    $all = 0.0
+    foreach ($g in $sums.Keys) {
+        if ($null -ne $sums[$g]) { $pcts[$g] = ($sums[$g] / $wallMs) * 100.0 / $cores; $all += $pcts[$g] }
+    }
+    $fmt = { param($v) [string]::Format([System.Globalization.CultureInfo]::InvariantCulture, '{0:0.0}%', $v) }
+    $parts = foreach ($g in $sums.Keys) { if ($pcts.Contains($g)) { "$g " + (& $fmt $pcts[$g]) } else { "$g -" } }
+    Log "CPU Monitor (share of the whole CPU, $cores logical cores): $($parts -join ', ') | app memory $appMb MB"
+    # Live readout in the status bar (see Update-WpfShellStatusBar): this app and the total of all programs above
+    $appPct = if ($pcts.Contains('JWL Assistant')) { $pcts['JWL Assistant'] } else { 0.0 }
+    $script:_cpuMonLiveText = "CPU: app " + (& $fmt $appPct) + " | all " + (& $fmt $all)
+    $script:_cpuMonLiveTip = "CPU Monitor - share of the whole CPU ($cores logical cores)`r`n" + ($parts -join "`r`n") + "`r`nApp memory $appMb MB"
+}
+# Live Zoom scan load for the status bar (Settings > CPU Monitor box > "Show the Zoom scan load"): the share of the time since the last
+# reading in which at least one background scan (status, Hand Alert, Waiting Room, Attendance) was asking Zoom something. It uses the
+# running totals kept by Register-ZoomScanLoad, so it needs no extra Zoom access. Level: green up to Yellow, yellow up to Red, red above.
+$script:_zoomLoadLevels = @{ Yellow = 45; Red = 65 }
+$script:_zoomLoadLiveText = ''
+$script:_zoomLoadLiveTip = ''
+$script:_zoomLoadLiveLevel = 'green'
+$script:_zoomLoadShownLevel = ''
+$script:_zlPrev = $null
+function Step-ZoomLoadReadout {
+    if ($script:ShuttingDown) { return }
+    $c = $script:_zoomLoadCum
+    $snap = @{ Total = [double]$c.TotalMs; Idle = [double]$c.IdleMs; Scan = @{} }
+    foreach ($k in @($c.Scan.Keys)) { $snap.Scan[$k] = [double]$c.Scan[$k] }
+    $prev = $script:_zlPrev
+    $script:_zlPrev = $snap
+    if (-not $prev) { return }   # first reading only sets the starting point
+    $totalD = $snap.Total - $prev.Total
+    if ($totalD -lt 1000) { return }
+    $busy = [Math]::Max(0.0, [Math]::Min(100.0, 100.0 * (1.0 - ($snap.Idle - $prev.Idle) / $totalD)))
+    $lvl = if ($busy -gt [double]$script:_zoomLoadLevels.Red) { 'red' } elseif ($busy -gt [double]$script:_zoomLoadLevels.Yellow) { 'yellow' } else { 'green' }
+    $inv = [System.Globalization.CultureInfo]::InvariantCulture
+    $lines = foreach ($k in ($snap.Scan.Keys | Sort-Object)) {
+        $d = $snap.Scan[$k] - [double]$prev.Scan[$k]
+        "$k " + [string]::Format($inv, '{0:0}%', [Math]::Max(0.0, 100.0 * $d / $totalD))
+    }
+    $script:_zoomLoadLiveText = 'Zoom scans ' + [string]::Format($inv, '{0:0}%', $busy)
+    $script:_zoomLoadLiveLevel = $lvl
+    $script:_zoomLoadLiveTip = "Zoom scan load - share of the last $([int][Math]::Round($totalD / 1000)) s in which a background scan was asking Zoom something`r`n" + ($lines -join "`r`n") + "`r`nGreen up to $($script:_zoomLoadLevels.Yellow)%, yellow up to $($script:_zoomLoadLevels.Red)%, red above"
+}
+
+# One timer serves both readouts (CPU Monitor and Zoom scan load); it runs while either is ticked in Settings.
+function Update-CpuMonitor {
+    $wantCpu = $false; $wantZl = $false
+    try { $wantCpu = [bool]$script:Cfg.UI.CpuMonitorEnabled } catch {}
+    try { $wantZl = [bool]$script:Cfg.UI.ZoomLoadReadoutEnabled } catch {}
+    $secs = 10
+    try { $secs = [int]$script:Cfg.UI.CpuMonitorSeconds } catch {}
+    if ($secs -notin 5, 10, 30, 60) { $secs = 10 }
+    $want = $wantCpu -or $wantZl
+    # A changed interval restarts the timer with the new one (both readouts take a fresh starting point)
+    if ($want -and $script:_cpuMonTimer -and [int]$script:_cpuMonTimer.Interval -ne ($secs * 1000)) {
+        try { $script:_cpuMonTimer.Stop(); $script:_cpuMonTimer.Dispose() } catch {}
+        $script:_cpuMonTimer = $null
+        $script:_cpuMonCpuOn = $false; $script:_zlOn = $false
+    }
+    if ($want -and -not $script:_cpuMonTimer) {
+        $script:_cpuMonTimer = New-Object System.Windows.Forms.Timer
+        $script:_cpuMonTimer.Interval = $secs * 1000
+        $script:_cpuMonTimer.Add_Tick({
+                try {
+                    if ([bool]$script:Cfg.UI.CpuMonitorEnabled) { Step-CpuMonitor }
+                    if ([bool]$script:Cfg.UI.ZoomLoadReadoutEnabled) { Step-ZoomLoadReadout }
+                }
+                catch {}
+            })
+        $script:_cpuMonTimer.Start()
+    }
+    elseif (-not $want -and $script:_cpuMonTimer) {
+        try { $script:_cpuMonTimer.Stop(); $script:_cpuMonTimer.Dispose() } catch {}
+        $script:_cpuMonTimer = $null
+    }
+    if ($wantCpu -and -not $script:_cpuMonCpuOn) {
+        $script:_cpuMonCpuOn = $true
+        $script:_cpuMonPrev = @{}; $script:_cpuMonPrevAt = $null
+        Step-CpuMonitor   # starting point; the first line follows one interval later
+        Log "CPU Monitor: on (one log line every $secs s)"
+    }
+    elseif (-not $wantCpu -and $script:_cpuMonCpuOn) {
+        $script:_cpuMonCpuOn = $false
+        $script:_cpuMonLiveText = ''
+        Log 'CPU Monitor: off'
+    }
+    if ($wantZl -and -not $script:_zlOn) {
+        $script:_zlOn = $true
+        $script:_zlPrev = $null
+        Step-ZoomLoadReadout
+        Log "Zoom scan load readout: on (every $secs s)"
+    }
+    elseif (-not $wantZl -and $script:_zlOn) {
+        $script:_zlOn = $false
+        $script:_zoomLoadLiveText = ''
+        Log 'Zoom scan load readout: off'
+    }
+}
+$script:_cpuMonCpuOn = $false
+$script:_zlOn = $false
+try { Update-CpuMonitor } catch { Log "CPU Monitor: could not start - $_" }
 
 try { Start-AutoHandAlertMonitor } catch { Log "Auto Hand Alert: could not start - $_" }
 # OBS auto-minimize (Settings > OBS Control): a light check every 3 s, it only acts when the option is ticked
