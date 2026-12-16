@@ -44,6 +44,98 @@ try {
 catch {}
 
 # =============================
+# == JWL Assistant v7.0.27 ==
+# =============================
+# New in v7.0.27 (includes everything from v7.0.26 and the 26a to 26n changes, listed below): release version, no further code changes
+# =============================
+# == JWL Assistant v7.0.26n ==
+# =============================
+# New in v7.0.26n (working copy, includes v7.0.26m):
+# - Zoom cold start, shorter waits: the cold-start gate now opens as soon as a meeting window has existed for 10 s (30 s at most; it was 90 s), and
+#   the separate check of a blind app runs 8 s after the first unreadable read on a cold start (45 s otherwise), then every 30 s
+# - Zoom cold start, more log lines: every cold-start check result (time, number of meeting windows, most elements in one), how Zoom was started
+#   (directly by the app, as its child process), and a second helper started in a minimized window with its output written to a file, to show
+#   whether the way a helper is started changes what it can see of Zoom (it only logs, it decides nothing)
+# - Web Presenter: the setup window (website + controls on the main monitor) is now always on top, like Zoom's meeting window, so on a small
+#   monitor it no longer opens hidden behind Zoom, and clicking it brings it back above Zoom
+# - Web Presenter: starting the mirror keeps the page as the setup window shows it. The mirror is now the setup view enlarged to the projector
+#   monitor (same page width), so it no longer lays the page out much wider with empty bars at the sides that had to be zoomed away by hand
+# =============================
+# == JWL Assistant v7.0.26m ==
+# =============================
+# New in v7.0.26m (working copy, includes v7.0.26l):
+# - Zoom cold start: when the app started Zoom itself, the cold-start check had seen the meeting window fully loaded (60 or more elements) and the
+#   app's first read afterwards still sees only an empty frame, the app is known to be blind. It now restarts itself about 10 s after that first read
+#   (it used to wait 45 s plus a separate check), and the meeting link is no longer sent again in the meantime. Everything else about the blind check
+#   (one restart only, cold start only, the diagnostic lines) is unchanged.
+# =============================
+# == JWL Assistant v7.0.26l ==
+# =============================
+# New in v7.0.26l (working copy, includes v7.0.26k) - diagnostic only, no change in what the app does:
+# - Zoom blind check: when the separate check runs, the log also lists every Zoom Meeting window as the app sees it and as the separate check
+#   sees it (window handle, number of elements, "Meeting tools" present, offscreen, size; the window the app chose is marked CHOSEN), so the next
+#   cold-start failure shows whether the app is blind or only looks at the wrong window. The automatic restart waits up to 25 s for the app's line.
+# =============================
+# == JWL Assistant v7.0.26k ==
+# =============================
+# New in v7.0.26k (working copy, includes v7.0.26j):
+# - Zoom blind check: the one automatic restart now only happens for a cold start: this run has never read Zoom and it is at most 5 minutes since
+#   Zoom was started by the app (or since the app started). It used to be allowed for the first 20 minutes of any run.
+# =============================
+# == JWL Assistant v7.0.26j ==
+# =============================
+# New in v7.0.26j (working copy, includes v7.0.26g to v7.0.26i):
+# - Zoom scan load: every reading of the status bar load (same interval as the CPU Monitor) is also written to the log, with the busy share,
+#   the level, each scan's share and the scans running at that moment, so load spikes can be analysed afterwards
+# - Auto Hand Alert (weekday meetings): a second FAST range, minutes 60 to 94 (35 minutes), besides minutes 15 to 26; the weekend is unchanged
+# - Polls count: when no data is read, the log says whether the Polls panel (or the Zoom meeting window) was not found, instead of always
+#   a fixed "no votes" message
+# =============================
+# == JWL Assistant v7.0.26g ==
+# =============================
+# New in v7.0.26g (working copy, includes v7.0.26f):
+# - Polls count: outside a live meeting (a test, or long before / after the meeting) the Polls readout no longer stops updating while the Polls
+#   panel is in use: one read every 5 minutes (never faster, so Zoom is hardly touched). It used to read once and then not again until the
+#   Polls readout was clicked. During a live meeting the reading speed is unchanged
+# =============================
+# == JWL Assistant v7.0.26f ==
+# =============================
+# New in v7.0.26f (working copy, includes v7.0.26e):
+# - Toggle Zoom: no new background Zoom scan (status, Waiting Room, Hand Alert, Attendance) starts for 8 s while the Zoom window is moved,
+#   so Zoom can answer the move at once (a restore took 5-6 s while Zoom was busy with the app's own scans at the start of a meeting).
+#   The log gets one line per toggle: how long it took, how long the window move and the JWL display re-sync took, and which scans
+#   were still running when it started; a move of 1.5 s or more says that Zoom was slow to answer
+# =============================
+# == JWL Assistant v7.0.26e ==
+# =============================
+# New in v7.0.26e (working copy, includes v7.0.26d):
+# - Toggle Zoom button: left-click now moves the Zoom window to the second monitor (or back when it is already there) at once; the menu
+#   (monitor, auto-start Auto Toggle after un-project, JWL Media Fix status) opens on right-click, in the new UI and the classic window.
+#   If Auto Toggle is running it is stopped automatically, without a question or dialog (it used to ask "First Stop Auto Toggle!" and wait
+#   for OK). Auto Toggle is only stopped when Zoom is really moved. The menu's "Stop AutoToggle first!" reminder is gone. Tooltips updated
+# =============================
+# == JWL Assistant v7.0.26d ==
+# =============================
+# New in v7.0.26d (working copy, includes v7.0.26c):
+# - Hand Alert A dot: right-click opens a menu to choose the scan speed yourself: green A (FAST), red A (SLOW, one scan every 10 s),
+#   grey A (PAUSED, no scanning) or back to the meeting schedule. Left-click still switches FAST on/off. The choice is not saved: it ends when
+#   Auto Hand Alert is switched off or the app is closed. A raised hand is only noticed while the scan runs (green or red), not while paused
+# - New UI: the Media button is only as wide as its icon, and PiP (shown when enabled in Settings) is its own button of the same size to the
+#   right of Media, orange = off, green = on (it was a small badge above Media). Same actions as before
+# =============================
+# == JWL Assistant v7.0.26c ==
+# =============================
+# New in v7.0.26c (working copy, includes v7.0.26 and the 26a/26b changes):
+# - Zoom status scan: when your own video tile is gone (Zoom puts the speaking participant's name on it, or does not show it), your mic and
+#   camera are read from your own row in the Participants list instead of searching the whole Zoom window (about 0.5 s instead of 7 s);
+#   the row is found by its "(me)" mark, so it works as host, co-host or participant
+# - Zoom status scan: after a scan of 2 s or more that found neither tile nor row, the next scan waits 3 x its duration (5-60 s); from minute 13
+#   of a live meeting every such miss backs off (doubling pause, max 60 s), from minute 100 at least 30 s, and the desktop-wide search is skipped
+#   once you were found earlier and otherwise runs at most once a minute (they made a lost tile cost three window searches per scan).
+#   A scan that finds you is never delayed
+# - Zoom: the "controls cannot be read (toolbar hidden)" message and the Join Zoom resend now apply only when the window shows (almost)
+#   nothing; a readable window without your tile or row says so instead
+# =============================
 # == JWL Assistant v7.0.26 ==
 # =============================
 # New in v7.0.26 (includes everything from v7.0.25, listed below):
@@ -242,7 +334,7 @@ catch {}
 # ever invoked across threads, so there is nothing to deadlock on.
 # Safety nets: background thread (dies with the process), hard limit of 45 s, TopMost dropped after 20 s,
 # Close-JwlSplash is idempotent and never throws. Set the environment variable JWL_NO_SPLASH=1 to start without it.
-$script:AppVersionTag = 'v7.0.26'   # single source of the version: splash, window title, update check, "Ready" log line
+$script:AppVersionTag = 'v7.0.27'   # single source of the version: splash, window title, update check, "Ready" log line
 $script:_jwlSplash = $null
 
 function Start-JwlSplash {
@@ -595,6 +687,17 @@ $script:_waitingRoomScanIntervalMs = 0     # start-to-start time of the last two
 $script:_waitingRoomMode = 'NORMAL'        # NORMAL / EASED (see Get-ZoomWaitingRoomPauseMs); logged when it changes
 $script:_waitingRoomFirstSeen = @{}        # NormalizedName -> [DateTime] the guest was first seen waiting (admission delay measurement)
 $script:_waitingRoomAdmitStats = @{ N = 0; TotalMs = 0; MaxMs = 0 }  # first seen -> admitted, reported in the scan load summary
+# Status scan (mic/camera icons) in a live meeting, minutes after the scheduled start (see Get-ZoomStatusPauseMs): from BackoffFromMinute a scan that
+# finds neither the tile nor the Participants row backs off (doubling pause, max 60 s) and skips the desktop-wide fallback once the user was found
+# earlier; from SlowFromMinute such a scan waits at least SlowSeconds. A scan that finds the user is never delayed.
+$script:_statusSchedule = @{ BackoffFromMinute = 13; SlowFromMinute = 100; SlowSeconds = 30 }
+# Cold Zoom start (the app starts Zoom itself): a new Zoom shows an empty window frame for up to a minute or more. If the app reads it then, its
+# UI Automation view of that window stays an empty frame for good (seen 2026-12-15: the app saw 5-9 elements while a new process saw 68-104).
+# So until a short-lived helper process sees the meeting window loaded (see Step-ZoomColdGate) no scan, Auto Polls or Join-button search touches Zoom.
+$script:_zoomColdGate = @{ Active = $false; Since = $null; Proc = $null; File = $null; StartedAt = $null; JoinSeen = $false; Timer = $null; LoadedAt = $null; LoadedElements = 0; MeetingSeenAt = $null }
+$script:_statusMissStreak = 0              # status scans in a row that did not find the user although the meeting window exists
+$script:_statusLastFoundAt = $null         # when the user was last found by a status scan (this app run)
+$script:_statusNextAt = $null              # earliest start of the next Zoom status scan after a long scan that did not find the user (see Get-ZoomStatusPauseMs)
 $script:_autoHandLastScanMs = 0            # duration of the last Auto Hand Alert scan (sets the pause before the next one)
 $script:_attendanceNoDataStreak = 0        # Attendance reads in a row without poll data (the pause between reads grows with it)
 $script:_zoomLoad = $null                  # scan load measurement (see Register-ZoomScanLoad)
@@ -608,28 +711,29 @@ $script:_zoomPace = @{
     WaitingRoomFactor = 0.5; WaitingRoomMinMs = 3000; WaitingRoomMaxMs = 10000; WaitingRoomBusySec = 120
     # Waiting Room EASED mode: from this minute of a LIVE meeting (just before the Auto Hand scan gets busy) the pause is at least EasedMs, so Zoom is
     # not asked too often by all scans. A guest seen waiting or admitted brings back the short pause for WaitingRoomBusySec.
-    WaitingRoomEaseFromMinute = 15; WaitingRoomEasedMs = 8000
+    WaitingRoomEaseFromMinute = 13; WaitingRoomEasedMs = 8000
     HandFactor        = 0.5; HandMinMs = 1000; HandMaxMs = 8000
     NoDataRampMs      = @(0, 0, 0, 90000, 90000, 90000, 120000)   # extra minimum pause after Nth read in a row without data (index capped)
 }
 # Auto Hand Alert scan speed during a live meeting (see Get-HandScanMode). Minutes after the scheduled start, both ends inclusive;
 # FAST inside the range; outside it the scan is PAUSED (grey: no automatic scan at all) while the meeting is live. LiveMinutes: how long
 # after the start a meeting still counts as live. With NO live meeting the scan runs SLOW (red, one scan per SlowSeconds) for testing.
+# Also = extra FAST ranges after the first one (same rules). Weekday: a second range from minute 60 for 35 minutes (60..94); the live meeting itself ends at LiveMinutes.
 $script:_handSchedule = @{
     SlowSeconds = 10; LiveMinutes = 120
-    Weekday     = @{ FastFrom = 15; FastTo = 26 }    # Mon-Fri
+    Weekday     = @{ FastFrom = 15; FastTo = 26; Also = @(@{ FastFrom = 60; FastTo = 94 }) }    # Mon-Fri
     Weekend     = @{ FastFrom = 45; FastTo = 109 }   # Sat-Sun
 }
-$script:_handForceFast = $false         # manual override: the A dot on the Hand Alert button forces FAST (never saved; ends with Auto Hand Alert)
+$script:_handForceMode = ''                 # manual choice from the A dot: '' = follow the meeting schedule, or 'FAST' / 'SLOW' / 'IDLE' forced (never saved; ends with Auto Hand Alert)
 $script:_handScanMode = 'FAST'          # last mode: FAST / SLOW / IDLE / OFF (drives the colour of the A dot)
 $script:_handModeAt = [DateTime]::MinValue
 $script:_handModeWhy = ''
 $script:_handBadgeHit = $false          # the last mouse press on the Hand Alert button landed on the A dot
 # Attendance (poll count) reading speed (see Get-ZoomAttendanceMode). The count matters from when the poll opens (before the meeting) until
-# ActiveToMinute minutes after the scheduled start; later it only needs a refresh now and then (late answers); after the live meeting ends there
-# are no automatic reads (a click on the Polls readout still reads at once). Weekday and weekend meetings use the same minutes.
+# ActiveToMinute minutes after the scheduled start; later it only needs a refresh now and then (late answers); outside a live meeting there is
+# one read every EasedSeconds while the Polls panel is in use (a click on the Polls readout still reads at once). Weekday and weekend meetings use the same minutes.
 # EarlyMinutes: how long before the start a meeting counts as "about to begin" (the poll is opened ahead of the start).
-$script:_attendanceSchedule = @{ ActiveToMinute = 15; EasedSeconds = 300; LiveMinutes = 120; EarlyMinutes = 30 }
+$script:_attendanceSchedule = @{ ActiveToMinute = 12; EasedSeconds = 300; LiveMinutes = 120; EarlyMinutes = 30 }
 $script:_attendanceMode = 'ACTIVE'      # last mode: ACTIVE / EASED / IDLE
 $script:_attendanceModeWhy = ''
 
@@ -867,6 +971,7 @@ function New-HandAlertWindow($screen) {
 
     $xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         WindowStyle="None"
         ResizeMode="NoResize"
         AllowsTransparency="True"
@@ -875,8 +980,29 @@ function New-HandAlertWindow($screen) {
         Topmost="True"
         WindowStartupLocation="Manual">
     <Grid Background="Transparent" IsHitTestVisible="False">
-        <TextBlock Text="✋" FontSize="650" Foreground="Yellow" Margin="__HANDMARGIN__"
-                   HorizontalAlignment="__HANDALIGN__" VerticalAlignment="Center"/>
+        <!-- Solid yellow raised hand with a black outline, black finger lines and a black palm mark (readable on any background) -->
+        <Viewbox Height="760" Stretch="Uniform" Margin="__HANDMARGIN__" HorizontalAlignment="__HANDALIGN__" VerticalAlignment="Center">
+            <Canvas Width="230" Height="310">
+                <Canvas.Resources>
+                    <GeometryGroup x:Key="HandShape" FillRule="Nonzero">
+                        <RectangleGeometry Rect="60,30,38,200" RadiusX="19" RadiusY="19"/>
+                        <RectangleGeometry Rect="98,5,40,225" RadiusX="20" RadiusY="20"/>
+                        <RectangleGeometry Rect="138,25,38,205" RadiusX="19" RadiusY="19"/>
+                        <RectangleGeometry Rect="176,70,34,160" RadiusX="17" RadiusY="17"/>
+                        <RectangleGeometry Rect="60,150,150,150" RadiusX="55" RadiusY="55"/>
+                        <RectangleGeometry Rect="72,130,36,130" RadiusX="18" RadiusY="18">
+                            <RectangleGeometry.Transform>
+                                <RotateTransform Angle="-35" CenterX="90" CenterY="250"/>
+                            </RectangleGeometry.Transform>
+                        </RectangleGeometry>
+                    </GeometryGroup>
+                </Canvas.Resources>
+                <Path Data="{StaticResource HandShape}" Fill="Black" Stroke="Black" StrokeThickness="18" StrokeLineJoin="Round"/>
+                <Path Data="{StaticResource HandShape}" Fill="Yellow"/>
+                <Path Data="M 98,40 L 98,172 M 138,40 L 138,172 M 176,78 L 176,172" Stroke="Black" StrokeThickness="7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                <Path Data="M 92,205 Q 104,250 152,266" Stroke="Black" StrokeThickness="7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent"/>
+            </Canvas>
+        </Viewbox>
     </Grid>
 </Window>
 "@
@@ -1115,7 +1241,7 @@ function Test-AutoHandAlertEnabled {
 #   FAST (green) = the normal pace (about every 1.75 s)
 #   IDLE (grey)  = PAUSED: no automatic scan at all (a live meeting, outside its FAST minutes)
 #   SLOW (red)   = one scan per _handSchedule.SlowSeconds (no live meeting: for testing outside meeting hours)
-# Order: manual FAST override (the A dot) > a hand is up > no readable schedule (FAST: never silently stop) > no live
+# Order: manual choice (the A dot: FAST, SLOW or PAUSED) > a hand is up > no readable schedule (FAST: never silently stop) > no live
 # meeting (SLOW) > the minutes since the scheduled start (weekday / weekend table in $script:_handSchedule): FAST inside, IDLE outside.
 # "Live" = now is between a scheduled start and start + LiveMinutes (Get-RunningMeetingStart). Any error means FAST.
 function Get-HandScanMode {
@@ -1123,7 +1249,7 @@ function Get-HandScanMode {
     $script:_handModeWhy = ''
     try {
         if (-not (Test-AutoHandAlertEnabled)) { return 'OFF' }
-        if ($script:_handForceFast) { $script:_handModeWhy = 'manual override'; return 'FAST' }
+        if ($script:_handForceMode) { $script:_handModeWhy = 'manual choice'; return [string]$script:_handForceMode }
         if ($script:_autoHandShown -or ($script:_autoHandPrev -and $script:_autoHandPrev.Count -gt 0)) { $script:_handModeWhy = 'a hand is up'; return 'FAST' }
         if (-not (Get-NextMeeting $Now)) { $script:_handModeWhy = 'no readable meeting schedule'; return 'FAST' }
         $start = Get-RunningMeetingStart $Now ([int]$script:_handSchedule.LiveMinutes)
@@ -1133,6 +1259,7 @@ function Get-HandScanMode {
         $w = if ($isWeekend) { $script:_handSchedule.Weekend } else { $script:_handSchedule.Weekday }
         $script:_handModeWhy = "minute $min of the $(if ($isWeekend) { 'weekend' } else { 'weekday' }) meeting"
         if ($min -ge [int]$w.FastFrom -and $min -le [int]$w.FastTo) { return 'FAST' }
+        foreach ($r in @($w.Also)) { if ($r -and $min -ge [int]$r.FastFrom -and $min -le [int]$r.FastTo) { return 'FAST' } }
         return 'IDLE'
     }
     catch { $script:_handModeWhy = 'schedule check failed'; return 'FAST' }
@@ -1153,15 +1280,134 @@ function Update-HandScanMode {
     return $m
 }
 
-# The A dot on the Hand Alert button: click = force FAST scanning (also outside meetings, e.g. for testing); click again = back to the schedule.
+# The A dot on the Hand Alert button. Left click = force FAST scanning (also outside meetings, e.g. for testing); click again = back to the schedule.
+# Right click = a menu (Show-HandScanModeMenu) to choose the scan speed yourself: green A (FAST), red A (SLOW), grey A (PAUSED, no scanning),
+# or back to the meeting schedule. The choice is never saved: it ends when Auto Hand Alert is switched off or the app closes.
 function Switch-HandScanOverride {
     if (-not (Test-AutoHandAlertEnabled)) { return }
-    $script:_handForceFast = -not $script:_handForceFast
-    Log "Auto Hand Alert: manual FAST override $(if ($script:_handForceFast) { 'ON - fast scanning until the A is clicked again' } else { 'OFF - back to the meeting schedule' })"
+    Set-HandScanOverride $(if ($script:_handForceMode) { '' } else { 'FAST' })
+}
+
+# $Mode: '' = follow the meeting schedule, 'FAST' (green A), 'SLOW' (red A) or 'IDLE' (grey A = PAUSED, no automatic scan)
+function Set-HandScanOverride([string]$Mode) {
+    if (-not (Test-AutoHandAlertEnabled)) { return }
+    if ($Mode -notin '', 'FAST', 'SLOW', 'IDLE') { return }
+    $script:_handForceMode = $Mode
+    $what = switch ($Mode) {
+        'FAST' { 'FAST (green A) - fast scanning until you change it' }
+        'SLOW' { "SLOW (red A) - one scan every $([int]$script:_handSchedule.SlowSeconds) s until you change it" }
+        'IDLE' { 'PAUSED (grey A) - no scanning until you change it' }
+        default { 'OFF - back to the meeting schedule' }
+    }
+    Log "Auto Hand Alert: manual choice $what"
     $script:_handModeAt = [DateTime]::MinValue
     [void](Update-HandScanMode)
-    try { if ($btnHandAlert) { $btnHandAlert.Invalidate() } } catch {}
+    try { if ($btnHandAlert) { $btnHandAlert.Invalidate() } } catch { Write-ThrottledLog 'HandDotRepaint' "Auto Hand Alert: could not repaint the A dot - $_" 60 }
 }
+
+# The four choices of the A dot menu: green / red / grey A and the automatic schedule (Mode '')
+function Get-HandScanChoices {
+    return @(
+        @{ Mode = 'FAST'; Text = 'Green A - FAST scanning'; Rgb = @(0, 170, 60) },
+        @{ Mode = 'SLOW'; Text = "Red A - SLOW scanning (one scan every $([int]$script:_handSchedule.SlowSeconds) s)"; Rgb = @(224, 32, 32) },
+        @{ Mode = 'IDLE'; Text = 'Grey A - PAUSED (no scanning)'; Rgb = @(128, 128, 128) },
+        @{ Mode = ''; Text = 'Follow the meeting schedule (automatic)'; Rgb = $null }
+    )
+}
+
+# Small round "A" picture for the classic window's menu
+function New-HandScanDotBitmap([int[]]$Rgb) {
+    $bmp = New-Object System.Drawing.Bitmap 16, 16
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    try {
+        $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+        $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+        $br = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($Rgb[0], $Rgb[1], $Rgb[2]))
+        $g.FillEllipse($br, 0, 0, 15, 15)
+        $br.Dispose()
+        $fnt = New-Object System.Drawing.Font('Segoe UI', 7.5, [System.Drawing.FontStyle]::Bold)
+        $sf = New-Object System.Drawing.StringFormat
+        $sf.Alignment = [System.Drawing.StringAlignment]::Center
+        $sf.LineAlignment = [System.Drawing.StringAlignment]::Center
+        $g.DrawString('A', $fnt, [System.Drawing.Brushes]::White, [System.Drawing.RectangleF]::new(0, 0, 16, 16), $sf)
+        $fnt.Dispose(); $sf.Dispose()
+    }
+    finally { $g.Dispose() }
+    return $bmp
+}
+
+# Right click on the A dot: choose the scan speed. In the new UI a WPF menu in the shell's own style opens at the mouse pointer;
+# -Classic (the classic window's hand button) opens a normal context menu at the pointer. The menu is returned (callers ignore it; tests read it).
+function Show-HandScanModeMenu([switch]$Classic) {
+    if (-not (Test-AutoHandAlertEnabled)) { return }
+    $cur = [string]$script:_handForceMode
+    $choices = Get-HandScanChoices
+    $dot = $null
+    if (-not $Classic -and $script:_wpfShellWindow) { $dot = $script:_wpfShellWindow.FindName('HandAutoDot') }
+    if ($dot) {
+        $menu = New-Object System.Windows.Controls.ContextMenu
+        $menuItemStyle = $null
+        try { $menu.Style = $script:_wpfShellWindow.FindResource('ScenePickerMenuStyle'); $menuItemStyle = $script:_wpfShellWindow.FindResource('ScenePickerMenuItemStyle') } catch { $menuItemStyle = $null }
+        foreach ($c in $choices) {
+            if ($c.Mode -eq '') { [void]$menu.Items.Add((New-Object System.Windows.Controls.Separator)) }
+            $mi = New-Object System.Windows.Controls.MenuItem
+            if ($menuItemStyle) { $mi.Style = $menuItemStyle }
+            $row = New-Object System.Windows.Controls.StackPanel
+            $row.Orientation = [System.Windows.Controls.Orientation]::Horizontal
+            $badge = New-Object System.Windows.Controls.Grid
+            $badge.Width = 18; $badge.Height = 18
+            $badge.Margin = New-Object System.Windows.Thickness(0, 0, 8, 0)
+            if ($c.Rgb) {
+                $el = New-Object System.Windows.Shapes.Ellipse
+                $el.Fill = New-Object System.Windows.Media.SolidColorBrush ([System.Windows.Media.Color]::FromRgb($c.Rgb[0], $c.Rgb[1], $c.Rgb[2]))
+                $el.Stroke = [System.Windows.Media.Brushes]::White
+                $el.StrokeThickness = 1
+                $letter = New-Object System.Windows.Controls.TextBlock
+                $letter.Text = 'A'; $letter.FontSize = 11; $letter.FontWeight = [System.Windows.FontWeights]::Bold
+                $letter.Foreground = [System.Windows.Media.Brushes]::White
+                $letter.HorizontalAlignment = [System.Windows.HorizontalAlignment]::Center
+                $letter.VerticalAlignment = [System.Windows.VerticalAlignment]::Center
+                [void]$badge.Children.Add($el); [void]$badge.Children.Add($letter)
+            }
+            $label = New-Object System.Windows.Controls.TextBlock
+            $isCur = ($c.Mode -eq $cur)
+            $label.Text = if ($isCur) { "$($c.Text)   $([char]0x2714)" } else { [string]$c.Text }
+            $label.VerticalAlignment = [System.Windows.VerticalAlignment]::Center
+            if ($isCur) { $label.FontWeight = [System.Windows.FontWeights]::Bold }
+            [void]$row.Children.Add($badge); [void]$row.Children.Add($label)
+            $mi.Header = $row
+            $mi.Tag = [string]$c.Mode
+            $mi.Add_Click({
+                    param($clickSender, $clickArgs)
+                    try { Set-HandScanOverride ([string]$clickSender.Tag); Update-WpfShellRow3Buttons } catch { Log "Auto Hand Alert: scan speed menu failed: $_" }
+                })
+            [void]$menu.Items.Add($mi)
+        }
+        # Not assigned to the dot (that would also open it by itself on every right click): opened at the pointer
+        $menu.PlacementTarget = $dot
+        $menu.Placement = [System.Windows.Controls.Primitives.PlacementMode]::MousePoint
+        $menu.IsOpen = $true
+        return $menu
+    }
+    if ($script:_handScanMenuClassic) { try { $script:_handScanMenuClassic.Dispose() } catch { $script:_handScanMenuClassic = $null } }
+    $cms = New-Object System.Windows.Forms.ContextMenuStrip
+    foreach ($c in $choices) {
+        if ($c.Mode -eq '') { [void]$cms.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator)) }
+        $item = New-Object System.Windows.Forms.ToolStripMenuItem ([string]$c.Text)
+        if ($c.Rgb) { $item.Image = New-HandScanDotBitmap ([int[]]$c.Rgb) }
+        $item.Checked = ($c.Mode -eq $cur)
+        $item.Tag = [string]$c.Mode
+        $item.Add_Click({
+                param($clickSender, $clickArgs)
+                try { Set-HandScanOverride ([string]$clickSender.Tag) } catch { Log "Auto Hand Alert: scan speed menu failed: $_" }
+            })
+        [void]$cms.Items.Add($item)
+    }
+    $script:_handScanMenuClassic = $cms
+    $cms.Show([System.Windows.Forms.Cursor]::Position)
+    return $cms
+}
+$script:_handScanMenuClassic = $null
 
 function Stop-RunspaceAsync($ps, $rs) {
     # Tears a background PowerShell/runspace down WITHOUT ever blocking the UI thread. A scan can be wedged inside
@@ -1466,8 +1712,8 @@ function Stop-AutoHandAlertMonitor {
     $script:_autoHandTimer = $null
     Stop-AutoHandScanRunspace
     $script:_autoHandPrev = @{}
-    # Master toggle off: the manual FAST override ends with it (it must never outlive Auto Hand Alert)
-    $script:_handForceFast = $false
+    # Master toggle off: the manual choice ends with it (it must never outlive Auto Hand Alert)
+    $script:_handForceMode = ''
     $script:_handScanMode = 'FAST'
     $script:_handModeAt = [DateTime]::MinValue
 }
@@ -3292,19 +3538,26 @@ function Update-WpfShellRow3Buttons {
             if ($autoDot) {
                 $dotVis = if (Test-AutoHandAlertEnabled) { [System.Windows.Visibility]::Visible } else { [System.Windows.Visibility]::Collapsed }
                 if ($autoDot.Visibility -ne $dotVis) { $autoDot.Visibility = $dotVis }
-                # Scan speed: green FAST (also while forced by a click on the dot), red SLOW (no live meeting: slow test scanning), grey PAUSED (live meeting, outside the fast minutes)
-                $dotKey = "$($script:_handScanMode)|$($script:_handForceFast)"
+                # Scan speed: green FAST (also while chosen by you), red SLOW (no live meeting: slow test scanning, or chosen by you), grey PAUSED (live meeting, outside the fast minutes, or chosen by you)
+                $dotKey = "$($script:_handScanMode)|$($script:_handForceMode)"
                 if ($script:_wpfRow3Sig['handDot'] -ne $dotKey) {
                     $script:_wpfRow3Sig['handDot'] = $dotKey
                     $dotFill = $w.FindName('HandAutoDotFill')
                     $dotRgb = switch ([string]$script:_handScanMode) { 'SLOW' { [System.Drawing.Color]::FromArgb(224, 32, 32) } 'IDLE' { [System.Drawing.Color]::FromArgb(128, 128, 128) } default { [System.Drawing.Color]::FromArgb(0, 170, 60) } }
                     if ($dotFill) { $dotFill.Fill = ConvertTo-WpfBrush $dotRgb }
-                    $dotTip = if ($script:_handForceFast) { 'Auto Hand Alert: FAST scanning forced - click to go back to the meeting schedule' }
+                    $dotHow = ' | Left-click: FAST / back to the schedule. Right-click: choose green, red or grey A.'
+                    $dotTip = if ($script:_handForceMode) {
+                        switch ([string]$script:_handForceMode) {
+                            'SLOW' { 'Auto Hand Alert: SLOW scanning chosen by you' + $dotHow }
+                            'IDLE' { 'Auto Hand Alert: PAUSED by you - no scanning' + $dotHow }
+                            default { 'Auto Hand Alert: FAST scanning chosen by you' + $dotHow }
+                        }
+                    }
                     else {
                         switch ([string]$script:_handScanMode) {
-                            'SLOW' { 'Auto Hand Alert: SLOW scanning (no live meeting, for testing) - click to force FAST scanning' }
-                            'IDLE' { 'Auto Hand Alert: PAUSED (live meeting, outside the fast period) - no scanning - click to force FAST scanning' }
-                            default { 'Auto Hand Alert: FAST scanning (meeting schedule) - click to force it to stay FAST' }
+                            'SLOW' { 'Auto Hand Alert: SLOW scanning (no live meeting, for testing)' + $dotHow }
+                            'IDLE' { 'Auto Hand Alert: PAUSED (live meeting, outside the fast period) - no scanning' + $dotHow }
+                            default { 'Auto Hand Alert: FAST scanning (meeting schedule)' + $dotHow }
                         }
                     }
                     $autoDot.ToolTip = $dotTip
@@ -5997,8 +6250,8 @@ function Show-WpfShellPreview {
         </StackPanel>
         <StackPanel Orientation="Vertical" Margin="8,0,0,0">
           <TextBlock Text=" " FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
-          <Grid>
-            <Button x:Name="MediaBtn" Width="56" Height="32" Margin="0,0,0,0"
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="MediaBtn" Width="40" Height="32" Margin="0,0,0,0"
                     Background="#2D499E" Foreground="White" BorderBrush="#223573" BorderThickness="1"
                     ToolTip="Media - switch to the Media scene">
               <Button.Template>
@@ -6031,12 +6284,12 @@ function Show-WpfShellPreview {
                 </Canvas>
               </Viewbox>
             </Button>
-            <Button x:Name="PipBtn" Width="30" Height="16" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-10,-2,0"
+            <Button x:Name="PipBtn" Width="40" Height="32" Margin="6,0,0,0"
                     Background="#D25A00" Foreground="White" BorderThickness="0" Visibility="Collapsed"
                     ToolTip="PiP on/off (only works while Media is live) - orange = off, green = on">
               <Button.Template>
                 <ControlTemplate TargetType="Button">
-                  <Border Background="{TemplateBinding Background}" CornerRadius="7">
+                  <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}"/>
                   </Border>
                   <ControlTemplate.Triggers>
@@ -6049,9 +6302,9 @@ function Show-WpfShellPreview {
                   </ControlTemplate.Triggers>
                 </ControlTemplate>
               </Button.Template>
-              <TextBlock Text="PIP" FontFamily="Segoe UI" FontSize="9.5" FontWeight="Bold"/>
+              <TextBlock Text="PIP" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"/>
             </Button>
-          </Grid>
+          </StackPanel>
         </StackPanel>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Margin="0,12,0,0" HorizontalAlignment="Left">
@@ -6080,7 +6333,7 @@ function Show-WpfShellPreview {
               <TextBlock x:Name="JwlBadge" Text="!" Foreground="#FFB900" FontWeight="Bold" FontSize="17" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-9,-10,0" Visibility="Collapsed"/>
             </Grid>
           </Button>
-          <Button x:Name="ZoomToggleBtn" Width="46" Height="32" Margin="4,0" BorderThickness="1" Style="{StaticResource Row3ButtonStyle}" ToolTip="Toggle Zoom - move the Zoom meeting between the main monitor and the projector">
+          <Button x:Name="ZoomToggleBtn" Width="46" Height="32" Margin="4,0" BorderThickness="1" Style="{StaticResource Row3ButtonStyle}"           ToolTip="Toggle Zoom - left-click: move the Zoom meeting to the projector, or back when it is already there (Auto Toggle is stopped automatically). Right-click: menu (choose monitor, auto-start Auto Toggle after un-project)">
             <Viewbox Width="28" Height="20">
               <Canvas Width="26" Height="18">
                 <Path x:Name="ZoomArrows" Data="M 11,4 L 4,9 L 11,14 M 4,9 L 17,9 M 15,4 L 22,9 L 15,14 M 22,9 L 9,9" Stroke="#50DC50" StrokeThickness="2.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
@@ -6093,7 +6346,7 @@ function Show-WpfShellPreview {
                 <TextBlock x:Name="HandText" Text="&#x270B;" FontFamily="Segoe UI Emoji" FontSize="20" VerticalAlignment="Center"/>
               </Grid>
             </Button>
-            <Grid x:Name="HandAutoDot" Width="22" Height="22" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-11,-8,0" Background="Transparent" Cursor="Hand" Panel.ZIndex="5" Visibility="Collapsed" ToolTip="Auto Hand Alert is on - click to force fast scanning">
+            <Grid x:Name="HandAutoDot" Width="22" Height="22" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-11,-8,0" Background="Transparent" Cursor="Hand" Panel.ZIndex="5" Visibility="Collapsed"             ToolTip="Auto Hand Alert is on - left-click: force FAST scanning / back to the schedule. Right-click: choose green, red or grey A.">
               <Ellipse x:Name="HandAutoDotFill" Width="18" Height="18" Fill="#E02020" Stroke="#FFFFFF" StrokeThickness="1"/>
               <TextBlock Text="A" Foreground="White" FontWeight="Bold" FontSize="11" FontFamily="Segoe UI" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0" IsHitTestVisible="False"/>
             </Grid>
@@ -6648,14 +6901,33 @@ function Show-WpfShellPreview {
                 catch { Log "WPF shell preview: row 3 button failed: $_" }
             })
     }
-    # The A dot on the hand button (shown while Auto Hand Alert is on): click = force FAST scanning, click again = back to the meeting
-    # schedule. It sits over the hand button, so its click never reaches the button; the classic window's A dot does the same.
+    # Toggle Zoom: left-click (handled above) moves the Zoom window at once; right-click opens the Toggle Zoom menu at the mouse pointer
+    $zoomToggleWpf = $window.FindName('ZoomToggleBtn')
+    if ($zoomToggleWpf) {
+        $zoomToggleWpf.Add_MouseRightButtonUp({
+                param($clickSender, $clickArgs)
+                try {
+                    $script:_wpfShellMenuAtCursor = $true
+                    try { Show-ZoomToggleMenu } finally { $script:_wpfShellMenuAtCursor = $false }
+                }
+                catch { Log "WPF shell preview: Toggle Zoom menu failed: $_" }
+                $clickArgs.Handled = $true
+            })
+    }
+    # The A dot on the hand button (shown while Auto Hand Alert is on): left-click = force FAST scanning, click again = back to the meeting
+    # schedule; right-click = menu to choose green (FAST), red (SLOW) or grey (PAUSED) A. It sits over the hand button, so its click never
+    # reaches the button; the classic window's A dot does the same.
     $handAutoDotWpf = $window.FindName('HandAutoDot')
     if ($handAutoDotWpf) {
         $handAutoDotWpf.Add_MouseLeftButtonUp({
                 param($dotSender, $dotArgs)
                 try { Switch-HandScanOverride; Update-WpfShellRow3Buttons } catch { Log "WPF shell preview: hand scan override failed: $_" }
-                try { $dotArgs.Handled = $true } catch {}
+                try { $dotArgs.Handled = $true } catch { $null = $_ }
+            })
+        $handAutoDotWpf.Add_MouseRightButtonUp({
+                param($dotSender, $dotArgs)
+                try { [void](Show-HandScanModeMenu) } catch { Log "WPF shell preview: hand scan menu failed: $_" }
+                try { $dotArgs.Handled = $true } catch { $null = $_ }
             })
     }
     $pollsReadout = $window.FindName('PollsReadout')
@@ -12346,13 +12618,13 @@ function Set-AllTooltips {
     try { $tt.SetToolTip($btnOBSRecord, "Start/Stop OBS Recording — click to start (turns red), click again to confirm stop and save") } catch {}
     try { $tt.SetToolTip($btnZoomJoin, "Launch Zoom and automatically join meeting with configured settings") } catch {}
     try { $tt.SetToolTip($script:lblUpdateStatus, "App update status. Click to check now, or open release page when an update is available") } catch {}
-    try { $tt.SetToolTip($script:btnZoomToggle, "Toggle Zoom media window to second monitor | Click to open menu (choose monitor, project/restore)") } catch {}
+    try { $tt.SetToolTip($script:btnZoomToggle, "Toggle Zoom: Left-click: move the Zoom window to the second monitor, or back when it is already there (Auto Toggle is stopped automatically)  |  Right-click: menu (choose monitor, auto-start Auto Toggle after un-project)") } catch {}
 
     # NOTE: $btnJwlMonitor tooltip is owned exclusively by $script:_ocrAlertTip
     # (via Update-JwlOcrTooltip). Do NOT register it here — two ToolTip objects
     # on the same control fight each other and break both tooltips.
 
-    try { $tt.SetToolTip($btnHandAlert, "Raised Hand Alert: click to show a full-screen hand emoji on the selected monitor (flashes until clicked again or the Up/time from Settings runs out). With Auto Hand Alert on, click the A dot to force fast scanning (green) or return to the meeting schedule: green = fast scan, grey = paused (live meeting, outside the fast period), red = slow test scan (no live meeting).") } catch {}
+    try { $tt.SetToolTip($btnHandAlert, "Raised Hand Alert: click to show a full-screen hand emoji on the selected monitor (flashes until clicked again or the Up/time from Settings runs out). With Auto Hand Alert on, click the A dot to force fast scanning (green) or return to the meeting schedule; right-click the A dot to choose green (fast scan), red (slow scan: one scan every 10 s) or grey (paused, no scanning) yourself. Without a choice: green = fast scan, grey = paused (live meeting, outside the fast period), red = slow test scan (no live meeting).") } catch {}
     try { $tt.SetToolTip($script:btnSettingsGear, "Configure OBS connection, OCR settings, meeting times, XR mixer, and more") } catch {}
 
     try { Update-ZoomStatusTooltips } catch {}
@@ -15759,18 +16031,24 @@ $btnHandAlert.Add_Paint({
         }
         catch {}
     })
-# A press that lands on the A dot (a few pixels of margin: the dot is small) is remembered for the click below
+# A press that lands on the A dot (a few pixels of margin: the dot is small) is remembered for the click below;
+# a right-click on the dot opens the scan speed menu (green / red / grey A)
 $btnHandAlert.Add_MouseDown({
         param($src, $e)
         try {
             $script:_handBadgeHit = $false
-            if ((Test-AutoHandAlertEnabled) -and $e.Button -eq [System.Windows.Forms.MouseButtons]::Left) {
+            $isLeft = ($e.Button -eq [System.Windows.Forms.MouseButtons]::Left)
+            $isRight = ($e.Button -eq [System.Windows.Forms.MouseButtons]::Right)
+            if ((Test-AutoHandAlertEnabled) -and ($isLeft -or $isRight)) {
                 $d = [int]($src.Height * 0.4)
                 $left = $src.Width - $d - 5 - 4
-                if ($e.X -ge $left -and $e.X -le ($left + $d + 8) -and $e.Y -le (3 + $d + 4)) { $script:_handBadgeHit = $true }
+                if ($e.X -ge $left -and $e.X -le ($left + $d + 8) -and $e.Y -le (3 + $d + 4)) {
+                    if ($isLeft) { $script:_handBadgeHit = $true }
+                    else { [void](Show-HandScanModeMenu -Classic) }
+                }
             }
         }
-        catch {}
+        catch { Write-ThrottledLog 'HandDotMouseDown' "Auto Hand Alert: A dot mouse press failed - $_" 60 }
     })
 $btnHandAlert.Enabled = $true
 $btnHandAlert.Add_Click({
@@ -16421,6 +16699,7 @@ $btnZoomJoin.Add_Click({
                             $script:_autoJoinPollsTimer.Interval = 3500  # check every 3.5s
                             $script:_autoJoinPollsTimer.Add_Tick({
                                     try {
+                                        if ($script:_zoomColdGate.Active) { return }   # a Zoom that is still loading is not touched (see Start-ZoomColdGate)
                                         $script:_autoJoinPollsAttempts++
                                         # Check if Zoom Meeting window is live
                                         $zoomMeeting = Get-Process 'Zoom' -ErrorAction SilentlyContinue |
@@ -16468,7 +16747,7 @@ $btnZoomJoin.Add_Click({
                         $btnZoomJoin.Enabled = $true
                         $script:_joinAnimTimer.Start()
                         # Trigger immediate status check (no-op if scan already in flight — animation stops when it finishes)
-                        try { Start-ZoomStatusRunspace } catch {}
+                        try { Start-ZoomStatusRunspace -Force } catch {}
                     }
                     catch {
                         Log "Zoom Join background error: $_"
@@ -18164,8 +18443,9 @@ function Get-WebPresenterUserZoom { return [double]$script:_wpUserZoom }
 
 function Sync-WebPresenterZoom {
     # Applies the operator's zoom. Without mirroring it is simply the setup page's zoom. While mirroring, the mirror
-    # gets that zoom and the setup page gets it times the factor that makes both lay out with the same page width, so
-    # what the operator sees in the setup window is what the mirror shows.
+    # is the setup view enlarged to the projector monitor: both lay out with the same page width (so the page keeps the
+    # fit the operator chose, with no empty bars at the sides), and the operator's zoom stays relative to that view.
+    # Only when the mirror would need more than the browser's maximum zoom (5x) does the setup page follow it down.
     if (-not (Test-WebPresenterOpen)) { return }
     $u = Get-WebPresenterUserZoom
     $sv = $script:_wpView; $mv = $script:_wpMirrorView
@@ -18177,9 +18457,11 @@ function Sync-WebPresenterZoom {
         }
         if ($sv.ClientSize.Width -lt 50 -or $mv.ClientSize.Width -lt 50) { return }
         $sScale = [Math]::Max(0.5, $sv.DeviceDpi / 96.0); $mScale = [Math]::Max(0.5, $mv.DeviceDpi / 96.0)
-        $z = [Math]::Min(5.0, [Math]::Max(0.1, (($sv.ClientSize.Width * $mScale) / ($mv.ClientSize.Width * $sScale)) * $u))
+        $ratio = ($sv.ClientSize.Width * $mScale) / ($mv.ClientSize.Width * $sScale)
+        $mz = [Math]::Min(5.0, [Math]::Max(0.1, $u / $ratio))
+        $z = [Math]::Min(5.0, [Math]::Max(0.1, $ratio * $mz))
         if ([Math]::Abs($sv.ZoomFactor - $z) -gt 0.005) { $sv.ZoomFactor = $z }
-        if ([Math]::Abs($mv.ZoomFactor - $u) -gt 0.005) { $mv.ZoomFactor = $u }
+        if ([Math]::Abs($mv.ZoomFactor - $mz) -gt 0.005) { $mv.ZoomFactor = $mz }
     }
     catch { Log "WebPresenter: zoom sync failed: $_" }
 }
@@ -18431,6 +18713,7 @@ function Show-WebPresenter([string]$Url) {
     $f.StartPosition = [System.Windows.Forms.FormStartPosition]::Manual
     $f.BackColor = [Drawing.Color]::Black
     $f.ShowIcon = $false
+    $f.TopMost = $true   # Zoom's meeting window is topmost; a normal window opened or clicked behind it could never come to the front
     $script:_wpHomeUrl = $Url
     $script:_wpPending['Setup'] = $Url
     $script:_wpUserZoom = 1.0
@@ -18918,72 +19201,165 @@ $script:btnZoomToggle.Add_Paint({
         $font.Dispose(); $fmt.Dispose()
     })
 
-# ── Single-click: open menu (reminder + toggle + monitor selection) ───────────
-$script:btnZoomToggle.Add_Click({
-        # Block when Auto Toggle is running — ask to stop first.
-        # Why: Auto Toggle (the OCR toggler) switches OBS to the Media scene when the yeartext disappears. When Zoom is shown on the
-        # main hall screen, Zoom already shows the speaker, so the yeartext would "disappear" and OBS would loop between scenes.
-        # Therefore Auto Toggle must be OFF while Toggle Zoom to Monitor is used.
-        if ($script:running) {
-            $dlg = New-Object System.Windows.Forms.Form
-            $dlg.Text = 'Toggle Zoom'
-            $dlg.Size = [System.Drawing.Size]::new(360, 155)
-            $dlg.StartPosition = 'Manual'
-            $dlg.Location = [System.Drawing.Point]::new(
-                $script:form.Left + [int](($script:form.Width - 360) / 2),
-                (Get-AppBottomY))
-            $dlg.FormBorderStyle = 'FixedDialog'
-            $dlg.MaximizeBox = $false; $dlg.MinimizeBox = $false
-            $dlg.TopMost = $true
-            $dlg.BackColor = [Drawing.Color]::FromArgb(45, 45, 45)
-            $dlg.ForeColor = [Drawing.Color]::White
+# ── Toggle Zoom button: left click toggles the Zoom window at once, right click opens the menu (monitor, auto-start, project / restore) ──
 
-            $lblWarn = New-Object System.Windows.Forms.Label
-            $lblWarn.Text = '⚠  First Stop Auto Toggle!'
-            $lblWarn.ForeColor = [Drawing.Color]::FromArgb(255, 80, 80)
-            $lblWarn.Font = New-Object System.Drawing.Font('Segoe UI', 10, [System.Drawing.FontStyle]::Bold)
-            $lblWarn.AutoSize = $false
-            $lblWarn.Size = [System.Drawing.Size]::new(336, 26)
-            $lblWarn.Location = [System.Drawing.Point]::new(10, 10)
-            $lblWarn.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
+# Auto Toggle (the OCR toggler) switches OBS to the Media scene when the year text disappears. When Zoom is shown on the main hall screen,
+# Zoom already shows the speaker, so the year text would "disappear" and OBS would loop between scenes. Therefore Auto Toggle is stopped
+# when Zoom is moved: at once, without a question or a dialog (no waiting).
+function Stop-AutoToggleForZoomToggle {
+    if (-not $script:running) { return }
+    Log 'Toggle Zoom: Auto Toggle was running - stopped it first'
+    Stop-AutoToggle
+}
 
-            $lblQ = New-Object System.Windows.Forms.Label
-            $lblQ.Text = 'Do you want to stop Auto Toggle now?'
-            $lblQ.ForeColor = [Drawing.Color]::FromArgb(220, 220, 220)
-            $lblQ.Font = New-Object System.Drawing.Font('Segoe UI', 9)
-            $lblQ.AutoSize = $false
-            $lblQ.Size = [System.Drawing.Size]::new(336, 22)
-            $lblQ.Location = [System.Drawing.Point]::new(10, 42)
-            $lblQ.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
+# Names of the background Zoom scans that are running right now (for the Toggle Zoom log line)
+function Get-ZoomScansRunning {
+    $n = @()
+    try {
+        if ($script:_statusAsyncResult -and -not $script:_statusAsyncResult.IsCompleted) { $n += 'Status' }
+        if ($script:_autoHandAsync -and -not $script:_autoHandAsync.IsCompleted) { $n += 'HandAlert' }
+        if ($script:_waitingRoomAsyncResult -and -not $script:_waitingRoomAsyncResult.IsCompleted) { $n += 'WaitingRoom' }
+        if ($script:_attendanceAsyncResult -and -not $script:_attendanceAsyncResult.IsCompleted) { $n += 'Attendance' }
+    }
+    catch { Write-ThrottledLog 'ZoomScansRunning' "Toggle Zoom: could not read which Zoom scans are running - $_" 60 }
+    return ($n -join ', ')
+}
 
-            $btnOK = New-Object System.Windows.Forms.Button
-            $btnOK.Text = 'OK'
-            $btnOK.Size = [System.Drawing.Size]::new(90, 28)
-            $btnOK.Location = [System.Drawing.Point]::new(80, 78)
-            $btnOK.FlatStyle = 'Flat'
-            $btnOK.BackColor = [Drawing.Color]::FromArgb(0, 130, 0)
-            $btnOK.ForeColor = [Drawing.Color]::White
-            $btnOK.Add_Click({ $dlg.Tag = 'OK'; $dlg.Close() })
-
-            $btnCancel = New-Object System.Windows.Forms.Button
-            $btnCancel.Text = 'Cancel'
-            $btnCancel.Size = [System.Drawing.Size]::new(90, 28)
-            $btnCancel.Location = [System.Drawing.Point]::new(190, 78)
-            $btnCancel.FlatStyle = 'Flat'
-            $btnCancel.BackColor = [Drawing.Color]::FromArgb(100, 30, 30)
-            $btnCancel.ForeColor = [Drawing.Color]::White
-            $btnCancel.Add_Click({ $dlg.Close() })
-
-            $dlg.Controls.AddRange(@($lblWarn, $lblQ, $btnOK, $btnCancel))
-            $dlg.AcceptButton = $btnOK
-            $dlg.CancelButton = $btnCancel
-            $dlg.ShowDialog() | Out-Null
-            $stopped = ($dlg.Tag -eq 'OK')
-            $dlg.Dispose()
-
-            if ($stopped) { Stop-AutoToggle }
-            else { return }
+# Moves the Zoom meeting window to the projector monitor, or back (un-project) when it is already there. Used by the button's left click
+# and by the first item of the right-click menu. Moving a window waits for Zoom's own UI thread, which is slow to answer while the app's
+# background scans are querying Zoom (seen at the start of a meeting: a restore took 5-6 s): so no new background Zoom scan starts for
+# 8 s, and the log line at the end says how long the move took and which scans were still running.
+function Invoke-ZoomToggleToMonitor {
+    if ($script:_zoomToggleBusy) { return }   # re-entrancy guard: a double click, or the un-project path pumps messages while it waits
+    if (-not $script:PSw34Loaded) {
+        [System.Windows.Forms.MessageBox]::Show($script:form, 'PSw34 helper failed to load at startup. Check the log for Add-Type errors.', 'Toggle Zoom', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
+        return
+    }
+    $script:btnZoomToggle.Enabled = $false
+    $script:form.Cursor = [System.Windows.Forms.Cursors]::WaitCursor
+    $script:_zoomToggleBusy = $true
+    $swToggle = [System.Diagnostics.Stopwatch]::StartNew()
+    $swMove = $null; $swJwl = $null; $mode = ''; $scansRunning = ''
+    try {
+        if ($script:PS_projected) {
+            $mode = 'restore'
+            $scansRunning = Get-ZoomScansRunning
+            Suspend-ZoomScans 8
+            Stop-AutoToggleForZoomToggle
+            $script:btnZoomToggle.BackColor = [Drawing.Color]::FromArgb(30, 100, 30)
+            $script:btnZoomToggle.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(60, 160, 60)
+            $script:btnZoomToggle.Invalidate()
+            $swJwl = [System.Diagnostics.Stopwatch]::StartNew()
+            if (-not $script:JwlMediaFixActive) {
+                # Normal path: Re-Sync JWL display (PhaseOff → wait → PhaseOn)
+                Invoke-ZoomPhaseOff | Out-Null
+                # Wait 1900ms for JWL to process the display-off, but pump the message queue
+                # so timers and repaints can still fire during the wait (avoids hourglass freeze).
+                # Flash the button orange so the user sees something is happening.
+                $script:_psWaitSw = [System.Diagnostics.Stopwatch]::StartNew()
+                $script:_psFlashState = $false
+                $script:_psLastFlash = -400  # force immediate first flash
+                while ($script:_psWaitSw.ElapsedMilliseconds -lt 1900) {
+                    if (($script:_psWaitSw.ElapsedMilliseconds - $script:_psLastFlash) -ge 300) {
+                        $script:_psFlashState = -not $script:_psFlashState
+                        $script:_psLastFlash = $script:_psWaitSw.ElapsedMilliseconds
+                        $script:btnZoomToggle.BackColor = if ($script:_psFlashState) {
+                            [Drawing.Color]::FromArgb(200, 100, 0)   # orange ON
+                        }
+                        else {
+                            [Drawing.Color]::FromArgb(60, 60, 60)    # dim OFF
+                        }
+                        $script:btnZoomToggle.Refresh()
+                    }
+                    [System.Windows.Forms.Application]::DoEvents()
+                    Start-Sleep -Milliseconds 30
+                }
+                # Restore button to green (un-projected) before finishing
+                $script:btnZoomToggle.BackColor = [Drawing.Color]::FromArgb(30, 100, 30)
+                $script:btnZoomToggle.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(60, 160, 60)
+            }
+            $swJwl.Stop()
+            # Always move the Zoom window back regardless of JWL Media Fix state (verified, with retries)
+            $swMove = [System.Diagnostics.Stopwatch]::StartNew()
+            $zoomRestored = Restore-ZoomFromMonitor
+            $swMove.Stop()
+            if (-not $zoomRestored) {
+                Log 'Toggle Zoom: could not move the Zoom window off the projector - leaving the JWL display OFF to avoid a video feedback loop.'
+                try { $script:sbLeft.Text = 'Toggle Zoom: could not move Zoom back - click Toggle Zoom again.' } catch {}
+            }
+            if (-not $script:JwlMediaFixActive -and $zoomRestored) {
+                # JWL Media Fix is not active — re-sync JWL display back ON
+                Invoke-ZoomPhaseOn
+            }
+            $mainHw = [PSw34]::FindZoomMainWindow()
+            if ($mainHw -ne [IntPtr]::Zero) { [PSw34]::ForceSetForeground($mainHw) }
+            $script:PS_projected = -not $zoomRestored
+            if ($script:Cfg.Zoom.AutoStartAutoToggleAfterUnproject -and -not $script:running) {
+                try { Start-AutoToggle -Silent } catch { Log "Auto Toggle: failed to auto-start after un-project - $_" }
+            }
         }
+        else {
+            $scr = Get-ZoomProjectorScreen
+            $hw = [PSw34]::FindZoomMediaWindow()
+            if ($hw -eq [IntPtr]::Zero) {
+                [System.Windows.Forms.MessageBox]::Show(
+                    $script:form,
+                    "Zoom meeting window not found.`nJoin a Zoom meeting first.",
+                    'Toggle Zoom', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
+                return
+            }
+            Stop-AutoToggleForZoomToggle
+            $mode = 'project'
+            $scansRunning = Get-ZoomScansRunning
+            Suspend-ZoomScans 8
+            $tr = Get-ZoomTargetRect $hw $scr
+            $cr = New-Object PSw34+RECT
+            [PSw34]::GetWindowRect($hw, [ref]$cr) | Out-Null
+            if ([PSw34]::EqualRect($tr, $cr)) {
+                $mode = 'hide'
+                $swMove = [System.Diagnostics.Stopwatch]::StartNew()
+                Hide-ZoomFromMonitor $hw
+                $swMove.Stop()
+                $script:PS_projected = $false
+            }
+            else {
+                $script:PS_wasMin = [PSw34]::IsIconic($hw)
+                # Only remember where Zoom was if that is NOT already the projector (Zoom reopens where it was
+                # last left, so it can start out on the projector - restoring there would be a no-op).
+                $script:PS_origRect = $cr
+                try {
+                    if (-not $scr.Primary -and $scr.Bounds.Contains([int](($cr.Left + $cr.Right) / 2), [int](($cr.Top + $cr.Bottom) / 2))) { $script:PS_origRect = $null; $script:PS_wasMin = $false }
+                }
+                catch {}
+                $swMove = [System.Diagnostics.Stopwatch]::StartNew()
+                Show-ZoomOnMonitor $hw $tr
+                $swMove.Stop()
+                $script:PS_projected = $true
+                $script:btnZoomToggle.BackColor = [Drawing.Color]::FromArgb(140, 60, 10)
+                $script:btnZoomToggle.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(220, 100, 40)
+            }
+        }
+        $script:btnZoomToggle.Invalidate()
+    }
+    catch {
+        [System.Windows.Forms.MessageBox]::Show($script:form, "Toggle Zoom error:`n$_", 'Toggle Zoom', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error) | Out-Null
+    }
+    finally {
+        $script:_zoomToggleBusy = $false
+        $script:btnZoomToggle.Enabled = $true
+        $script:form.Cursor = [System.Windows.Forms.Cursors]::Default
+        if ($mode) {
+            $moveMs = if ($swMove) { [int]$swMove.ElapsedMilliseconds } else { 0 }
+            $jwlText = if ($swJwl) { ", JWL display re-sync $([int]$swJwl.ElapsedMilliseconds) ms" } else { '' }
+            $busyText = if ($scansRunning) { $scansRunning } else { 'none' }
+            Log "Toggle Zoom: $mode took $([int]$swToggle.ElapsedMilliseconds) ms (Zoom window move $moveMs ms$jwlText) | Zoom scans paused for 8 s; running when it started: $busyText"
+            if ($moveMs -ge 1500) { Log "Toggle Zoom: Zoom was slow to answer the window move ($moveMs ms) - it was probably busy with: $busyText" }
+        }
+    }
+}
+
+# Right click on the button: the Toggle Zoom menu (JWL Media Fix status, toggle / restore, auto-start after un-project, projector monitor)
+function Show-ZoomToggleMenu {
         $cms = New-Object System.Windows.Forms.ContextMenuStrip
         $cms.BackColor = [Drawing.Color]::FromArgb(45, 45, 45)
         $cms.ForeColor = [Drawing.Color]::White
@@ -18998,123 +19374,18 @@ $script:btnZoomToggle.Add_Click({
         $cms.Items.Add($miJwlMfStatus) | Out-Null
         $cms.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator)) | Out-Null
 
-        # Reminders (enabled so ForeColor is visible, click closes menu)
+        # Reminder (enabled so ForeColor is visible, click closes menu)
         $miReminder1 = New-Object System.Windows.Forms.ToolStripMenuItem("⚠  You need to Spotlight one or more Attendees!")
         $miReminder1.ForeColor = [Drawing.Color]::FromArgb(255, 40, 40)
         $miReminder1.Add_Click({ $cms.Close() })
         $cms.Items.Add($miReminder1) | Out-Null
-        $miReminder2 = New-Object System.Windows.Forms.ToolStripMenuItem("⚠  Stop AutoToggle first!")
-        $miReminder2.ForeColor = [Drawing.Color]::FromArgb(255, 40, 40)
-        $miReminder2.Add_Click({ $cms.Close() })
-        $cms.Items.Add($miReminder2) | Out-Null
         $cms.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator)) | Out-Null
 
-        # Toggle action
+        # Toggle action (the same as a left click on the button: Auto Toggle is stopped by it, without asking)
         $toggleLabel = if ($script:PS_projected) { "▶  Restore Zoom (un-project)" } else { "▶  Toggle Zoom to Monitor" }
         $miToggle = New-Object System.Windows.Forms.ToolStripMenuItem($toggleLabel)
         $miToggle.ForeColor = [Drawing.Color]::FromArgb(100, 200, 255)
-        $miToggle.Add_Click({
-                if (-not $script:PSw34Loaded) {
-                    [System.Windows.Forms.MessageBox]::Show($script:form, 'PSw34 helper failed to load at startup. Check the log for Add-Type errors.', 'Toggle Zoom', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
-                    return
-                }
-                $script:btnZoomToggle.Enabled = $false
-                $script:form.Cursor = [System.Windows.Forms.Cursors]::WaitCursor
-                if ($script:_zoomToggleBusy) { return }   # re-entrancy guard: the un-project path pumps messages while it waits
-                $script:_zoomToggleBusy = $true
-                try {
-                    if ($script:PS_projected) {
-                        $script:btnZoomToggle.BackColor = [Drawing.Color]::FromArgb(30, 100, 30)
-                        $script:btnZoomToggle.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(60, 160, 60)
-                        $script:btnZoomToggle.Invalidate()
-                        if (-not $script:JwlMediaFixActive) {
-                            # Normal path: Re-Sync JWL display (PhaseOff → wait → PhaseOn)
-                            Invoke-ZoomPhaseOff | Out-Null
-                            # Wait 1900ms for JWL to process the display-off, but pump the message queue
-                            # so timers and repaints can still fire during the wait (avoids hourglass freeze).
-                            # Flash the button orange so the user sees something is happening.
-                            $script:_psWaitSw = [System.Diagnostics.Stopwatch]::StartNew()
-                            $script:_psFlashState = $false
-                            $script:_psLastFlash = -400  # force immediate first flash
-                            while ($script:_psWaitSw.ElapsedMilliseconds -lt 1900) {
-                                if (($script:_psWaitSw.ElapsedMilliseconds - $script:_psLastFlash) -ge 300) {
-                                    $script:_psFlashState = -not $script:_psFlashState
-                                    $script:_psLastFlash = $script:_psWaitSw.ElapsedMilliseconds
-                                    $script:btnZoomToggle.BackColor = if ($script:_psFlashState) {
-                                        [Drawing.Color]::FromArgb(200, 100, 0)   # orange ON
-                                    }
-                                    else {
-                                        [Drawing.Color]::FromArgb(60, 60, 60)    # dim OFF
-                                    }
-                                    $script:btnZoomToggle.Refresh()
-                                }
-                                [System.Windows.Forms.Application]::DoEvents()
-                                Start-Sleep -Milliseconds 30
-                            }
-                            # Restore button to green (un-projected) before finishing
-                            $script:btnZoomToggle.BackColor = [Drawing.Color]::FromArgb(30, 100, 30)
-                            $script:btnZoomToggle.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(60, 160, 60)
-                        }
-                        # Always move the Zoom window back regardless of JWL Media Fix state (verified, with retries)
-                        $zoomRestored = Restore-ZoomFromMonitor
-                        if (-not $zoomRestored) {
-                            Log 'Toggle Zoom: could not move the Zoom window off the projector - leaving the JWL display OFF to avoid a video feedback loop.'
-                            try { $script:sbLeft.Text = 'Toggle Zoom: could not move Zoom back - click Toggle Zoom again.' } catch {}
-                        }
-                        if (-not $script:JwlMediaFixActive -and $zoomRestored) {
-                            # JWL Media Fix is not active — re-sync JWL display back ON
-                            Invoke-ZoomPhaseOn
-                        }
-                        $mainHw = [PSw34]::FindZoomMainWindow()
-                        if ($mainHw -ne [IntPtr]::Zero) { [PSw34]::ForceSetForeground($mainHw) }
-                        $script:PS_projected = -not $zoomRestored
-                        if ($script:Cfg.Zoom.AutoStartAutoToggleAfterUnproject -and -not $script:running) {
-                            try { Start-AutoToggle -Silent } catch { Log "Auto Toggle: failed to auto-start after un-project - $_" }
-                        }
-                    }
-                    else {
-                        $scr = Get-ZoomProjectorScreen
-                        $hw = [PSw34]::FindZoomMediaWindow()
-                        if ($hw -eq [IntPtr]::Zero) {
-                            [System.Windows.Forms.MessageBox]::Show(
-                                $script:form,
-                                "Zoom meeting window not found.`nJoin a Zoom meeting first.",
-                                'Toggle Zoom', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
-                            return
-                        }
-                        $tr = Get-ZoomTargetRect $hw $scr
-                        $cr = New-Object PSw34+RECT
-                        [PSw34]::GetWindowRect($hw, [ref]$cr) | Out-Null
-                        if ([PSw34]::EqualRect($tr, $cr)) {
-                            Hide-ZoomFromMonitor $hw
-                            $script:PS_projected = $false
-                        }
-                        else {
-                            $script:PS_wasMin = [PSw34]::IsIconic($hw)
-                            # Only remember where Zoom was if that is NOT already the projector (Zoom reopens where it was
-                            # last left, so it can start out on the projector - restoring there would be a no-op).
-                            $script:PS_origRect = $cr
-                            try {
-                                if (-not $scr.Primary -and $scr.Bounds.Contains([int](($cr.Left + $cr.Right) / 2), [int](($cr.Top + $cr.Bottom) / 2))) { $script:PS_origRect = $null; $script:PS_wasMin = $false }
-                            }
-                            catch {}
-                            Show-ZoomOnMonitor $hw $tr
-                            $script:PS_projected = $true
-                            $script:btnZoomToggle.BackColor = [Drawing.Color]::FromArgb(140, 60, 10)
-                            $script:btnZoomToggle.FlatAppearance.BorderColor = [Drawing.Color]::FromArgb(220, 100, 40)
-                        }
-                    }
-                    $script:btnZoomToggle.Invalidate()
-                }
-                catch {
-                    [System.Windows.Forms.MessageBox]::Show($script:form, "Toggle Zoom error:`n$_", 'Toggle Zoom', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error) | Out-Null
-                }
-                finally {
-                    $script:_zoomToggleBusy = $false
-                    $script:btnZoomToggle.Enabled = $true
-                    $script:form.Cursor = [System.Windows.Forms.Cursors]::Default
-                }
-            })
+        $miToggle.Add_Click({ Invoke-ZoomToggleToMonitor })
         $cms.Items.Add($miToggle) | Out-Null
 
         # Auto-start Auto Toggle after un-project - checkable item, same ✓-prefix pattern as
@@ -19166,6 +19437,14 @@ $script:btnZoomToggle.Add_Click({
         }
 
         Show-WpfAwareMenu $cms $script:btnZoomToggle
+}
+
+# Left click: toggle the Zoom window at once (Auto Toggle is stopped first without asking). Right click: the menu above.
+$script:btnZoomToggle.Add_Click({ Invoke-ZoomToggleToMonitor })
+$script:btnZoomToggle.Add_MouseUp({
+        param($src, $e)
+        try { if ($e.Button -eq [System.Windows.Forms.MouseButtons]::Right) { Show-ZoomToggleMenu } }
+        catch { Log "Toggle Zoom: menu failed: $_" }
     })
 
 $script:form.Controls.Add($script:btnZoomToggle)
@@ -21007,7 +21286,7 @@ THIS SETTING
         $grpCpuMon.Controls.Add($chkZoomLoad)
 
         $lblCpuMonHint = New-Object System.Windows.Forms.Label
-        $lblCpuMonHint.Text = "CPU Monitor: writes the share of the whole CPU used by this app (including the OCR capture), Tesseract OCR, JW Library, Zoom, OBS and OnlyT (and this app's memory) to the log and shows 'app' and 'all' (the total of these programs) next to the version. Zoom scan load: the share of time the app's background scans (status, Hand Alert, Waiting Room, Attendance) are asking Zoom something; green up to 45%, yellow up to 65%, red above. Both use the interval chosen above: 10 s is a good everyday choice, 5 s shows short spikes, 60 s keeps the log small. Changes take effect when you press OK."
+        $lblCpuMonHint.Text = "CPU Monitor: writes the share of the whole CPU used by this app (including the OCR capture), Tesseract OCR, JW Library, Zoom, OBS and OnlyT (and this app's memory) to the log and shows 'app' and 'all' (the total of these programs) next to the version. Zoom scan load: the share of time the app's background scans (status, Hand Alert, Waiting Room, Attendance) are asking Zoom something; green up to 45%, yellow up to 65%, red above, and each reading is also written to the log (one line per interval). Both use the interval chosen above: 10 s is a good everyday choice, 5 s shows short spikes, 60 s keeps the log small. Changes take effect when you press OK."
         $lblCpuMonHint.AutoSize = $true
         $lblCpuMonHint.MaximumSize = Sz 770 0
         $lblCpuMonHint.Location = Pt 10 78
@@ -24066,7 +24345,7 @@ function Switch-ZoomScanPause {
     }
 }
 function Test-ZoomInputBusy {
-    return [bool](($script:_zoomInputBusyUntil -and (Get-Date) -lt $script:_zoomInputBusyUntil) -or $script:_zoomScansStopped)
+    return [bool](($script:_zoomInputBusyUntil -and (Get-Date) -lt $script:_zoomInputBusyUntil) -or $script:_zoomScansStopped -or $script:_zoomColdGate.Active)
 }
 
 # Attendance has the lowest priority: it does not START while the Waiting Room or the Auto Hand scan has been running longer than a
@@ -24106,6 +24385,40 @@ function Stop-ZoomScanners {
 # UI Automation), so the scans leave Zoom some time for its own window and for key presses. Between MinMs and MaxMs.
 function Get-ZoomScanPauseMs([double]$LastMs, [double]$Factor, [int]$MinMs, [int]$MaxMs) {
     return [Math]::Min($MaxMs, [Math]::Max($MinMs, [int][Math]::Round($LastMs * $Factor)))
+}
+
+# Pause before the next Zoom status scan. A scan that did not find the user's tile or Participants row ran the whole window search; repeating it
+# back to back kept Zoom busy 67% of the time (13 Dec meeting). A scan that finds the user never waits (the mic/camera icons stay current).
+#  - Zoom's window exists but the user was not found, meeting minute >= BackoffFromMinute: 3 x the scan time, at least 5 s and doubling with each
+#    miss in a row, max 60 s. At the end of the live meeting (minute >= SlowFromMinute) such a scan waits at least SlowSeconds.
+#  - Otherwise: 3 x the scan time (5-60 s) only for a scan of 2 s or more; a quick scan (e.g. no meeting window) has no pause.
+function Get-ZoomStatusPauseMs([double]$ScanMs, [bool]$Found, [bool]$WindowExists = $false) {
+    $min = Get-ZoomStatusMeetingMinute
+    $ms = 0
+    if ($Found) { $script:_statusMissStreak = 0 }
+    elseif ($WindowExists -and $min -ge [int]$script:_statusSchedule.BackoffFromMinute) {
+        # Past the busy start of a live meeting: every scan that finds neither tile nor row backs off, and the pause doubles with each miss in a row
+        $script:_statusMissStreak = [Math]::Min(10, 1 + [int]$script:_statusMissStreak)
+        $grow = 5000 * [Math]::Pow(2, [Math]::Min([int]$script:_statusMissStreak - 1, 4))
+        $ms = [int][Math]::Min(60000, [Math]::Max($grow, [Math]::Round($ScanMs * 3)))
+        # End of the live meeting (closing song and prayer, the other scans are slow too): a miss only needs a check now and then
+        if ($min -ge [int]$script:_statusSchedule.SlowFromMinute) { $ms = [Math]::Max($ms, 1000 * [int]$script:_statusSchedule.SlowSeconds) }
+    }
+    else {
+        $script:_statusMissStreak = 0
+        if ($ScanMs -ge 2000) { $ms = [int][Math]::Min(60000, [Math]::Max(5000, [Math]::Round($ScanMs * 3))) }
+    }
+    return $ms
+}
+
+# Minutes since the scheduled start of the live meeting (same live window as the Hand scan), or -1 when no meeting is live.
+function Get-ZoomStatusMeetingMinute([datetime]$Now = (Get-Date)) {
+    try {
+        $start = Get-RunningMeetingStart $Now ([int]$script:_handSchedule.LiveMinutes)
+        if (-not $start) { return -1 }
+        return [int][Math]::Floor(($Now - $start).TotalMinutes)
+    }
+    catch { return -1 }
 }
 
 # $true from minute WaitingRoomEaseFromMinute of a live meeting (start .. start + LiveMinutes, the same live window the Hand and Attendance schedules use).
@@ -24243,8 +24556,11 @@ function Step-ZoomKeyVerify {
 
 function Set-ZoomWindowFocus {
     try {
-        $p = Get-Process -Name "Zoom" -ErrorAction SilentlyContinue |
-        Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+        # The meeting window first: Zoom also has a main "Zoom Workplace" window (home screen) that is a process of its own, and the keys
+        # (Alt+A, Alt+V, Alt+U ...) only work in the meeting window
+        $zp = @(Get-Process -Name "Zoom" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })
+        $p = $zp | Where-Object { $_.MainWindowTitle -like '*Zoom Meeting*' } | Select-Object -First 1
+        if (-not $p) { $p = $zp | Select-Object -First 1 }
         if ($p) {
             [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id) | Out-Null
             Start-Sleep -Milliseconds 120
@@ -24953,7 +25269,7 @@ function Start-AttendanceRunspace {
 
     # One shared object for the whole session: carries the poll panel found by the last read (fast path) and the step timing
     if (-not $script:_attendanceShared) { $script:_attendanceShared = [hashtable]::Synchronized(@{ Step = 'queued'; Timing = ''; Panel = $null }) }
-    $script:_attendanceShared.Step = 'queued'; $script:_attendanceShared.Timing = ''
+    $script:_attendanceShared.Step = 'queued'; $script:_attendanceShared.Timing = ''; $script:_attendanceShared.PanelState = ''
 
     # Self-contained script block — no calls to script-level functions so it runs cleanly in an isolated runspace
     $readScript = {
@@ -25007,6 +25323,8 @@ function Start-AttendanceRunspace {
                     if (-not $pollPanel) { $pollPanel = $zoomWin; $isFallbackPanel = $true }
                 }
             }
+            # What the read found, so the "no data" log line can say whether the poll panel was there at all
+            $Sh.PanelState = if (-not $pollPanel) { 'no-meeting-window' } elseif ($isFallbackPanel) { 'panel-not-found' } else { 'panel-found' }
             if (-not $pollPanel) { return $null }
             if (-not $isFallbackPanel) { $Sh.Panel = $pollPanel }
             & $mark 'collect-text'
@@ -25167,7 +25485,13 @@ function Start-AttendanceRunspace {
                     $ramp = $script:_zoomPace.NoDataRampMs
                     $noDataMs = [Math]::Max([Math]::Min(60000, [Math]::Max(5000, [int]($attScanMs * 1.5))), [int]$ramp[[Math]::Min($ramp.Count - 1, $script:_attendanceNoDataStreak - 1)])
                     $nextMs = Set-ZoomAttendanceNextRead $noDataMs
-                    Write-ThrottledLog 'AttendanceNoData' "Zoom Attendance: no data yet (no votes in the poll results) - $(if ($nextMs -gt 0) { "next read in $([int]($nextMs / 1000))s" } else { 'no automatic reads' })" 60
+                    $nextTxt = if ($nextMs -gt 0) { "next read in $([int]($nextMs / 1000))s" } else { 'no automatic reads' }
+                    $noDataWhy = switch ([string]$script:_attendanceShared.PanelState) {
+                        'panel-not-found'   { 'Polls panel not found in the Zoom window (closed, hidden or Zoom minimized?) - open it again' }
+                        'no-meeting-window' { 'Zoom meeting window not found' }
+                        default             { 'no votes in the poll results' }
+                    }
+                    Write-ThrottledLog 'AttendanceNoData' "Zoom Attendance: no data yet ($noDataWhy) - $nextTxt" 60
                 }
             }
             catch { Log "Attendance poll-check error: $_" }
@@ -25216,7 +25540,8 @@ function Request-ZoomAttendanceRetry([int]$DelayMs = 5000) {
 # Attendance reading speed from the meeting schedule (same approach as the Auto Hand Alert scan speed):
 #   ACTIVE = normal pace: before the meeting (the next one starts within EarlyMinutes) and up to ActiveToMinute after its start
 #   EASED  = one read per EasedSeconds, until the live meeting ends (LiveMinutes after the start)
-#   IDLE   = no automatic reads (no live meeting); the first read after the poll opens and a click on the Polls readout still read.
+#   IDLE   = no live meeting: one read per EasedSeconds while the Polls panel is in use, no automatic reads otherwise; the first read after
+#            the poll opens and a click on the Polls readout also read at once.
 # No readable schedule or any error means ACTIVE: reading must never silently stop.
 function Get-ZoomAttendanceMode {
     param([datetime]$Now = (Get-Date))
@@ -25244,7 +25569,7 @@ function Update-ZoomAttendanceMode {
     $m = Get-ZoomAttendanceMode
     if ($m -ne $script:_attendanceMode) {
         $script:_attendanceMode = $m
-        $what = switch ($m) { 'EASED' { "one read every $([int]([int]$script:_attendanceSchedule.EasedSeconds / 60)) min" } 'IDLE' { 'no automatic reads' } default { 'normal pace' } }
+        $what = switch ($m) { 'EASED' { "one read every $([int]([int]$script:_attendanceSchedule.EasedSeconds / 60)) min" } 'IDLE' { "one read every $([int]([int]$script:_attendanceSchedule.EasedSeconds / 60)) min while Polls are open, none otherwise" } default { 'normal pace' } }
         Log "Zoom Attendance: $what ($($script:_attendanceModeWhy))"
     }
     return $m
@@ -25252,9 +25577,16 @@ function Update-ZoomAttendanceMode {
 
 # Sets when the next automatic read happens, after a read has completed: the pace asked for, but not faster than the meeting schedule allows.
 # Returns the pause in ms, or 0 when there are no automatic reads.
+# IDLE (no live meeting: a test, or well before / after the meeting): while the Polls panel is in use ($script:_pollsActivated) there is still one read
+# every EasedSeconds (5 min, never faster) so the count on the Polls readout stays current; without Polls in use there are no automatic reads.
 function Set-ZoomAttendanceNextRead([int]$IntervalMs) {
     $mode = Update-ZoomAttendanceMode
     if ($mode -eq 'IDLE') {
+        if ($script:_pollsActivated) {
+            $IntervalMs = [Math]::Max($IntervalMs, 1000 * [int]$script:_attendanceSchedule.EasedSeconds)
+            Start-AttendanceRefreshTimer -IntervalMs $IntervalMs
+            return $IntervalMs
+        }
         try { if ($script:_attendanceRefreshTimer) { $script:_attendanceRefreshTimer.Stop(); $script:_attendanceRefreshTimer.Dispose(); $script:_attendanceRefreshTimer = $null } } catch {}
         return 0
     }
@@ -28503,7 +28835,7 @@ function Set-RunStateUI($r) {
         $btnAuto.BackColor = [System.Drawing.Color]::FromArgb(192, 0, 0)
         $btnAuto.ForeColor = [System.Drawing.Color]::White
     }
-    # Keep Toggle Zoom enabled so click fires; the click handler shows a warning if running
+    # Keep Toggle Zoom enabled while Auto Toggle runs: a click on it stops Auto Toggle by itself (no question) and moves Zoom
     Set-Chip "Inactive"
 }
 function Show-AutoToggleGuardDialog([string[]]$Missing) {
@@ -30863,7 +31195,292 @@ function Get-ZoomHealthWarn {
 # Reuses the persistent $script:_zoomStatusRS runspace (created in Start-ZoomStatusMonitoring) so
 # UIAutomation assemblies are loaded only once — eliminating per-call startup overhead.
 # On completion the 200ms polling timer calls Update-ZoomStatusIcons on the UI thread.
+# Zoom "blind" check. Seen on 2026-12-15: the app's own UI Automation reads of the Zoom meeting window showed only an
+# empty frame (5-9 elements: no toolbar, no tile, no Participants row) while a new process read the same window completely (62-104 elements); the app stayed
+# blind until it was restarted, and rebuilding its Zoom reader did not help (the blindness is per app process). When the app's reads stay
+# "unreadable" for 45 s, a short-lived helper process reads the same window:
+#   the helper sees the controls (>= 60 elements) -> the app is blind: the Join-link resends (they only pull Zoom's start window to the front) are
+#   stopped and the user gets a notice to restart the app (Zoom stays open); the helper also sees an empty window -> Zoom itself shows nothing (no action).
+$script:_zoomBlind = @{ Proc = $null; File = $null; StartedAt = $null; LastAt = [DateTime]::MinValue; Confirms = 0; Alerted = $false; EverRead = $false; PendingN = -1; PendingAt = [DateTime]::MinValue; FastAsked = $false }   # EverRead: this run has read Zoom's controls at least once; PendingN: the helper's answer while the app's own diagnostic is still being written
+$script:_zoomRelaunched = $false   # this run is the one automatic restart after the app could not read Zoom (see Restart-AppForZoom)
+$script:_zoomAltUSent = $false
+# Zoom's own shortcut for the Participants panel (Alt+U): needs no reading of Zoom, used when the app is blind. It toggles, so it is sent once.
+function Send-ZoomParticipantsKey {
+    try {
+        if ($script:_zoomAltUSent) { return }
+        $script:_zoomAltUSent = $true
+        if (Set-ZoomWindowFocus) {
+            Suspend-ZoomScans 8
+            [System.Windows.Forms.SendKeys]::Send('%u')
+            Log 'Zoom: Alt+U sent to open the Participants panel (the app cannot read Zoom)'
+        }
+        else { Log 'Zoom: Alt+U not sent - the Zoom meeting window could not be activated' }
+    }
+    catch { Log "Zoom Alt+U error: $_" }
+}
+# Restarts the app once, like closing and reopening it by hand: a helper process starts it again 3 s after this process has ended (the single-instance
+# guard needs this one gone first). The closing sequence is skipped on purpose, so OBS, OnlyT and JW Library stay open; the new run presses Start
+# after 15 s (see the JWL_ZOOM_RELAUNCH block before the Zoom status monitoring starts). Returns $false when it could not be started.
+function Restart-AppForZoom {
+    try {
+        if (-not $scriptPath) { return $false }
+        $hostExe = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
+        $q = { param($s) ([string]$s).Replace("'", "''") }
+        $startLine = if ($scriptPath -match '(?i)\.exe$') {
+            "Start-Process -FilePath '$(& $q $scriptPath)' -WorkingDirectory '$(& $q (Split-Path -Path $scriptPath))'"
+        }
+        else {
+            $a = "-NoLogo -NoProfile -ExecutionPolicy Bypass -STA -File `"$scriptPath`""
+            "Start-Process -FilePath '$(& $q $hostExe)' -ArgumentList '$(& $q $a)' -WorkingDirectory '$(& $q (Split-Path -Path $scriptPath))'"
+        }
+        $code = "Start-Sleep -Seconds 3`r`n`$env:JWL_ZOOM_RELAUNCH = '1'`r`n$startLine"
+        $enc = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($code))
+        $exe = Join-Path $PSHOME 'pwsh.exe'
+        if (-not (Test-Path $exe)) { $exe = Join-Path $PSHOME 'powershell.exe' }
+        [void](Start-Process -FilePath $exe -ArgumentList @('-NoProfile', '-NonInteractive', '-EncodedCommand', $enc) -WindowStyle Hidden -PassThru)
+        Log 'Zoom: restarting the JWL Assistant now (one automatic restart, Zoom stays open)'
+        Start-Sleep -Milliseconds 300
+        [Environment]::Exit(0)
+    }
+    catch { Log "Zoom: automatic restart failed: $_"; return $false }
+    return $true
+}
+# Starts the helper process; it writes ELEMENTS=<most elements in any 'Zoom Meeting' window> and JOIN=<1 when a Join button is shown in a Zoom window>.
+function New-ZoomProbe([switch]$Diag, [switch]$Visible) {
+    $code = @'
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+$diag = 0
+$outFile = ''
+$root = [Windows.Automation.AutomationElement]::RootElement
+$ids = @(Get-Process -Name Zoom -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+$tp = [Windows.Automation.AutomationElement]::ControlTypeProperty
+$np = [Windows.Automation.AutomationElement]::NameProperty
+$cJoin = New-Object Windows.Automation.AndCondition((New-Object Windows.Automation.PropertyCondition($tp, [Windows.Automation.ControlType]::Button)), (New-Object Windows.Automation.PropertyCondition($np, 'Join')))
+$cTools = New-Object Windows.Automation.PropertyCondition($np, 'Meeting tools')
+$best = 0; $join = 0; $nWin = 0
+$wins = New-Object System.Collections.Generic.List[string]
+foreach ($w in $root.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)) {
+    try {
+        if ($ids -notcontains $w.Current.ProcessId) { continue }
+        if ($w.Current.Name -eq 'Zoom Meeting') {
+            $nWin++
+            $n = $w.FindAll('Subtree', [Windows.Automation.Condition]::TrueCondition).Count; if ($n -gt $best) { $best = $n }
+            if ($diag) {
+                $h = '?'; try { $h = '0x{0:X}' -f [int]$w.Current.NativeWindowHandle } catch {}
+                $tl = [int]([bool]$w.FindFirst('Descendants', $cTools)); $of = [int][bool]$w.Current.IsOffscreen; $r = $w.Current.BoundingRectangle
+                $wins.Add("hwnd=$h elements=$n tools=$tl offscreen=$of size=$([int]$r.Width)x$([int]$r.Height)")
+            }
+        }
+        elseif ($diag) { $wins.Add("other='$($w.Current.Name)'") }
+        if ($w.Current.Name -ne 'Zoom Workplace' -and $w.FindFirst('Subtree', $cJoin)) { $join = 1 }
+    } catch {}
+}
+$lines = New-Object System.Collections.Generic.List[string]
+$lines.Add("ELEMENTS=$best"); $lines.Add("WINDOWS=$nWin"); $lines.Add("JOIN=$join")
+if ($diag) { $lines.Add('WIN=' + ($wins -join ' ; ')) }
+if ($outFile) { [IO.File]::WriteAllLines($outFile, $lines) } else { $lines }
+'@
+    if ($Diag) { $code = $code.Replace('$diag = 0', '$diag = 1') }
+    $exe = Join-Path $PSHOME 'pwsh.exe'
+    if (-not (Test-Path $exe)) { $exe = Join-Path $PSHOME 'powershell.exe' }
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) ("jwl_zoomprobe_{0}.txt" -f [guid]::NewGuid().ToString('N'))
+    if ($Visible) {
+        # Comparison helper: a minimized window and no redirected output (it writes its result to the file itself)
+        $code = $code.Replace("`$outFile = ''", "`$outFile = '" + $tmp.Replace("'", "''") + "'")
+        $enc = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($code))
+        $p = Start-Process -FilePath $exe -ArgumentList @('-NoProfile', '-NonInteractive', '-STA', '-EncodedCommand', $enc) -WindowStyle Minimized -PassThru
+    }
+    else {
+        $enc = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($code))
+        $p = Start-Process -FilePath $exe -ArgumentList @('-NoProfile', '-NonInteractive', '-STA', '-EncodedCommand', $enc) -WindowStyle Hidden -RedirectStandardOutput $tmp -PassThru
+    }
+    return @{ Proc = $p; File = $tmp; StartedAt = Get-Date }
+}
+# Result of a finished probe: @{ Elements; WinCount; Join; Windows }, or $null when it gave no answer. The output file is removed.
+function Read-ZoomProbe($File) {
+    $r = $null
+    try {
+        $txt = Get-Content -LiteralPath $File -Raw -ErrorAction Stop
+        if ($txt -match 'ELEMENTS=(\d+)') { $r = @{ Elements = [int]$Matches[1]; WinCount = $(if ($txt -match 'WINDOWS=(\d+)') { [int]$Matches[1] } else { -1 }); Join = ($txt -match 'JOIN=1'); Windows = $(if ($txt -match '(?m)^WIN=(.*)$') { $Matches[1].Trim() } else { '' }) } }
+    }
+    catch {}
+    try { Remove-Item -LiteralPath $File -Force -ErrorAction SilentlyContinue } catch {}
+    return $r
+}
+function Start-ZoomBlindProbe {
+    $b = $script:_zoomBlind
+    $pr = New-ZoomProbe -Diag
+    # The app's own scan describes its view of the same windows (see WinDiag in the status scan); both are logged for comparison
+    try { if ($script:_statusShared) { $script:_statusShared.WinDiag = $true } } catch {}
+    $b.File = $pr.File
+    $b.StartedAt = $pr.StartedAt
+    $b.Proc = $pr.Proc
+    # A second helper started another way (minimized window, no redirected output) shows whether the way a helper is started changes what it sees
+    try { $p2 = New-ZoomProbe -Diag -Visible; $b.Proc2 = $p2.Proc; $b.File2 = $p2.File; $b.StartedAt2 = $p2.StartedAt }
+    catch { Log "Zoom blind diagnostic - the second helper could not be started: $($_.Exception.Message)" }
+}
+function Show-ZoomBlindNotice {
+    try {
+        $ni = New-Object System.Windows.Forms.NotifyIcon
+        $ni.Icon = [System.Drawing.SystemIcons]::Warning
+        $ni.Visible = $true
+        $ni.ShowBalloonTip(20000, 'JWL Assistant cannot read Zoom', 'Close and reopen the JWL Assistant (leave Zoom open). Zoom is fine, but this app was started before Zoom and cannot see its controls.', [System.Windows.Forms.ToolTipIcon]::Warning)
+        $tm = New-Object System.Windows.Forms.Timer
+        $tm.Interval = 25000
+        $tm.Tag = $ni
+        $tm.Add_Tick({ param($s, $e) try { $s.Stop(); $s.Tag.Visible = $false; $s.Tag.Dispose(); $s.Dispose() } catch {} })
+        $tm.Start()
+    }
+    catch {}
+}
+function Step-ZoomBlindCheck {
+    try {
+        $b = $script:_zoomBlind
+        $n = -1
+        $fast = $false
+        # Cold start = this run has never read Zoom, and it is at most 5 minutes since Zoom was started by the app (or since the app started, when
+        # Zoom was already open). Only then the app restarts itself, and the separate check comes early.
+        $coldFrom = if ($script:_zoomColdGate.Since) { $script:_zoomColdGate.Since } else { $script:_zoomHealthStart }
+        $coldNow = (-not $b.EverRead) -and (((Get-Date) - $coldFrom).TotalMinutes -lt 5)
+        $diagPending = { try { [bool](($script:_statusShared -and $script:_statusShared.WinDiag) -or ($b.Proc2 -and -not $b.Proc2.HasExited)) } catch { $false } }
+        # The comparison helper (started in a visible window, see Start-ZoomBlindProbe) is only logged, it decides nothing
+        if ($b.Proc2) {
+            if ($b.Proc2.HasExited) {
+                $pr2 = Read-ZoomProbe $b.File2
+                $b.Proc2 = $null
+                if ($pr2) { Log "Zoom blind diagnostic - a second helper started in a minimized window sees $($pr2.Elements) elements: $($pr2.Windows)" }
+                else { Log 'Zoom blind diagnostic - the second helper (minimized window) gave no answer' }
+            }
+            elseif (((Get-Date) - $b.StartedAt2).TotalSeconds -gt 60) { try { $b.Proc2.Kill() } catch {}; $b.Proc2 = $null }
+        }
+        if ($b.PendingN -ge 0) {
+            # The helper has answered; wait (at most 25 s) until the app has also logged its own view of the windows, then go on
+            if ((& $diagPending) -and (((Get-Date) - $b.PendingAt).TotalSeconds -lt 25)) { return }
+            $n = [int]$b.PendingN; $b.PendingN = -1
+        }
+        elseif ($b.Proc) {
+            if (-not $b.Proc.HasExited) {
+                if (((Get-Date) - $b.StartedAt).TotalSeconds -gt 60) { try { $b.Proc.Kill() } catch {}; $b.Proc = $null }
+                return
+            }
+            $pr = Read-ZoomProbe $b.File
+            if ($pr) { $n = [int]$pr.Elements; if ($pr.Windows) { Log "Zoom blind diagnostic - a separate check sees these Zoom windows: $($pr.Windows)" } }
+            $b.Proc = $null
+            if ($n -lt 0) { return }
+            if ($n -lt 60) { Write-ThrottledLog 'ZoomBlindNo' "Zoom: a separate check also sees an empty meeting window ($n elements) - Zoom itself is not showing its controls" 300; return }
+            if (-not $b.Alerted -and (& $diagPending)) { $b.PendingN = $n; $b.PendingAt = Get-Date; return }
+        }
+        else {
+            # Fast path (cold start by the app): the cold-start check had seen Zoom's meeting window fully loaded, yet the app's first read after that
+            # saw an empty frame - so the app is blind and no further proof is needed. Short confirmation: still unreadable 10 s after that first read.
+            $g = $script:_zoomColdGate
+            $us = $script:_zoomUnreadableSince
+            if ($g.LoadedAt -and -not $b.EverRead -and -not $b.Alerted -and $us -and -not $script:ZoomParticipantFound -and $us -ge $g.LoadedAt.AddSeconds(-2)) {
+                $secs = ((Get-Date) - $us).TotalSeconds
+                if ($secs -lt 5) { return }
+                if (-not $b.FastAsked) {
+                    $b.FastAsked = $true
+                    try { if ($script:_statusShared) { $script:_statusShared.WinDiag = $true } } catch {}
+                    try { if ($script:_autoJoinShared) { $script:_autoJoinShared.NoResend = $true } } catch {}
+                    Log "Zoom: the meeting window had loaded ($($g.LoadedElements) elements) when the cold-start check opened, but the app reads only an empty frame - confirming"
+                }
+                if ($secs -lt 10) { return }
+                if ((& $diagPending) -and $secs -lt 20) { return }
+                $n = [int]$g.LoadedElements
+                $fast = $true
+            }
+            else {
+                if (-not $script:_zoomUnreadableSince -or $script:ZoomParticipantFound) { return }
+                if (((Get-Date) - $script:_zoomUnreadableSince).TotalSeconds -lt $(if ($coldNow) { 8 } else { 45 })) { return }
+                if (((Get-Date) - $b.LastAt).TotalSeconds -lt $(if ($coldNow) { 30 } else { 90 })) { return }
+                $b.LastAt = Get-Date
+                Start-ZoomBlindProbe
+                return
+            }
+        }
+        if ($n -ge 60) {
+            $b.Confirms = 1 + [int]$b.Confirms
+            if (-not $b.Alerted) {
+                $b.Alerted = $true
+                # Sending the meeting link again cannot help and only pulls Zoom's start window to the front
+                try { if ($script:_autoJoinShared) { $script:_autoJoinShared.NoResend = $true } } catch {}
+                $coldStart = $coldNow
+                if (-not $script:_zoomRelaunched -and $coldStart) {
+                    Log "Zoom: the app cannot read the Zoom window, but $(if ($fast) { 'the cold-start check' } else { 'a separate check' }) read it fine ($n elements) - the app is blind to this Zoom. Restarting the app once"
+                    if (Restart-AppForZoom) { return }
+                }
+                $noRestartWhy = if ($script:_zoomRelaunched) { 'this is already the automatic restart' } elseif ($b.EverRead) { 'the app has read Zoom before, so this is not a cold start' } elseif (-not $coldStart) { 'more than 5 minutes since Zoom was started' } else { 'it could not restart itself' }
+                Log "Zoom: the app is blind to the Zoom window ($n elements seen by a separate check) and is not restarting automatically ($noRestartWhy) - close and reopen the JWL Assistant (leave Zoom open)"
+                Send-ZoomParticipantsKey
+                Show-ZoomBlindNotice
+            }
+        }
+    }
+    catch { Write-ThrottledLog 'ZoomBlindErr' "Zoom blind check error: $_" 300 }
+}
+
+# Cold Zoom start gate (see $script:_zoomColdGate): started when the app launches Zoom itself. A helper process looks every 3 s; when it sees the
+# meeting window loaded (>= 60 elements) the gate opens; it also opens when a meeting window has existed for 10 s. When it sees a Join dialog the Join-button
+# search is released (it must click it). After 30 s the gate opens anyway, so nothing stays held back for long.
+function Start-ZoomColdGate {
+    $g = $script:_zoomColdGate
+    $g.Active = $true; $g.Since = Get-Date; $g.Proc = $null; $g.JoinSeen = $false; $g.LoadedAt = $null; $g.LoadedElements = 0; $g.MeetingSeenAt = $null
+    try { if ($g.Timer) { $g.Timer.Stop(); $g.Timer.Dispose() } } catch {}
+    $g.Timer = New-Object System.Windows.Forms.Timer
+    $g.Timer.Interval = 3000
+    $g.Timer.Add_Tick({ Step-ZoomColdGate })
+    $g.Timer.Start()
+    Log 'Zoom Join: Zoom was started by the app - no Zoom scan, Auto Polls or Join search touches it until its meeting window has loaded (max 30 s)'
+}
+function Stop-ZoomColdGate([string]$Why) {
+    $g = $script:_zoomColdGate
+    $g.Active = $false
+    try { if ($g.Timer) { $g.Timer.Stop(); $g.Timer.Dispose() } } catch {}
+    $g.Timer = $null
+    try { if ($g.Proc -and -not $g.Proc.HasExited) { $g.Proc.Kill() } } catch {}
+    $g.Proc = $null
+    try { if ($script:_autoJoinShared) { $script:_autoJoinShared.Hold = $false } } catch {}
+    Log "Zoom Join: Zoom scans released - $Why"
+}
+function Step-ZoomColdGate {
+    try {
+        $g = $script:_zoomColdGate
+        if (-not $g.Active) { return }
+        if ($script:ShuttingDown -or $script:_zoomScansStopped) { Stop-ZoomColdGate 'app closing'; return }
+        $secs = [int]((Get-Date) - $g.Since).TotalSeconds
+        if ($g.Proc) {
+            if (-not $g.Proc.HasExited) {
+                if (((Get-Date) - $g.StartedAt).TotalSeconds -gt 30) { try { $g.Proc.Kill() } catch {}; $g.Proc = $null }
+            }
+            else {
+                $pr = Read-ZoomProbe $g.File
+                $g.Proc = $null
+                if ($pr) {
+                    Log "Zoom cold-start check: $secs s after Zoom was started - $($pr.WinCount) meeting window(s), most elements in one: $($pr.Elements)$(if ($pr.Join) { ', a Join dialog is showing' })"
+                    if ($pr.WinCount -ge 1 -and -not $g.MeetingSeenAt) { $g.MeetingSeenAt = Get-Date }
+                    if ($pr.Elements -ge 60) { $g.LoadedAt = Get-Date; $g.LoadedElements = [int]$pr.Elements; Stop-ZoomColdGate "Zoom's meeting window has loaded ($($pr.Elements) elements) after $secs s"; return }
+                    if ($pr.Join -and -not $g.JoinSeen) {
+                        $g.JoinSeen = $true
+                        try { if ($script:_autoJoinShared) { $script:_autoJoinShared.Hold = $false } } catch {}
+                        Log "Zoom Join: a Join dialog is showing after $secs s - the Join search may click it (scans stay held back)"
+                    }
+                    # A meeting window that has existed for 10 s without loading further is not going to: waiting longer only delays everything
+                    if ($g.MeetingSeenAt -and ((Get-Date) - $g.MeetingSeenAt).TotalSeconds -ge 10) { Stop-ZoomColdGate "a meeting window has existed for 10 s ($($pr.Elements) elements) - not waiting for more"; return }
+                }
+                else { Log "Zoom cold-start check: $secs s after Zoom was started - the helper gave no answer" }
+            }
+        }
+        if ($secs -ge 30) { Stop-ZoomColdGate "no loaded meeting window after 30 s - released anyway"; return }
+        if (-not $g.Proc) {
+            $pr = New-ZoomProbe
+            $g.Proc = $pr.Proc; $g.File = $pr.File; $g.StartedAt = $pr.StartedAt
+        }
+    }
+    catch { Write-ThrottledLog 'ZoomColdGateErr' "Zoom cold-start gate error: $_" 60 }
+}
+
 function Start-ZoomStatusRunspace {
+    param([switch]$Force)   # -Force: a check the user or the join sequence asked for; it skips the pause after a long scan (see Get-ZoomStatusPauseMs)
     # Keep every background Zoom scan off while the Settings dialog is being built or is open: they all compete
     # with the UI thread (and with each other) for the same slow Zoom window, which made Settings take a minute.
     if ($script:_settingsDialogBusy -or (Test-ZoomInputBusy)) { return }
@@ -30894,6 +31511,12 @@ function Start-ZoomStatusRunspace {
         return
     }
 
+    # The scan before this one took long and did not find the user: wait (see Get-ZoomStatusPauseMs). Checks the user asked for skip this.
+    if (-not $Force -and $script:_statusNextAt -and (Get-Date) -lt $script:_statusNextAt) {
+        Register-ZoomScanLoad 'Status' 'paced'
+        return
+    }
+
     if (-not $script:UIAutomationAvailable) { return }
     $dn = $script:Cfg.Zoom.JoinDisplayName
     if ([string]::IsNullOrWhiteSpace($dn)) { return }
@@ -30909,8 +31532,10 @@ function Start-ZoomStatusRunspace {
     }
 
     # one shared object for the whole session: it also carries the Zoom tile found by the last scan (fast path)
-    if (-not $script:_statusShared) { $script:_statusShared = [hashtable]::Synchronized(@{ Step = 'queued'; Timing = ''; Pane = $null }) }
+    if (-not $script:_statusShared) { $script:_statusShared = [hashtable]::Synchronized(@{ Step = 'queued'; Timing = ''; Pane = $null; List = $null; ListTriedAt = [long]0; DeepAt = [long]0 }) }
     $script:_statusShared.Step = 'queued'; $script:_statusShared.Timing = ''
+    # Past the busy start of a live meeting, once the user was found before: no desktop-wide fallback search (the most expensive step)
+    $script:_statusShared.SkipDeep = [bool]($script:_statusLastFoundAt -and (Get-ZoomStatusMeetingMinute) -ge [int]$script:_statusSchedule.BackoffFromMinute)
     $statusScript = {
         param([string]$DisplayName, $Sh)
         # Diagnostics: which step is running and when each step began (ms since the scan started), read by the UI thread
@@ -30920,6 +31545,88 @@ function Start-ZoomStatusRunspace {
             & $mark 'init'
             Add-Type -AssemblyName UIAutomationClient -ErrorAction SilentlyContinue
             Add-Type -AssemblyName UIAutomationTypes  -ErrorAction SilentlyContinue
+
+            # --- helpers: the user's own Participants-list row (works as host, co-host or participant) and the shared parsing ---
+            # A row reads "<name>, (Host, me), Computer audio muted, Video on, Press tab for more options": "(me)" marks the user's own row
+            # whatever the role ("(Host, me)", "(Co-host, me)", "(me)"). Only rows that look like participant rows count.
+            $partRowRx = '(?i)(computer|phone|telephone|dial[- ]?in) audio|audio (muted|unmuted|on|off)|video (on|off)|no video|press tab for more options'
+            $meMarkRx = '\((?:[^)]*,\s*)?me\)'
+            # Index of the user's row in $Names: a row with the "(me)" mark first, else a row that contains the display name; -1 when none
+            $pickOwnRow = {
+                param($Names, [string]$DisplayName)
+                $byName = -1
+                for ($i = 0; $i -lt $Names.Count; $i++) {
+                    $n = [string]$Names[$i]
+                    if ([string]::IsNullOrWhiteSpace($n) -or $n -notmatch $partRowRx) { continue }
+                    if ($n -match $meMarkRx) { return $i }
+                    if ($byName -lt 0 -and $n -like "*$DisplayName*") { $byName = $i }
+                }
+                return $byName
+            }
+            # Mic and camera from a tile or row name (the same words in both)
+            $parseStatus = {
+                param([string]$Name)
+                $mic = $null
+                if ($Name -like '*unmuted*') { $mic = $true }
+                elseif ($Name -like '*muted*') { $mic = $false }
+                return @{ MicOn = $mic; CameraOn = (-not ($Name -like '*Video off*')) }
+            }
+            # $true when at least $GapSec seconds passed since $LastTicks (0 = never done)
+            $gapPassed = {
+                param([long]$LastTicks, [long]$NowTicks, [int]$GapSec)
+                return (($LastTicks -le 0) -or (($NowTicks - $LastTicks) -ge ([long]$GapSec * 10000000)))
+            }
+            $hNameProp = [System.Windows.Automation.AutomationElement]::NameProperty
+            $hListItem = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+            # The user's row name from a remembered Participants list (direct rows only, about half a second); $null when the list no longer answers
+            $readOwnRow = {
+                param($ListEl, [string]$DisplayName)
+                $act = $null
+                try {
+                    $cr = New-Object System.Windows.Automation.CacheRequest
+                    $cr.Add($hNameProp)
+                    $act = $cr.Activate()
+                    $rows = $ListEl.FindAll([System.Windows.Automation.TreeScope]::Children, $hListItem)
+                    if (-not $rows -or $rows.Count -eq 0) { return $null }
+                    $rowNames = New-Object System.Collections.Generic.List[string]
+                    for ($i = 0; $i -lt $rows.Count; $i++) { $nm = ''; try { $nm = $rows.Item($i).Cached.Name } catch {}; $rowNames.Add($nm) }
+                    $ix = & $pickOwnRow $rowNames $DisplayName
+                    if ($ix -ge 0) { return $rowNames[$ix] }
+                    return $null
+                }
+                catch { return $null }
+                finally { if ($act) { try { $act.Dispose() } catch {} } }
+            }
+            # Searches the meeting windows for the Participants list holding the user's row. Returns @{ Row; List } (List only when its direct
+            # rows can be read again, so the next scans can use $readOwnRow), or $null.
+            $discoverList = {
+                param($Wins, [string]$DisplayName)
+                foreach ($zw in $Wins) {
+                    $items = $null
+                    $act = $null
+                    try {
+                        $cr = New-Object System.Windows.Automation.CacheRequest
+                        $cr.Add($hNameProp)
+                        $act = $cr.Activate()
+                        $items = $zw.FindAll([System.Windows.Automation.TreeScope]::Subtree, $hListItem)
+                    }
+                    catch { $items = $null }
+                    finally { if ($act) { try { $act.Dispose() } catch {} } }
+                    if (-not $items -or $items.Count -eq 0) { continue }
+                    $allNames = New-Object System.Collections.Generic.List[string]
+                    for ($i = 0; $i -lt $items.Count; $i++) { $nm = ''; try { $nm = $items.Item($i).Cached.Name } catch {}; $allNames.Add($nm) }
+                    $ix = & $pickOwnRow $allNames $DisplayName
+                    if ($ix -lt 0) { continue }
+                    $parent = $null
+                    try { $parent = [System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($items.Item($ix)) } catch {}
+                    $keep = $null
+                    if ($parent -and (& $readOwnRow $parent $DisplayName)) { $keep = $parent }
+                    return @{ Row = $allNames[$ix]; List = $keep }
+                }
+                return $null
+            }
+            $rowName = $null
+            $fullSearched = $false
             & $mark 'find-window'
             # Fast path: the full pane search walks Zoom's whole window tree (6-10 s). Re-read the tile found last time instead;
             # only when it is gone (rejoin, layout change) the full search below runs again.
@@ -30929,8 +31636,10 @@ function Start-ZoomStatusRunspace {
             if ($cp) {
                 $staleWhy = ''
                 # Zoom briefly shows a plain 'Video content' name on the same pane (seen while the window is minimized or redrawing):
-                # look again a few times before treating the remembered tile as lost (a full search costs 10+ s)
-                for ($ct = 0; $ct -lt 4 -and -not $participantPane; $ct++) {
+                # look again a few times before treating the remembered tile as lost (a full search costs 10+ s).
+                # With a remembered Participants list as the cheap fallback below, one look is enough.
+                $maxLooks = if ($Sh.List) { 1 } else { 4 }
+                for ($ct = 0; $ct -lt $maxLooks -and -not $participantPane; $ct++) {
                     if ($ct -gt 0) { Start-Sleep -Milliseconds 400 }
                     try {
                         $cn = [string]$cp.Current.Name
@@ -30941,8 +31650,15 @@ function Start-ZoomStatusRunspace {
                 if (-not $participantPane) { $Sh.Pane = $null }
                 & $mark $(if ($participantPane) { "cached-tile-ok(try $($ct))" } else { "cached-tile-stale($staleWhy)" })
             }
-            if (-not $participantPane) {
-
+            # The tile is gone (another participant's name sits on it when they speak, or it is not shown): read the user's own row in the
+            # remembered Participants list instead, a direct read of its rows. This also works when the user is co-host rather than host.
+            if (-not $participantPane -and $Sh.List) {
+                & $mark 'list-cached'
+                $rowName = & $readOwnRow $Sh.List $DisplayName
+                if ($rowName) { & $mark 'list-row-ok' } else { $Sh.List = $null; & $mark 'list-stale' }
+            }
+            if (-not $participantPane -and -not $rowName) {
+                $fullSearched = $true
                 $root = [System.Windows.Automation.AutomationElement]::RootElement
                 $treeScopeSubtree = [System.Windows.Automation.TreeScope]::Subtree
                 $typeProp = [System.Windows.Automation.AutomationElement]::ControlTypeProperty
@@ -31004,47 +31720,103 @@ function Start-ZoomStatusRunspace {
                 }
             }
             $via = ''
-            if (-not $participantPane) {
-                & $mark 'desktop-fallback'
-                # v6.1.13's exact method as a fallback: find the meeting window with a full desktop-tree search (Subtree, not
-                # top-level Children) and look for the tile there. A restarted v7 sometimes only got Zoom's empty window frame
-                # from its own search while v6.1.13, started at the same moment, read everything.
-                try {
-                    $v6Win = $root.FindFirst($treeScopeSubtree, $zCond)
-                    if ($v6Win) {
-                        $v6Panes = $v6Win.FindAll($treeScopeSubtree, (New-Object System.Windows.Automation.PropertyCondition($typeProp, $paneType)))
-                        for ($i = 0; $i -lt $v6Panes.Count; $i++) {
-                            $name = ''
-                            try { $name = $v6Panes.Item($i).Current.Name } catch {}
-                            if (-not [string]::IsNullOrWhiteSpace($name) -and $name -like "*$DisplayName*") { $participantPane = $v6Panes.Item($i); $via = 'v6'; break }
+            $nowTicks = [DateTime]::UtcNow.Ticks
+            if ($fullSearched -and $participantPane -and -not $Sh.List -and (& $gapPassed $Sh.ListTriedAt $nowTicks 120)) {
+                # Found the tile the slow way: also learn where the Participants list is, so the next time the tile is lost (every few
+                # minutes while others speak) the user's row is read in half a second instead of searching the whole window again
+                $Sh.ListTriedAt = $nowTicks
+                & $mark 'list-warmup'
+                try { $dl = & $discoverList $winList $DisplayName; if ($dl -and $dl.List) { $Sh.List = $dl.List; & $mark 'list-learned' } } catch { $Sh.List = $null }
+            }
+            elseif ($fullSearched -and -not $participantPane -and (& $gapPassed $Sh.ListTriedAt $nowTicks 60)) {
+                # No tile anywhere: the Participants list may still show the user's row
+                $Sh.ListTriedAt = $nowTicks
+                & $mark 'list-search'
+                $dl = $null
+                try { $dl = & $discoverList $winList $DisplayName } catch { $dl = $null }
+                if ($dl) { $rowName = $dl.Row; if ($dl.List) { $Sh.List = $dl.List } }
+            }
+            # The desktop-wide search below (and the element count after it) is only for a window frame that looks empty after a restart:
+            # once it has run, it is not repeated for 60 s, so a lost tile no longer costs three full window searches in every scan
+            $deepRan = $false
+            if (-not $participantPane -and -not $rowName) {
+                if (-not $Sh.SkipDeep -and (& $gapPassed $Sh.DeepAt $nowTicks 60)) {
+                    $deepRan = $true
+                    $Sh.DeepAt = $nowTicks
+                    & $mark 'desktop-fallback'
+                    # v6.1.13's exact method as a fallback: find the meeting window with a full desktop-tree search (Subtree, not
+                    # top-level Children) and look for the tile there. A restarted v7 sometimes only got Zoom's empty window frame
+                    # from its own search while v6.1.13, started at the same moment, read everything.
+                    try {
+                        $v6Win = $root.FindFirst($treeScopeSubtree, $zCond)
+                        if ($v6Win) {
+                            $v6Panes = $v6Win.FindAll($treeScopeSubtree, (New-Object System.Windows.Automation.PropertyCondition($typeProp, $paneType)))
+                            for ($i = 0; $i -lt $v6Panes.Count; $i++) {
+                                $name = ''
+                                try { $name = $v6Panes.Item($i).Current.Name } catch {}
+                                if (-not [string]::IsNullOrWhiteSpace($name) -and $name -like "*$DisplayName*") { $participantPane = $v6Panes.Item($i); $via = 'v6'; break }
+                            }
                         }
                     }
+                    catch { $participantPane = $null }
                 }
-                catch {}
+                else { & $mark 'deep-skipped' }
             }
-            if (-not $participantPane) {
+            if (-not $participantPane -and -not $rowName) {
                 $elCount = -1
-                & $mark 'count-elements'
-                try { $elCount = $zoomWin.FindAll($treeScopeSubtree, [System.Windows.Automation.Condition]::TrueCondition).Count } catch {}
-                if (-not $anyPanes) { return @{ Found = $false; Reason = "no_panes, $($winList.Count) meeting window(s), $elCount elements"; WindowExists = $true } }
-                return @{ Found = $false; Reason = "no_participant, $($winList.Count) meeting window(s), $elCount elements"; WindowExists = $true }
+                if ($deepRan) {
+                    & $mark 'count-elements'
+                    try { $elCount = $zoomWin.FindAll($treeScopeSubtree, [System.Windows.Automation.Condition]::TrueCondition).Count } catch { $elCount = -1 }
+                }
+                # Unreadable = the window shows (almost) nothing, e.g. Zoom hid its toolbar; $null = not known (element count skipped).
+                # A window with many elements but no tile or row of the user is a different case: Zoom's layout does not show the user.
+                $unreadable = $null
+                if (-not $anyPanes) { $unreadable = $true }
+                elseif ($elCount -ge 0) { $unreadable = ($elCount -lt 60) }
+                $elText = if ($elCount -ge 0) { "$elCount elements" } else { 'element count skipped' }
+                # Diagnostic (asked for by the blind check, once per request): how the app sees each Zoom Meeting window, to compare with the separate check
+                $winDiag = ''
+                if ($Sh.WinDiag -and $winList) {
+                    $Sh.WinDiag = $false
+                    try {
+                        $toolsCond = New-Object System.Windows.Automation.PropertyCondition($nameProp, 'Meeting tools')
+                        $dp = foreach ($zw in $winList) {
+                            $dh = '?'; $dc = '?'; $dt = '?'; $do = '?'; $ds = '?'
+                            try { $dh = '0x{0:X}' -f [int]$zw.Current.NativeWindowHandle } catch {}
+                            try { $dc = $zw.FindAll($treeScopeSubtree, [System.Windows.Automation.Condition]::TrueCondition).Count } catch {}
+                            try { $dt = [int]([bool]$zw.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $toolsCond)) } catch {}
+                            try { $do = [int][bool]$zw.Current.IsOffscreen } catch {}
+                            try { $dr = $zw.Current.BoundingRectangle; $ds = "$([int]$dr.Width)x$([int]$dr.Height)" } catch {}
+                            $dch = ''; try { if ([System.Windows.Automation.Automation]::Compare($zw, $zoomWin)) { $dch = ' CHOSEN' } } catch {}
+                            "hwnd=$dh elements=$dc tools=$dt offscreen=$do size=$ds$dch"
+                        }
+                        $winDiag = @($dp) -join ' ; '
+                    }
+                    catch { $winDiag = "diagnostic failed: $($_.Exception.Message)" }
+                }
+                if (-not $anyPanes) { return @{ Found = $false; Reason = "no_panes, $($winList.Count) meeting window(s), $elText"; WindowExists = $true; Unreadable = $unreadable; WinDiag = $winDiag } }
+                return @{ Found = $false; Reason = "no_participant, $($winList.Count) meeting window(s), $elText"; WindowExists = $true; Unreadable = $unreadable; WinDiag = $winDiag }
             }
 
-            $Sh.Pane = $participantPane
             $nameProp2 = ''
-            & $mark 'read-name'
-            try { $nameProp2 = $participantPane.Current.Name } catch {}
+            if ($rowName) {
+                $nameProp2 = $rowName
+                $via = 'list'
+                & $mark 'read-row'
+            }
+            else {
+                $Sh.Pane = $participantPane
+                & $mark 'read-name'
+                try { $nameProp2 = $participantPane.Current.Name } catch { $nameProp2 = '' }
+            }
             if ([string]::IsNullOrWhiteSpace($nameProp2)) { return @{ Found = $false; Reason = 'empty_name'; WindowExists = $true } }
 
-            $micOn = $null
-            if ($nameProp2 -like '*unmuted*') { $micOn = $true }
-            elseif ($nameProp2 -like '*muted*') { $micOn = $false }
-            $cameraOn = -not ($nameProp2 -like '*Video off*')
+            $st = & $parseStatus $nameProp2
 
             return @{
                 Found      = $true
-                MicOn      = $micOn
-                CameraOn   = $cameraOn
+                MicOn      = $st.MicOn
+                CameraOn   = $st.CameraOn
                 StatusText = $nameProp2
                 Via        = $via
             }
@@ -31100,6 +31872,10 @@ function Start-ZoomStatusRunspace {
                 Register-ZoomScanLoad 'Status' 'end' $scanMs
                 if ($scanMs -ge 3000) { Write-ThrottledLog 'ZoomStatusSlowDone' "Zoom status scan finished after $scanMs ms | steps (ms since scan start): $($script:_statusShared.Timing)" 10 }
                 $script:_statusScanStartedAt = $null
+                # A long scan that did not find the user: pause before the next one (checks the user asked for skip the pause)
+                $pauseMs = Get-ZoomStatusPauseMs $scanMs ([bool]($status -and $status['Found'])) ([bool]($status -and $status['WindowExists'] -eq $true))
+                $script:_statusNextAt = if ($pauseMs -gt 0) { (Get-Date).AddMilliseconds($pauseMs) } else { $null }
+                if ($pauseMs -gt 0 -and -not ($status -and $status['Found'])) { Write-ThrottledLog 'ZoomStatusBackoff' "Zoom status scan: did not find your tile or Participants row in ${scanMs}ms - next scan in $([int]($pauseMs / 1000)) s (miss $($script:_statusMissStreak) in a row) | steps: $($script:_statusShared.Timing)" 30 }
                 try { $script:_statusPS.Dispose() } catch {}
                 # Only dispose the runspace if it was a one-shot fallback (not the persistent one)
                 if ($script:_statusRunspace) {
@@ -31110,6 +31886,8 @@ function Start-ZoomStatusRunspace {
 
                 if ($status -and $status['Found']) {
                     $script:_zoomUnreadableSince = $null   # the meeting window's controls can be read again
+                    $script:_zoomBlind.Confirms = 0; $script:_zoomBlind.Alerted = $false; $script:_zoomBlind.EverRead = $true
+                    $script:_statusLastFoundAt = Get-Date
                     $st = $status['StatusText']
                     try {
                         $pm = $status['MicOn']
@@ -31130,6 +31908,7 @@ function Start-ZoomStatusRunspace {
                         Log "Participant status: $st"
                     }
                     if ($status['Via'] -eq 'v6') { Write-ThrottledLog 'ZoomViaV6' 'Zoom status: own search saw only the empty Zoom frame - found you with the full desktop search (v6.1.13 method)' 60 }
+                    if ($status['Via'] -eq 'list') { Write-ThrottledLog 'ZoomViaList' 'Zoom status: your video tile is not shown - mic and camera are read from your own row in the Participants list (works as host or co-host)' 300 }
 
                     # Record this poll for the key check (did Zoom really act on Alt+A / Alt+V?)
                     $script:_zoomPollSeq = 1 + [int]$script:_zoomPollSeq
@@ -31194,16 +31973,26 @@ function Start-ZoomStatusRunspace {
                 else {
                     $script:_zoomStatusLoggedSig = $null   # the next successful poll is logged again
                     $reason = if ($status -and $status['Reason']) { $status['Reason'] } else { 'null' }
+                    if ($status -and $status['WinDiag']) { Log "Zoom blind diagnostic - the app sees these Zoom Meeting windows: $($status['WinDiag'])" }
                     $windowStillExists = $status -and $status['WindowExists'] -eq $true
                     if ($windowStillExists) {
+                        Step-ZoomBlindCheck
                         # Zoom Meeting window is alive but UIA pane tree shuffled (e.g. participant admitted).
                         # Keep current green/grey state — don't go grey until the window itself disappears.
                         $script:_zoomGoneSince = $null
-                        # Zoom hides its toolbar when the mouse is away: the window is there but nothing in it can be read.
-                        # Remember since when, so Join Zoom can join again, and say what is going on (instead of only "pane not found").
-                        if (-not $script:_zoomUnreadableSince) { $script:_zoomUnreadableSince = Get-Date }
-                        if (((Get-Date) - $script:_zoomUnreadableSince).TotalSeconds -ge 20) {
-                            Write-ThrottledLog 'ZoomUnreadable' "Zoom: the meeting window is open but its controls cannot be read (Zoom hides its toolbar). Move the mouse over the Zoom window, turn on Zoom > Settings > Accessibility > 'Always show meeting controls', or press Join Zoom to join again" 120
+                        # Why nothing was found. "Unreadable": the window shows (almost) nothing, e.g. Zoom hid its toolbar (Join Zoom can then send
+                        # the meeting link again, see $script:_zoomUnreadableSince). Otherwise the window is readable but neither the user's video
+                        # tile nor the user's Participants row is in it (Zoom's layout does not show them, or the Participants panel is closed).
+                        $unreadable = if ($status) { $status['Unreadable'] } else { $null }
+                        if ($unreadable -eq $true) {
+                            if (-not $script:_zoomUnreadableSince) { $script:_zoomUnreadableSince = Get-Date }
+                            if (((Get-Date) - $script:_zoomUnreadableSince).TotalSeconds -ge 20) {
+                                Write-ThrottledLog 'ZoomUnreadable' "Zoom: the meeting window is open but its controls cannot be read (Zoom hides its toolbar). Move the mouse over the Zoom window, turn on Zoom > Settings > Accessibility > 'Always show meeting controls', or press Join Zoom to join again" 120
+                            }
+                        }
+                        elseif ($unreadable -eq $false) {
+                            $script:_zoomUnreadableSince = $null
+                            Write-ThrottledLog 'ZoomOwnTileHidden' "Zoom: the meeting window can be read, but your own video tile and Participants row were not found - mic/camera status is kept as last read. Keep the Participants panel open (Zoom > Participants)" 120
                         }
                         Write-ThrottledLog 'ZoomParticipant' "Zoom pane not found ($reason) but window alive — keeping status" 5
                     }
@@ -32500,7 +33289,10 @@ function Start-ZoomJoinMeeting {
                 $zoomExe = Test-ZoomInstalled
                 if ($zoomExe) {
                     Log 'Zoom Join: Zoom is not running - starting Zoom first, then joining'
-                    Start-Process -FilePath $zoomExe -WindowStyle Normal
+                    $zproc = Start-Process -FilePath $zoomExe -WindowStyle Normal -PassThru
+                    Log "Zoom Join: Zoom started directly by the app (process $($zproc.Id) is a child process of the app, window style Normal)"
+                    # A Zoom that is still starting shows only an empty window frame: nothing may read it until it has loaded
+                    Start-ZoomColdGate
                     $zsw = [System.Diagnostics.Stopwatch]::StartNew()
                     $zReady = $false
                     while ($zsw.ElapsedMilliseconds -lt 25000) {
@@ -32531,6 +33323,8 @@ function Start-ZoomJoinMeeting {
                     Result        = ''
                     Url           = $meetingUrl
                     Retries       = 0
+                    Hold          = [bool]($script:_zoomColdGate.Active -and -not $script:_zoomColdGate.JoinSeen)
+                    NoResend      = $false
                 })
             $script:_autoJoinRetriesLogged = 0
 
@@ -32604,6 +33398,9 @@ public static class AjWin {
                 $clicks = 0
                 $tries = New-Object System.Collections.Generic.List[string]
                 $disabledSeen = ''
+                # Cold Zoom start: do not touch Zoom's still empty windows (see $script:_zoomColdGate); the app clears Hold when they have loaded
+                $holdUntil = (Get-Date).AddSeconds(100)
+                while ($shared.Hold -and -not $shared.StopRequested -and (Get-Date) -lt $holdUntil) { Start-Sleep -Milliseconds 500 }
                 # Time-based limit: a cold Zoom start can take well over 30 s before the Join dialog shows up
                 $deadline = (Get-Date).AddSeconds(75)
                 $lastLaunch = Get-Date
@@ -32611,7 +33408,7 @@ public static class AjWin {
                 while (-not $shared.StopRequested -and (Get-Date) -lt $deadline) {
                     # A cold Zoom that was still starting can drop the meeting link (no Join dialog, no meeting window ever
                     # shows): send the link again, at most twice, while no Join dialog has been seen.
-                    if ($clicks -eq 0 -and -not $disabledSeen -and $shared.Url -and [int]$shared.Retries -lt 2 -and ((Get-Date) - $lastLaunch).TotalSeconds -ge 20) {
+                    if ($clicks -eq 0 -and -not $disabledSeen -and -not $shared.NoResend -and $shared.Url -and [int]$shared.Retries -lt 2 -and ((Get-Date) - $lastLaunch).TotalSeconds -ge 20) {
                         try { Start-Process ([string]$shared.Url) -ErrorAction Stop } catch {}
                         $lastLaunch = Get-Date
                         $shared.Retries = [int]$shared.Retries + 1
@@ -32785,7 +33582,7 @@ public static class AjWin {
                             $src.Tag = $attempt
 
                             # Refresh Zoom status (reuses persistent runspace — near-instant)
-                            try { Start-ZoomStatusRunspace } catch {}
+                            try { Start-ZoomStatusRunspace -Force } catch {}
 
                             # Stop if we already detected a participant or we've tried enough times
                             if ($script:ZoomParticipantFound -or $attempt -ge 10) {
@@ -32855,7 +33652,7 @@ function Start-ZoomJoinOrRefresh {
         }
     }
 
-    if ($meetingProc -and $script:_zoomUnreadableSince -and -not $script:ZoomParticipantFound -and (((Get-Date) - $script:_zoomUnreadableSince).TotalSeconds -ge 15)) {
+    if ($meetingProc -and $script:_zoomUnreadableSince -and -not $script:ZoomParticipantFound -and -not $script:_zoomBlind.Alerted -and (((Get-Date) - $script:_zoomUnreadableSince).TotalSeconds -ge 15)) {
         # The meeting window is open, but for 15+ s none of its controls could be read (hidden toolbar / half-built window):
         # refreshing the status would only repeat that, so send the meeting link again (Zoom brings the meeting forward or joins again)
         Log "Zoom Join/Refresh: the meeting window is open but its controls cannot be read - sending the meeting link again"
@@ -32878,7 +33675,7 @@ function Start-ZoomJoinOrRefresh {
             }
         }
         catch {}
-        Start-ZoomStatusRunspace
+        Start-ZoomStatusRunspace -Force
     }
     else {
         # No active meeting window (Zoom closed or idle): join via URL scheme
@@ -32888,6 +33685,21 @@ function Start-ZoomJoinOrRefresh {
         Start-ZoomStartup 'run'
         Start-ZoomJoinMeeting
     }
+}
+
+# Restart after the app could not read a freshly started Zoom (see Restart-AppForZoom): this run presses Start itself, as the user would
+if ($env:JWL_ZOOM_RELAUNCH -eq '1') {
+    $script:_zoomRelaunched = $true
+    Remove-Item Env:\JWL_ZOOM_RELAUNCH -ErrorAction SilentlyContinue
+    Log 'Zoom: this is the automatic restart after the app could not read Zoom - the Start sequence runs in 15 s'
+    $script:_relaunchStartTimer = New-Object System.Windows.Forms.Timer
+    $script:_relaunchStartTimer.Interval = 15000
+    $script:_relaunchStartTimer.Add_Tick({
+            $script:_relaunchStartTimer.Stop()
+            Log 'Zoom: automatic restart - pressing Start'
+            try { Invoke-StartMenuSequence } catch { Log "Zoom: automatic restart - Start failed: $_" }
+        })
+    $script:_relaunchStartTimer.Start()
 }
 
 # Start Zoom status monitoring  
@@ -33024,6 +33836,9 @@ function Step-ZoomLoadReadout {
     $script:_zoomLoadLiveText = 'Zoom scans ' + [string]::Format($inv, '{0:0}%', $busy)
     $script:_zoomLoadLiveLevel = $lvl
     $script:_zoomLoadLiveTip = "Zoom scan load - share of the last $([int][Math]::Round($totalD / 1000)) s in which a background scan was asking Zoom something`r`n" + ($lines -join "`r`n") + "`r`nGreen up to $($script:_zoomLoadLevels.Yellow)%, yellow up to $($script:_zoomLoadLevels.Red)%, red above"
+    # One log line per reading (same interval as the CPU Monitor) so the load can be analysed afterwards. A scan counts in the reading in which it ENDS.
+    $running = if ($script:_zoomLoad -and $script:_zoomLoad.Active) { @($script:_zoomLoad.Active.Keys | Sort-Object) } else { @() }
+    Log ("Zoom scan load (last $([int][Math]::Round($totalD / 1000)) s): $([string]::Format($inv, '{0:0}%', $busy)) $($lvl.ToUpper()) | " + $(if (@($lines | Where-Object { $_ -notmatch ' 0%$' }).Count) { @($lines | Where-Object { $_ -notmatch ' 0%$' }) -join ', ' } else { 'no scan finished' }) + " | running now: " + $(if ($running.Count) { $running -join '+' } else { 'none' }))
 }
 
 # One timer serves both readouts (CPU Monitor and Zoom scan load); it runs while either is ticked in Settings.
@@ -33125,7 +33940,7 @@ $script:_startupSyncTimer.Add_Tick({
                     $btnZoomJoin.BackColor = [System.Drawing.Color]::FromArgb(255, 140, 0)
                     $script:_joinAnimTimer.Start()
                 }
-                Start-ZoomStatusRunspace
+                Start-ZoomStatusRunspace -Force
 
                 # Auto-start Polls if enabled (same logic as clicking Join Zoom)
                 if ($script:Cfg.Zoom.AutoPollsAfterJoin) {
@@ -33138,6 +33953,7 @@ $script:_startupSyncTimer.Add_Tick({
                     $script:_autoJoinPollsTimer.Interval = 3500
                     $script:_autoJoinPollsTimer.Add_Tick({
                             try {
+                                if ($script:_zoomColdGate.Active) { return }   # a Zoom that is still loading is not touched (see Start-ZoomColdGate)
                                 $script:_autoJoinPollsAttempts++
                                 $zoomMeeting = Get-Process 'Zoom' -ErrorAction SilentlyContinue |
                                 Where-Object { $_.MainWindowTitle -like '*Zoom Meeting*' } |
