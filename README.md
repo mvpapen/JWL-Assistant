@@ -46,7 +46,8 @@ First-run quick test (watch how it works video 4 min)  https://go.screenpal.com/
 3. Test scene switch buttons.
 4. Test Join Zoom button.
 5. Confirm OCR status toggles ON/OFF when content is visible.
-6. Enable HotKeys in Zoom for Canera , Mic and Mute all
+6. Enable HotKeys in Zoom for Canera , Mic and Mute all (keep Zoom's default shortcuts: the Zoom helper finds the Mic, Camera and Participants buttons by Alt+A, Alt+V and Alt+U in their names)
+7. The "ZoomHelper" folder must stay next to JWL Assistant.exe (the installer puts it there). It reads Zoom in a separate process (Settings > Zoom > Helper, on by default). Needs Windows PowerShell 5.1, which ships with Windows.
 
 Web Presenter (🌐 button, right of the Hand Alert button)
 

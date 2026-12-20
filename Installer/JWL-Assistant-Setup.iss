@@ -1,5 +1,5 @@
 ; JWL Assistant installer (Inno Setup)
-#define AppVer "7.0.27"
+#define AppVer "7.1.1"
 
 [Setup]
 AppId={{A1E94FA8-4E9D-4C2F-8AA8-7F945E13E42A}
@@ -43,6 +43,10 @@ Source: "..\VlcExtraPlugins\*"; DestDir: "{app}\VlcExtraPlugins"; Flags: ignorev
 Source: "..\Help\*"; DestDir: "{app}\Help"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; WebView2 .NET wrapper for the Web Presenter (the browser engine itself is the Evergreen WebView2 Runtime that ships with Windows 11 / Microsoft Edge)
 Source: "..\webview2\*"; DestDir: "{app}\webview2"; Flags: ignoreversion
+; Zoom helper: the app reads Zoom through these scripts, which must sit in a ZoomHelper folder next to JWL Assistant.exe (not the "old" folder)
+Source: "..\ZoomHelper\JWL-ZoomHelper.ps1"; DestDir: "{app}\ZoomHelper"; Flags: ignoreversion
+Source: "..\ZoomHelper\JWL-ZoomHelperClient.ps1"; DestDir: "{app}\ZoomHelper"; Flags: ignoreversion
+Source: "..\ZoomHelper\Test-ZoomHelper.ps1"; DestDir: "{app}\ZoomHelper"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\JWL Assistant\JWL Assistant"; Filename: "{app}\JWL Assistant.exe"

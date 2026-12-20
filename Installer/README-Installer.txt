@@ -7,6 +7,9 @@ How to build the EXE and the installer
      .\Installer\Build-Installer.ps1
    Needs Inno Setup 6. Output: Installer\JWL-Assistant-Setup-7.0.5.exe
    (the version is set once, at the top of JWL-Assistant-Setup.iss: #define AppVer)
+   The installer also copies the ZoomHelper folder (JWL-ZoomHelper.ps1, JWL-ZoomHelperClient.ps1, Test-ZoomHelper.ps1; not the "old" folder)
+   next to JWL Assistant.exe. The app reads Zoom through it, so the EXE alone is not enough: for a portable copy keep the ZoomHelper folder
+   next to the EXE. The helper compiles itself on its first run (a few seconds) and keeps its files in %LOCALAPPDATA%\JWL-Assistant\zoom-helper.
 3. Upload the setup file to GitHub Releases:
      JWL-Assistant-Setup-7.0.5.exe
 

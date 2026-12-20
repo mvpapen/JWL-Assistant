@@ -72,8 +72,11 @@ function New-Object {
     Microsoft.PowerShell.Utility\New-Object @args
 }
 $script:pass = 0; $script:fail = 0
+$script:ownLeftovers = New-Object System.Collections.Generic.List[string]   # pictures / outputs of passes this test's scenarios left unfinished (removed at the end)
 function Check($name, $cond) { if ($cond) { $script:pass++; "  PASS  $name" } else { $script:fail++; "  FAIL  $name" } }
 function Reset-State {
+    if ($script:_ocrPngTmp) { $script:ownLeftovers.Add([string]$script:_ocrPngTmp) }
+    if ($script:_ocrOutBase) { $script:ownLeftovers.Add([string]$script:_ocrOutBase) }
     $script:clock = [datetime]'2026-12-07 22:00:00'; $script:logs.Clear(); $script:health.Clear(); $script:chips.Clear(); $script:switches.Clear(); $script:tooltips = 0
     $script:frameQueue.Clear(); $script:roiCalls = 0; $script:launches = 0
     $script:procText = '5:3.'; $script:procExit = 0; $script:procWritesFile = $true; $script:procRunning = $false
@@ -190,21 +193,25 @@ Check 'summary logged' (($script:logs -join "`n") -match 'OCR change detection: 
 
 '== S12 no orphan temp files (the old code left one empty tmp*.tmp behind per OCR pass)'
 $tempDir = [System.IO.Path]::GetTempPath()
-$orphansBefore = @(Get-ChildItem $tempDir -Filter 'tmp*.tmp' -File -ErrorAction SilentlyContinue).Count
-$picsBefore = @(Get-ChildItem $tempDir -Filter 'jwlocr_*.png' -File -ErrorAction SilentlyContinue).Count
 Reset-State; Feed @(@{ C = 1 }, @{ C = 2 }, @{ C = 3 }, @{ C = 4 }, @{ C = 5 }, @{ C = 6 }, @{ C = 7 }, @{ C = 8 }, @{ C = 9 }, @{ C = 11 })
-Tick 10
-$orphansAfter = @(Get-ChildItem $tempDir -Filter 'tmp*.tmp' -File -ErrorAction SilentlyContinue).Count
+# The picture of each pass is remembered (the scan keeps its path in $script:_ocrPngTmp from the start tick to the collect tick), so the checks
+# below look at exactly these files and not at whole-folder counts, which other programs (the running app, scanners) can change at any moment.
+$ownPics = New-Object System.Collections.Generic.List[string]
+for ($i = 0; $i -lt 10; $i++) { Tick 1; if ($script:_ocrPngTmp -and -not $ownPics.Contains([string]$script:_ocrPngTmp)) { $ownPics.Add([string]$script:_ocrPngTmp) } }
 if (Get-Command New-OcrTempPngPath -ErrorAction SilentlyContinue) {
-    Check ('5 passes created no tmp*.tmp file (before {0}, after {1})' -f $orphansBefore, $orphansAfter) ($orphansAfter -le $orphansBefore)
     $p1 = New-OcrTempPngPath; $p2 = New-OcrTempPngPath
     Check 'helper gives unique jwlocr_*.png paths in %TEMP%' (($p1 -ne $p2) -and ($p1 -like (Join-Path $tempDir 'jwlocr_*.png')))
     Check 'helper creates nothing' ((-not (Test-Path $p1)) -and (-not (Test-Path $p2)))
-    Check 'no picture is left behind after the passes were collected' (@(Get-ChildItem $tempDir -Filter 'jwlocr_*.png' -File -ErrorAction SilentlyContinue).Count -le $picsBefore)
+    Check ('all {0} pictures of these passes were deleted when the passes were collected' -f $ownPics.Count) (($ownPics.Count -eq 5) -and (@($ownPics | Where-Object { Test-Path $_ }).Count -eq 0))
+    Check 'the passes use jwlocr_*.png pictures in %TEMP% (the old code made tmp*.png)' (@($ownPics | Where-Object { $_ -notlike (Join-Path $tempDir 'jwlocr_*.png') }).Count -eq 0)
+    Check 'no empty tmp*.tmp companion file was made for any of them (the old leak)' (@($ownPics | Where-Object { Test-Path ([IO.Path]::ChangeExtension($_, '.tmp')) }).Count -eq 0)
 }
 else { '  (script has the old temp-file code: skipped)' }
 Check 'the script no longer calls GetTempFileName' ($txt -notmatch '\]::GetTempFileName')
-Get-ChildItem $tempDir -Filter 'jwlocr_*.png' -File -ErrorAction SilentlyContinue | Remove-Item -ErrorAction SilentlyContinue   # leftovers of the "process still running" scenario
+# Remove only what this test's own scenarios left behind (a pass still "running" when its scenario ended), never other programs' files
+if ($script:_ocrPngTmp) { $script:ownLeftovers.Add([string]$script:_ocrPngTmp) }
+if ($script:_ocrOutBase) { $script:ownLeftovers.Add([string]$script:_ocrOutBase) }
+foreach ($lf in @($script:ownLeftovers)) { Remove-Item $lf -ErrorAction SilentlyContinue }
 
 '== S11 only the Auto Toggle OCR code knows the gate (hand-raise / Zoom status code is untouched)'
 $users = @(); $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Extent.Text -match 'OcrFrameGate' }, $true) | % { $users += $_.Name }
