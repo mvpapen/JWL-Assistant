@@ -14,7 +14,7 @@
 
 $script:JwlZoomHelper = [pscustomobject]@{
     Proc = $null; OutTask = $null; ErrTask = $null; NextId = 1; Starts = 0; LogLines = (New-Object System.Collections.Generic.List[string])
-    ScriptPath = (Join-Path $PSScriptRoot 'JWL-ZoomHelper.ps1'); OnLog = $null
+    ScriptPath = $(if ($PSScriptRoot) { Join-Path $PSScriptRoot 'JWL-ZoomHelper.ps1' } else { $null }); OnLog = $null
 }
 
 function Write-JwlZoomHelperLog([string]$line) {

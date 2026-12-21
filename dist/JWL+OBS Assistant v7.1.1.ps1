@@ -1029,7 +1029,8 @@ $script:ZoomHelperPressScript = {
     param([string]$ClientPath, [string]$HelperPath, [string]$What, [string]$Want, [string]$DisplayName)
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     try {
-        if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . $ClientPath }
+            # Loaded from text, not dot-sourced as a file: the EXE's runspaces follow the machine's execution policy, which blocks .ps1 files
+            if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . ([scriptblock]::Create([System.IO.File]::ReadAllText($ClientPath))) }
         $startMs = 0
         if (-not (Test-JwlZoomHelperRunning)) {
             $s = Start-JwlZoomHelper -ScriptPath $HelperPath
@@ -1175,7 +1176,7 @@ $script:ZoomHelperAttendanceScript = {
     $mark = { param([string]$n) try { $Sh.Step = $n; $Sh.Timing = "$($Sh.Timing)$n@$($sw.ElapsedMilliseconds) " } catch {} }
     try {
         & $mark 'helper-init'
-        if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . $ClientPath }
+        if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . ([scriptblock]::Create([System.IO.File]::ReadAllText($ClientPath))) }
         if (-not (Test-JwlZoomHelperRunning)) {
             $s = Start-JwlZoomHelper -ScriptPath $HelperPath
             if (-not $s.ok) { $Sh.HelperError = "the Zoom helper did not start ($($s.error) $($s.detail))"; $Sh.PanelState = 'helper-error'; return $null }
@@ -1219,7 +1220,7 @@ $script:ZoomHelperWaitingScript = {
     param([string]$ClientPath, [string]$HelperPath, $KnownList, $AttemptSnapshot, [int]$CooldownMs)
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     try {
-        if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . $ClientPath }
+            if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . ([scriptblock]::Create([System.IO.File]::ReadAllText($ClientPath))) }
         $startMs = 0
         if (-not (Test-JwlZoomHelperRunning)) {
             $s = Start-JwlZoomHelper -ScriptPath $HelperPath
@@ -1260,7 +1261,7 @@ $script:ZoomHelperStatusScript = {
     $mark = { param([string]$n) try { $Sh.Step = $n; $Sh.Timing = "$($Sh.Timing)$n@$($sw.ElapsedMilliseconds) " } catch {} }
     try {
         & $mark 'helper-init'
-        if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . $ClientPath }
+        if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . ([scriptblock]::Create([System.IO.File]::ReadAllText($ClientPath))) }
         $startMs = 0
         if (-not (Test-JwlZoomHelperRunning)) {
             $s = Start-JwlZoomHelper -ScriptPath $HelperPath
@@ -1293,7 +1294,7 @@ $script:ZoomHelperHandScript = {
     param([string]$ClientPath, [string]$HelperPath, [bool]$WantDiag)
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     try {
-        if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . $ClientPath }
+            if (-not (Get-Command Invoke-JwlZoomHelper -ErrorAction SilentlyContinue)) { . ([scriptblock]::Create([System.IO.File]::ReadAllText($ClientPath))) }
         $startMs = 0
         if (-not (Test-JwlZoomHelperRunning)) {
             $s = Start-JwlZoomHelper -ScriptPath $HelperPath
