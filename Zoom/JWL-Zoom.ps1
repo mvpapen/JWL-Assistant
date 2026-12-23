@@ -61,8 +61,8 @@
 # ## [ZOOM-PROJECT] Zoom on the projector monitor
 # ##     Moving Zoom to the projector / back (phases, target rectangle) and the Zoom toggle menu.
 # ##     Functions: Get-ZoomTargetRect, Show-ZoomOnMonitor, Hide-ZoomFromMonitor, Restore-ZoomFromMonitor, Get-ZoomProjectorScreens
-# ##                Get-ZoomProjectorScreen, Invoke-ZoomPhaseOff, Invoke-ZoomPhaseOn, Stop-AutoToggleForZoomToggle, Invoke-ZoomToggleToMonitor
-# ##                Show-ZoomToggleMenu
+# ##                Get-ZoomProjectorScreen, Invoke-ZoomPhaseOff, Invoke-ZoomPhaseOn, Stop-AutoToggleForZoomToggle, Test-ZoomToggleLocked
+# ##                Invoke-ZoomToggleToMonitor, Show-ZoomToggleMenu
 # ##
 # ## [ZOOM-STATUS] Status read, cold start and buttons
 # ##     Finding Zoom, the cold-start gate, the status scan (mic / camera / in meeting), the Zoom button icons and the status timer.
@@ -79,7 +79,7 @@
 # ##     Functions: Show-ZoomReminderPopup, Test-ZoomAudioActive
 # ##
 # ##     [ZOOM-STATE]  the start-up variables of this area (blocks labelled 'moved from the main script')
-# ##INDEX-END (130 functions in 12 sections)
+# ##INDEX-END (131 functions in 12 sections)
 
 # ##==========================================================================
 # ## [ZOOM-STATE] State variables - the start-up values of this area's $script: variables (timers, runspaces, flags, settings tables).
@@ -1947,6 +1947,17 @@ function Stop-AutoToggleForZoomToggle {
     Stop-AutoToggle
 }
 
+# Projecting Zoom while OBS Program is on the Media scene gives an endless "infinity" picture on the projector, so Toggle Zoom is locked then.
+# Only the project direction is locked: when Zoom is already on the projector the button must stay usable to bring it back.
+function Test-ZoomToggleLocked {
+    try {
+        if ($script:PS_projected) { return $false }
+        if (-not $script:ObsConnected) { return $false }
+        return [string]::Equals([string]$script:_lastProgramScene, [string]$script:Cfg.OBS.SceneMed, [StringComparison]::InvariantCultureIgnoreCase)
+    }
+    catch { return $false }
+}
+
 # ##==========================================================================
 # ## [ZOOM-PACING] Scan pacing, load and health - How often each Zoom scan may run, pausing scans, the scan load readout and the Zoom health events.
 # ##==========================================================================
@@ -1974,6 +1985,11 @@ function Get-ZoomScansRunning {
 # 8 s, and the log line at the end says how long the move took and which scans were still running.
 function Invoke-ZoomToggleToMonitor {
     if ($script:_zoomToggleBusy) { return }   # re-entrancy guard: a double click, or the un-project path pumps messages while it waits
+    if (Test-ZoomToggleLocked) {
+        try { $script:sbLeft.Text = 'Toggle Zoom is locked while the Media scene is live - end the video first.' } catch {}
+        Write-ThrottledLog 'ZoomToggleLocked' 'Toggle Zoom: not done - OBS Program is on the Media scene (Zoom on the projector would make an infinity picture)' 30
+        return
+    }
     if (-not $script:PSw34Loaded) {
         [System.Windows.Forms.MessageBox]::Show($script:form, 'PSw34 helper failed to load at startup. Check the log for Add-Type errors.', 'Toggle Zoom', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
         return

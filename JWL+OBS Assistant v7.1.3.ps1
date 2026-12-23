@@ -275,6 +275,38 @@ function Get-ZoomAttendanceMode {
 # --- END Poll attendance pace ---
 
 # =============================
+# == JWL Assistant v7.1.3 ==
+# =============================
+# New in v7.1.3 (a copy of v7.1.2d): release version - no code change besides the version number (it includes the v7.1.2c and v7.1.2d Web Presenter fixes below).
+# =============================
+# == JWL Assistant v7.1.2d ==
+# =============================
+# New in v7.1.2d (a copy of v7.1.2c): Web Presenter - a mirror video whose play() the browser rejects with AbortError is played again.
+# - Found in the log of 2026-12-22: the first play on the mirror was rejected ("play-rejected ... readyState=0 error=AbortError", the video had not
+#   loaded yet) and nothing tried again, so the projector stayed silent until play was pressed again (22 s later).
+# - Now, after an AbortError, the mirror waits until the video can play (canplay, at most 3 s), jumps to where the setup page's video is by then (when it is
+#   more than 1.5 s off) and plays again, at most 4 times; a newer command, a pause or another error ends the retries. Log line: "play-retry".
+# =============================
+# == JWL Assistant v7.1.2c ==
+# =============================
+# New in v7.1.2c (a copy of v7.1.2b): Web Presenter - the mirror's video now has the same mute / volume as the setup page's video.
+# - Found in the log of 2026-12-21: after Start Mirroring, a video played in the setup page ("setup page audio STARTED") but the projector page stayed
+#   silent ("mirror page audio STARTED" came 2 minutes later); the loudspeaker icon of the player made it work. Nothing in the WebView2 start-up or the
+#   autoplay setting was the cause (checked with a test program: WebView2 gets its Windows audio session by itself as soon as something is audible, with no
+#   click). The two pages are separate players and the mirror only copied play / pause / position / speed, so its player could stay muted. WebView2 gets no
+#   Windows audio session for a muted player, so nothing showed in the Volume Mixer until the click (which flipped the mirror's mute).
+# - The setup page now reports the player's mute and volume with every play / pause / seek report and when the volume changes, and the mirror applies it
+#   before it plays (and again a moment after a replayed click, so a replayed loudspeaker click cannot leave the mirror the wrong way round).
+#   The homepage's promo video of jw.org is muted by the site and has no sound track: it stays silent, as before.
+# - Log lines (only when a video is started on the mirror, no polling): "WebPresenter: mirror video N: play-ok / play-rejected / av-synced / audio-check
+#   - muted=.. volume=.. readyState=.. sound decoded=.. bytes". They show whether the mirror's video really played and had sound.
+# =============================
+# == JWL Assistant v7.1.2b ==
+# =============================
+# New in v7.1.2b (a copy of v7.1.2; the Zoom part is in Zoom\JWL-Zoom.ps1):
+# - Toggle Zoom is locked while OBS Program is on the Media scene (projecting Zoom then made an endless "infinity" picture on the projector):
+#   the button is dimmed with a red slash, a click only says why in the status bar and the log. Restoring Zoom from the projector is never locked.
+# =============================
 # == JWL Assistant v7.1.2 ==
 # =============================
 # New in v7.1.2 (a copy of v7.1.1; the change is in Zoom\JWL-Zoom.ps1 and ZoomHelper\JWL-ZoomHelperClient.ps1):
@@ -885,7 +917,7 @@ function Get-ZoomAttendanceMode {
 # ever invoked across threads, so there is nothing to deadlock on.
 # Safety nets: background thread (dies with the process), hard limit of 45 s, TopMost dropped after 20 s,
 # Close-JwlSplash is idempotent and never throws. Set the environment variable JWL_NO_SPLASH=1 to start without it.
-$script:AppVersionTag = 'v7.1.2'   # single source of the version: splash, window title, update check, "Ready" log line
+$script:AppVersionTag = 'v7.1.3'   # single source of the version: splash, window title, update check, "Ready" log line
 $script:_jwlSplash = $null
 
 function Start-JwlSplash {
@@ -3187,6 +3219,16 @@ function Update-WpfShellRow3Buttons {
                     $c = if ($script:PS_projected) { [System.Drawing.Color]::FromArgb(255, 140, 60) } else { [System.Drawing.Color]::FromArgb(80, 220, 80) }
                     $arrows.Stroke = ConvertTo-WpfBrush $c
                 }
+            }
+            # Locked while the Media scene is live: dim the button, show the red slash and say why in the tooltip
+            $zLocked = Test-ZoomToggleLocked
+            if ($script:_wpfRow3Sig['zlock'] -ne $zLocked) {
+                $script:_wpfRow3Sig['zlock'] = $zLocked
+                $b.Opacity = if ($zLocked) { 0.45 } else { 1.0 }
+                $zSlash = $w.FindName('ZoomLockSlash')
+                if ($zSlash) { $zSlash.Visibility = if ($zLocked) { [System.Windows.Visibility]::Visible } else { [System.Windows.Visibility]::Collapsed } }
+                if ($script:_wpfZoomToggleTip -eq $null) { $script:_wpfZoomToggleTip = $b.ToolTip }
+                $b.ToolTip = if ($zLocked) { 'Toggle Zoom is locked while the Media scene is live (it would make an infinity picture on the projector)' } else { $script:_wpfZoomToggleTip }
             }
         }
 
@@ -6009,6 +6051,7 @@ function Show-WpfShellPreview {
             <Viewbox Width="28" Height="20">
               <Canvas Width="26" Height="18">
                 <Path x:Name="ZoomArrows" Data="M 11,4 L 4,9 L 11,14 M 4,9 L 17,9 M 15,4 L 22,9 L 15,14 M 22,9 L 9,9" Stroke="#50DC50" StrokeThickness="2.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                <Line x:Name="ZoomLockSlash" X1="3" Y1="17" X2="23" Y2="1" Stroke="#E02020" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
               </Canvas>
             </Viewbox>
           </Button>
@@ -15201,6 +15244,7 @@ function Restore-SceneAfterMedia {
 function Update-MediaReturnButton {
     # Applies the green "back" look (or the normal blue Media look) to both Media buttons; cheap when nothing changed
     $on = Test-MediaReturnActive
+    try { if ($script:btnZoomToggle -and -not $script:btnZoomToggle.IsDisposed) { $script:btnZoomToggle.Invalidate() } } catch {}   # Toggle Zoom's lock follows the Media scene
     $green = [System.Drawing.Color]::FromArgb(0, 180, 60)
     $greenBorder = [System.Drawing.Color]::FromArgb(0, 120, 40)
     $blue = [System.Drawing.Color]::FromArgb(45, 73, 158)
@@ -17856,6 +17900,8 @@ $script:_wpSyncScript = @'
     ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(function (n) {
       try { var E = (n.indexOf('pointer') === 0 && window.PointerEvent) ? window.PointerEvent : window.MouseEvent; el.dispatchEvent(new E(n, o)); } catch (e) {}
     });
+    // A replayed click on a player button (e.g. the loudspeaker) toggles the mirror's own state; the setup page's state is the one that counts
+    setTimeout(function () { for (var k in want) { var wm = mediaList()[want[k].mi]; if (wm) syncAv(wm, want[k]); } }, 250);
   }
   function doMedia(c, tries) {
     want[c.mi] = c;
@@ -17865,11 +17911,57 @@ $script:_wpSyncScript = @'
       return;
     }
     try {
+      syncAv(m, c);
       if (c.seek || Math.abs(m.currentTime - c.t) > 1.0) m.currentTime = c.t;
       if (m.playbackRate !== c.rate && c.rate > 0) m.playbackRate = c.rate;
       if (c.paused && !m.paused) m.pause();
-      else if (!c.paused && m.paused) { var p = m.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!c.paused && m.paused) {
+        c.rcv = Date.now();
+        tryPlay(c, m, 0);
+      }
     } catch (e) {}
+  }
+  // A play() the browser rejects with AbortError (the video was still loading, or the page replaced its source) is tried again once the video can
+  // play, as long as no newer command has replaced this one and the video still has to play. At most 4 retries.
+  function tryPlay(c, m, n) {
+    var p;
+    try { p = m.play(); } catch (e) { return; }
+    if (!(p && p.then)) return;
+    p.then(function () {
+      mdiag('play-ok', c.mi, m, '');
+      setTimeout(function () { mdiag('audio-check', c.mi, m, ''); }, 2000);
+    }, function (e) {
+      var name = (e && e.name) || 'error';
+      mdiag('play-rejected', c.mi, m, name);
+      if (name !== 'AbortError' || n >= 4 || want[c.mi] !== c) return;
+      var again = function () {
+        if (want[c.mi] !== c || c.paused) return;
+        var cur = mediaList()[c.mi] || m;
+        if (!cur.paused) return;
+        var exp = c.t + (c.rate > 0 ? c.rate : 1) * (Date.now() - c.rcv) / 1000;   // where the setup page's video is by now
+        try { if (Math.abs(cur.currentTime - exp) > 1.5) cur.currentTime = exp; } catch (e2) {}
+        mdiag('play-retry', c.mi, cur, '');
+        tryPlay(c, cur, n + 1);
+      };
+      if (m.readyState >= 3) { setTimeout(again, 400); return; }
+      var fired = false;
+      var go = function () { if (fired) return; fired = true; m.removeEventListener('canplay', go); setTimeout(again, 200); };
+      m.addEventListener('canplay', go);
+      setTimeout(go, 3000);
+    });
+  }
+  // The mirror's player gets the same mute / volume as the setup page's player (the two pages are separate players: a muted mirror makes no sound, and
+  // WebView2 only gets a Windows audio session when something is really audible).
+  function syncAv(m, c) {
+    if (c.muted === undefined) return;
+    var wasMuted = m.muted, wasVol = m.volume;
+    if (m.muted !== !!c.muted) m.muted = !!c.muted;
+    if (typeof c.vol === 'number' && c.vol >= 0 && c.vol <= 1 && Math.abs(m.volume - c.vol) > 0.01) m.volume = c.vol;
+    if (wasMuted !== m.muted || Math.abs(wasVol - m.volume) > 0.01) mdiag('av-synced', c.mi, m, '');
+  }
+  // Mirror page: a short report to the host log (play result, mute / volume, whether the video has decoded any sound)
+  function mdiag(kind, i, m, err) {
+    up({ type: 'mdiag', path: [], kind: kind, mi: i, muted: !!m.muted, vol: m.volume, rs: m.readyState, ab: (m.webkitAudioDecodedByteCount === undefined ? -1 : m.webkitAudioDecodedByteCount), err: err });
   }
   function doFs(c) { setFs(document.getElementsByTagName(c.tag)[c.idx], c.on); }
 
@@ -17877,7 +17969,7 @@ $script:_wpSyncScript = @'
   function reportMedia(m, seek) {
     var l = mediaList(), i = Array.prototype.indexOf.call(l, m);
     if (i < 0) return;
-    up({ type: 'media', path: [], mi: i, paused: !!(m.paused || m.ended), t: m.currentTime, rate: m.playbackRate, seek: !!seek });
+    up({ type: 'media', path: [], mi: i, paused: !!(m.paused || m.ended), t: m.currentTime, rate: m.playbackRate, seek: !!seek, muted: !!m.muted, vol: m.volume });
   }
   function sendScroll() {
     try {
@@ -17994,7 +18086,7 @@ $script:_wpSyncScript = @'
   window.__jwlReport = function () { runCmd({ type: 'report', path: [] }); };
   var timer = null;
   if (isTop) window.addEventListener('scroll', function () { if (timer) return; timer = setTimeout(function () { timer = null; sendScroll(); }, 40); }, { passive: true });
-  ['play', 'pause', 'seeked', 'ratechange', 'ended'].forEach(function (n) {
+  ['play', 'pause', 'seeked', 'ratechange', 'ended', 'volumechange'].forEach(function (n) {
     document.addEventListener(n, function (e) { if (isMedia(e.target)) reportMedia(e.target, n === 'seeked'); }, true);
   });
   var lastTU = 0;
@@ -18385,6 +18477,27 @@ function Sync-WebPresenterMirrorUrl([bool]$NewDocument = $true) {
     catch { Log "WebPresenter: mirror navigate failed: $_" }
 }
 
+function Receive-WebPresenterMirrorDiag([string]$Msg) {
+    # Short reports from the MIRROR page about its video (play result, mute / volume, decoded sound) go to the log only; nothing is acted on.
+    # The page is untrusted web content: every field is checked before it is written.
+    if ([string]::IsNullOrEmpty($Msg) -or $Msg.Length -gt 1000) { return }
+    try { $o = $Msg | ConvertFrom-Json -ErrorAction Stop } catch { return }
+    if ([string]$o.type -ne 'mdiag') { return }
+    $kind = [string]$o.kind
+    if ($kind -notin 'play-ok', 'play-rejected', 'play-retry', 'audio-check', 'av-synced') { return }
+    $n = { param($v, $d) $x = 0.0; if ($null -ne $v -and [double]::TryParse([string]::Format([Globalization.CultureInfo]::InvariantCulture, '{0}', $v), [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$x) -and -not [double]::IsNaN($x) -and -not [double]::IsInfinity($x)) { $x } else { $d } }
+    $mi = [int](& $n $o.mi 0)
+    $vol = [Math]::Round((& $n $o.vol 0), 2)
+    $rs = [int](& $n $o.rs 0)
+    $ab = [long](& $n $o.ab -1)
+    $err = [string]$o.err
+    if ($err -notmatch '^[A-Za-z]{0,40}$') { $err = '' }
+    $text = "WebPresenter: mirror video $($mi + 1): $kind - muted=$([bool]$o.muted) volume=$vol readyState=$rs"
+    if ($kind -eq 'audio-check') { $text += $(if ($ab -lt 0) { ' sound decoded=n/a' } elseif ($ab -eq 0) { ' sound decoded=0 bytes (no sound in this video or not decoded yet)' } else { " sound decoded=$ab bytes" }) }
+    if ($err) { $text += " error=$err" }
+    Log $text
+}
+
 function Request-WebPresenterScroll {
     # Asks the setup page to report its scroll position and any playing video again (used after the mirror finished loading a page).
     try { $c = $script:_wpView.CoreWebView2; if ($c) { [void]$c.ExecuteScriptAsync('window.__jwlReport && window.__jwlReport()') } } catch {}
@@ -18431,7 +18544,7 @@ function Receive-WebPresenterMessage([string]$Msg) {
             if ($sel -match '^[A-Za-z0-9:>_-]{1,1500}$') { $cmd['sel'] = $sel }
         }
         'media' {
-            $cmd = [ordered]@{ type = 'media'; path = $path; mi = [int](& $num $o.mi); paused = [bool]$o.paused; t = (& $num $o.t); rate = (& $num $o.rate); seek = [bool]$o.seek }
+            $cmd = [ordered]@{ type = 'media'; path = $path; mi = [int](& $num $o.mi); paused = [bool]$o.paused; t = (& $num $o.t); rate = (& $num $o.rate); seek = [bool]$o.seek; muted = [bool]$o.muted; vol = [Math]::Min(1.0, [Math]::Max(0.0, (& $num $o.vol))) }
             # Diagnostics: play / pause sent to the mirror (not the constant time updates)
             $mediaKey = "$($cmd.mi)|$($cmd.paused)"
             if ($mediaKey -ne $script:_wpLastMediaKey) { $script:_wpLastMediaKey = $mediaKey; Log "WebPresenter: video $($cmd.mi + 1) $(if ($cmd.paused) { 'paused' } else { 'play' }) sent to the mirror (at $([int]$cmd.t) s)" }
@@ -18546,6 +18659,7 @@ function Initialize-WebPresenterCore($s, $e) {
         }
         else {
             [void]$core.AddScriptToExecuteOnDocumentCreatedAsync($script:_wpSyncScript.Replace('%ROLE%', 'M').Replace('%HIDEBAR%', $(if ([bool](Get-WebPresenterCfg).HideTopBar) { 'true' } else { 'false' })))
+            $core.Add_WebMessageReceived({ param($cs, $ce) try { Receive-WebPresenterMirrorDiag ([string]$ce.TryGetWebMessageAsString()) } catch {} })
             # Page fullscreen (e.g. a video's fullscreen button) fills the whole monitor, then returns to the chosen mode.
             $core.Add_ContainsFullScreenElementChanged({
                     param($cs, $ce)
@@ -19087,6 +19201,14 @@ $script:btnZoomToggle.Add_Paint({
         $lblRect = [System.Drawing.RectangleF]::new(0, $r.Height - 16, $r.Width, 14)
         $g.DrawString($lbl, $font, [System.Drawing.Brushes]::White, $lblRect, $fmt)
         $font.Dispose(); $fmt.Dispose()
+        # Locked while the Media scene is live: dim the button and draw a red slash
+        if (Test-ZoomToggleLocked) {
+            $dim = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(150, 40, 40, 40))
+            $g.FillRectangle($dim, $r)
+            $slash = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(230, 30, 30), 3)
+            $g.DrawLine($slash, 8, $r.Height - 8, $r.Width - 8, 8)
+            $dim.Dispose(); $slash.Dispose()
+        }
     })
 
 # ── Toggle Zoom button: left click toggles the Zoom window at once, right click opens the menu (monitor, auto-start, project / restore) ──
