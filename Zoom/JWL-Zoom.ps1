@@ -291,18 +291,18 @@ function Set-HandAlertMonitorChoice([int]$index) {
         }
         else { $script:Cfg.Zoom.HandAlertMonitorName = '' }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Set-HandAlertMonitorChoice #1' "Zoom: ignored error in Set-HandAlertMonitorChoice #1 - $($_.Exception.Message)" 300 } }
 }
 
 function Test-HandAlertMonitor {
     # Settings test: shows the Hand Alert on the selected monitor for 3 seconds (any alert already showing is replaced)
     try {
-        if ($script:HandOverlayTimer) { try { $script:HandOverlayTimer.Stop() } catch {}; $script:HandOverlayTimer = $null }
-        if ($script:HandAlertButtonTimer) { try { $script:HandAlertButtonTimer.Stop(); $script:HandAlertButtonTimer.Dispose() } catch {}; $script:HandAlertButtonTimer = $null }
-        if ($script:HandOverlayWindow) { try { $script:HandOverlayWindow.Close() } catch {} }
+        if ($script:HandOverlayTimer) { try { $script:HandOverlayTimer.Stop() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-HandAlertMonitor #1' "Zoom: ignored error in Test-HandAlertMonitor #1 - $($_.Exception.Message)" 300 } }; $script:HandOverlayTimer = $null }
+        if ($script:HandAlertButtonTimer) { try { $script:HandAlertButtonTimer.Stop(); $script:HandAlertButtonTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-HandAlertMonitor #2' "Zoom: ignored error in Test-HandAlertMonitor #2 - $($_.Exception.Message)" 300 } }; $script:HandAlertButtonTimer = $null }
+        if ($script:HandOverlayWindow) { try { $script:HandOverlayWindow.Close() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-HandAlertMonitor #3' "Zoom: ignored error in Test-HandAlertMonitor #3 - $($_.Exception.Message)" 300 } } }
         $script:HandOverlayWindow = $null
         $script:HandOverlayVisible = $false
-        try { if ($btnHandAlert) { $btnHandAlert.BackColor = [Drawing.Color]::FromArgb(64, 64, 64) } } catch {}
+        try { if ($btnHandAlert) { $btnHandAlert.BackColor = [Drawing.Color]::FromArgb(64, 64, 64) } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-HandAlertMonitor #4' "Zoom: ignored error in Test-HandAlertMonitor #4 - $($_.Exception.Message)" 300 } }
         Log "Hand Alert: test on monitor $([int]$script:Cfg.Zoom.HandAlertMonitor + 1) ($([string]$script:Cfg.Zoom.HandAlertMonitorName))"
         Show-HandAlertOverlay
         # The test always closes after 3 s, also when Up/time is off (then the overlay has no timer of its own)
@@ -310,7 +310,7 @@ function Test-HandAlertMonitor {
         if (-not $t) {
             $t = New-Object System.Windows.Threading.DispatcherTimer
             $t.Add_Tick({ param($src, $e)
-                    try { $src.Stop() } catch {}
+                    try { $src.Stop() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-HandAlertMonitor (t Tick) #1' "Zoom: ignored error in Test-HandAlertMonitor (t Tick) #1 - $($_.Exception.Message)" 300 } }
                     Hide-HandAlertOverlay
                 })
             $script:HandOverlayTimer = $t
@@ -326,7 +326,7 @@ function Get-HandAlertPosition {
         $p = [string]$script:Cfg.Zoom.HandAlertPosition
         if ($p -in @('Left', 'Center', 'Right')) { return $p }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-HandAlertPosition #1' "Zoom: ignored error in Get-HandAlertPosition #1 - $($_.Exception.Message)" 300 } }
     return 'Left'
 }
 
@@ -404,7 +404,7 @@ function Get-HandAlertScreen {
         $m = $monitors[$index]
         # Remember which physical monitor this index resolved to, so a future run can self-heal
         # if Windows re-orders/renumbers displays.
-        try { if ($script:Cfg -and $script:Cfg.Zoom) { $script:Cfg.Zoom.HandAlertMonitorName = $m.Name } } catch {}
+        try { if ($script:Cfg -and $script:Cfg.Zoom) { $script:Cfg.Zoom.HandAlertMonitorName = $m.Name } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-HandAlertScreen #1' "Zoom: ignored error in Get-HandAlertScreen #1 - $($_.Exception.Message)" 300 } }
 
         Log "HAND ALERT DEBUG: Selected screen: $($m.Name) bounds=$($m.Bounds.Left),$($m.Bounds.Top),$($m.Bounds.Width),$($m.Bounds.Height) dpi=$($m.Dpi)"
 
@@ -507,7 +507,7 @@ function New-HandAlertWindow($screen) {
             $window.Height = $prim.Height / $dpi
         }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch New-HandAlertWindow #1' "Zoom: ignored error in New-HandAlertWindow #1 - $($_.Exception.Message)" 300 } }
 
     try {
         Log "HAND ALERT DEBUG: New-HandAlertWindow physical bounds=$($bounds.Left),$($bounds.Top) $($bounds.Width)x$($bounds.Height) dpi=$dpi  WPF logical=$($window.Left),$($window.Top) $($window.Width)x$($window.Height)"
@@ -594,7 +594,7 @@ function Show-HandAlertOverlay {
         $timer = New-Object System.Windows.Threading.DispatcherTimer
         $timer.Interval = [TimeSpan]::FromSeconds($upSecs)
         $timer.Add_Tick({ param($src, $e)
-                try { $src.Stop() } catch {}
+                try { $src.Stop() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-HandAlertOverlay (timer Tick) #1' "Zoom: ignored error in Show-HandAlertOverlay (timer Tick) #1 - $($_.Exception.Message)" 300 } }
                 Hide-HandAlertOverlay
             })
         $script:HandOverlayTimer = $timer
@@ -603,7 +603,7 @@ function Show-HandAlertOverlay {
 
     # Start flashing the Hand Alert button
     try {
-        if ($script:HandAlertButtonTimer) { try { $script:HandAlertButtonTimer.Stop(); $script:HandAlertButtonTimer.Dispose() } catch {}; $script:HandAlertButtonTimer = $null }
+        if ($script:HandAlertButtonTimer) { try { $script:HandAlertButtonTimer.Stop(); $script:HandAlertButtonTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-HandAlertOverlay #1' "Zoom: ignored error in Show-HandAlertOverlay #1 - $($_.Exception.Message)" 300 } }; $script:HandAlertButtonTimer = $null }
         $flashTimer = New-Object System.Windows.Forms.Timer
         $flashTimer.Interval = 400
         # Flash phase lives in script scope: a function-local $state is not visible inside the timer's
@@ -625,7 +625,7 @@ function Show-HandAlertOverlay {
         $script:HandAlertButtonTimer = $flashTimer
         $flashTimer.Start()
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-HandAlertOverlay #2' "Zoom: ignored error in Show-HandAlertOverlay #2 - $($_.Exception.Message)" 300 } }
 }
 
 function Hide-HandAlertOverlay {
@@ -635,7 +635,7 @@ function Hide-HandAlertOverlay {
     if ($script:HandOverlayTimer) { $script:HandOverlayTimer.Stop(); $script:HandOverlayTimer = $null }
 
     if ($script:HandAlertButtonTimer) {
-        try { $script:HandAlertButtonTimer.Stop(); $script:HandAlertButtonTimer.Dispose() } catch {}
+        try { $script:HandAlertButtonTimer.Stop(); $script:HandAlertButtonTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Hide-HandAlertOverlay #1' "Zoom: ignored error in Hide-HandAlertOverlay #1 - $($_.Exception.Message)" 300 } }
         $script:HandAlertButtonTimer = $null
     }
 
@@ -643,7 +643,7 @@ function Hide-HandAlertOverlay {
         try {
             $btnHandAlert.BackColor = [Drawing.Color]::FromArgb(64, 64, 64)
         }
-        catch {}
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Hide-HandAlertOverlay #2' "Zoom: ignored error in Hide-HandAlertOverlay #2 - $($_.Exception.Message)" 300 } }
     }
 
     $window = $script:HandOverlayWindow
@@ -653,7 +653,7 @@ function Hide-HandAlertOverlay {
     $fadeOut.To = 0.0
     $fadeOut.Duration = [System.Windows.Duration]::op_Implicit([TimeSpan]::FromMilliseconds(400))
     $fadeOut.Add_Completed({
-            try { $script:HandOverlayWindow.Close() } catch {}
+            try { $script:HandOverlayWindow.Close() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Hide-HandAlertOverlay (fadeOut Completed) #1' "Zoom: ignored error in Hide-HandAlertOverlay (fadeOut Completed) #1 - $($_.Exception.Message)" 300 } }
             $script:HandOverlayWindow = $null
             $script:HandOverlayVisible = $false
         })
@@ -677,7 +677,7 @@ function Switch-HandAlertOverlay {
             $scrCount = [System.Windows.Forms.Screen]::AllScreens.Count
             Log ("Hand Alert: toggle requested (selected index={0}, screens={1})" -f $idx, $scrCount)
         }
-        catch {}
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Switch-HandAlertOverlay #1' "Zoom: ignored error in Switch-HandAlertOverlay #1 - $($_.Exception.Message)" 300 } }
 
         if ($script:HandOverlayVisible) { Hide-HandAlertOverlay }
         else { Show-HandAlertOverlay }
@@ -732,7 +732,7 @@ function Update-HandScanMode {
     if ($m -ne $script:_handScanMode) {
         $script:_handScanMode = $m
         if ($m -ne 'OFF') { Log "Auto Hand Alert: $(if ($m -eq 'IDLE') { 'PAUSED - no automatic scanning' } else { "$m scanning" }) ($($script:_handModeWhy))" }
-        try { if ($btnHandAlert) { $btnHandAlert.Invalidate() } } catch {}
+        try { if ($btnHandAlert) { $btnHandAlert.Invalidate() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-HandScanMode #1' "Zoom: ignored error in Update-HandScanMode #1 - $($_.Exception.Message)" 300 } }
     }
     return $m
 }
@@ -876,8 +876,8 @@ function Stop-AutoHandScanRunspace {
     $script:_autoHandScanStartedAt = $null
     # Never block the UI thread here: a scan can be wedged inside a native UI Automation call, and a
     # synchronous Dispose()/Close() would wait for that call and freeze the whole app.
-    try { if ($ps) { [void]$ps.BeginStop($null, $null) } } catch {}
-    try { if ($rs) { $rs.CloseAsync() } } catch {}
+    try { if ($ps) { [void]$ps.BeginStop($null, $null) } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-AutoHandScanRunspace #1' "Zoom: ignored error in Stop-AutoHandScanRunspace #1 - $($_.Exception.Message)" 300 } }
+    try { if ($rs) { $rs.CloseAsync() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-AutoHandScanRunspace #2' "Zoom: ignored error in Stop-AutoHandScanRunspace #2 - $($_.Exception.Message)" 300 } }
     Stop-ZoomHelperProcess
 }
 
@@ -902,7 +902,7 @@ $script:_pollsWindowHidden = $false   # the Zoom Polls window is minimized by th
 
 function Get-ZoomHelperPaths {
     $dir = $null
-    try { if ($scriptPath) { $dir = Join-Path (Split-Path -Path $scriptPath) 'ZoomHelper' } } catch {}
+    try { if ($scriptPath) { $dir = Join-Path (Split-Path -Path $scriptPath) 'ZoomHelper' } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomHelperPaths #1' "Zoom: ignored error in Get-ZoomHelperPaths #1 - $($_.Exception.Message)" 300 } }
     if (-not $dir) { return $null }
     return @{ Client = (Join-Path $dir 'JWL-ZoomHelperClient.ps1'); Helper = (Join-Path $dir 'JWL-ZoomHelper.ps1') }
 }
@@ -914,7 +914,7 @@ function Test-ZoomHelperEnabled {
         if ($p -and (Test-Path -LiteralPath $p.Client) -and (Test-Path -LiteralPath $p.Helper)) { return $true }
         Write-ThrottledLog 'ZoomHelperMissing' 'Zoom helper: the setting is on but the ZoomHelper folder (JWL-ZoomHelper.ps1, JWL-ZoomHelperClient.ps1) is not next to the app - using the built-in reader' 600
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-ZoomHelperEnabled #1' "Zoom: ignored error in Test-ZoomHelperEnabled #1 - $($_.Exception.Message)" 300 } }
     return $false
 }
 # The helper process belongs to a scan runspace, which cannot be asked to stop it while a call is stuck: it is ended from here.
@@ -926,7 +926,7 @@ function Stop-ZoomHelperProcess([string]$Which = 'Hand') {
         $p = Get-Process -Id $id -ErrorAction Stop
         if ($p.ProcessName -eq 'powershell') { $p.Kill() }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomHelperProcess #1' "Zoom: ignored error in Stop-ZoomHelperProcess #1 - $($_.Exception.Message)" 300 } }
 }
 # True when the Zoom status read (mic, camera, "am I in the meeting") goes through the helper. After 3 failed helper reads in a row the
 # built-in reader takes over for 5 minutes, so a helper that cannot run never leaves the app without any Zoom status.
@@ -1011,11 +1011,11 @@ $script:ZoomHelperPressScript = {
 }
 function Stop-ZoomPressRunspace {
     $z = $script:_zoomPress
-    try { if ($z.Timer) { $z.Timer.Stop(); $z.Timer.Dispose() } } catch {}
+    try { if ($z.Timer) { $z.Timer.Stop(); $z.Timer.Dispose() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomPressRunspace #1' "Zoom: ignored error in Stop-ZoomPressRunspace #1 - $($_.Exception.Message)" 300 } }
     $z.Timer = $null
-    try { Stop-RunspaceAsync $z.PS $z.RS } catch {}
+    try { Stop-RunspaceAsync $z.PS $z.RS } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomPressRunspace #2' "Zoom: ignored error in Stop-ZoomPressRunspace #2 - $($_.Exception.Message)" 300 } }
     $z.PS = $null; $z.AR = $null; $z.RS = $null; $z.Current = $null
-    try { $z.Queue.Clear() } catch {}
+    try { $z.Queue.Clear() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomPressRunspace #3' "Zoom: ignored error in Stop-ZoomPressRunspace #3 - $($_.Exception.Message)" 300 } }
     Stop-ZoomHelperProcess 'Press'
 }
 # Collects the finished press; one that did not work is done the old way (the key), so a button click is never lost.
@@ -1023,12 +1023,12 @@ function Complete-ZoomPress {
     $z = $script:_zoomPress
     $item = $z.Current
     $res = $null
-    try { $out = $z.PS.EndInvoke($z.AR); if ($out -and $out.Count -gt 0) { $res = $out[0] } } catch {}
-    try { $z.PS.Dispose() } catch {}
+    try { $out = $z.PS.EndInvoke($z.AR); if ($out -and $out.Count -gt 0) { $res = $out[0] } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Complete-ZoomPress #1' "Zoom: ignored error in Complete-ZoomPress #1 - $($_.Exception.Message)" 300 } }
+    try { $z.PS.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Complete-ZoomPress #2' "Zoom: ignored error in Complete-ZoomPress #2 - $($_.Exception.Message)" 300 } }
     $z.PS = $null; $z.AR = $null; $z.Current = $null
     if (-not $item) { return }
     if ($res) {
-        try { if ($res['HelperPid']) { $script:_zoomHelperPids.Press = [int]$res['HelperPid'] } } catch {}
+        try { if ($res['HelperPid']) { $script:_zoomHelperPids.Press = [int]$res['HelperPid'] } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Complete-ZoomPress #3' "Zoom: ignored error in Complete-ZoomPress #3 - $($_.Exception.Message)" 300 } }
         if ($res['HelperStartMs']) { Log "Zoom helper (press): started in $($res['HelperStartMs']) ms" }
         foreach ($hl in @($res['HelperLog'])) { if ($hl) { Log "Zoom helper (press): $hl" } }
     }
@@ -1083,7 +1083,7 @@ function Step-ZoomPress {
             $what = if ($item.What -eq 'Mic') { 'mic' } elseif ($item.What -eq 'Polls') { 'polls' } else { 'camera' }
             $ps = [System.Management.Automation.PowerShell]::Create()
             $ps.Runspace = $z.RS
-            $dn = ''; try { $dn = [string]$script:Cfg.Zoom.JoinDisplayName } catch {}
+            $dn = ''; try { $dn = [string]$script:Cfg.Zoom.JoinDisplayName } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Step-ZoomPress #1' "Zoom: ignored error in Step-ZoomPress #1 - $($_.Exception.Message)" 300 } }
             [void]$ps.AddScript($script:ZoomHelperPressScript).AddArgument($zp.Client).AddArgument($zp.Helper).AddArgument($what).AddArgument([string]$item.Want).AddArgument($dn)
             $z.PS = $ps; $z.Current = $item; $z.StartedAt = Get-Date
             $z.AR = $ps.BeginInvoke()
@@ -1092,7 +1092,7 @@ function Step-ZoomPress {
         if ($busy -and -not $z.Timer) {
             $z.Timer = New-Object System.Windows.Forms.Timer
             $z.Timer.Interval = 100
-            $z.Timer.Add_Tick({ try { Step-ZoomPress } catch {} })
+            $z.Timer.Add_Tick({ try { Step-ZoomPress } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Step-ZoomPress (z.Timer Tick) #1' "Zoom: ignored error in Step-ZoomPress (z.Timer Tick) #1 - $($_.Exception.Message)" 300 } } })
             $z.Timer.Start()
         }
         elseif (-not $busy -and $z.Timer) {
@@ -1511,8 +1511,8 @@ function Complete-AutoHandScan {
         $out = $script:_autoHandPS.EndInvoke($script:_autoHandAsync)
         if ($out -and $out.Count -gt 0) { $result = $out[0] }
     }
-    catch {}
-    try { $script:_autoHandPS.Dispose() } catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Complete-AutoHandScan #1' "Zoom: ignored error in Complete-AutoHandScan #1 - $($_.Exception.Message)" 300 } }
+    try { $script:_autoHandPS.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Complete-AutoHandScan #2' "Zoom: ignored error in Complete-AutoHandScan #2 - $($_.Exception.Message)" 300 } }
     $script:_autoHandPS = $null
     $script:_autoHandAsync = $null
     # The duration sets the pause before the next scan (see the monitor timer)
@@ -1521,7 +1521,7 @@ function Complete-AutoHandScan {
     Register-ZoomScanLoad 'HandAlert' 'end' $handScanMs $(if ($result -and $result['HelperMs']) { [int]$result['HelperMs'] } else { 0 })
     $script:_autoHandScanStartedAt = $null
     if ($result) {
-        try { if ($result['HelperPid']) { $script:_zoomHelperPids.Hand = [int]$result['HelperPid'] } } catch {}
+        try { if ($result['HelperPid']) { $script:_zoomHelperPids.Hand = [int]$result['HelperPid'] } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Complete-AutoHandScan #3' "Zoom: ignored error in Complete-AutoHandScan #3 - $($_.Exception.Message)" 300 } }
         if ($result['HelperStartMs']) { Log "Zoom helper: started in $($result['HelperStartMs']) ms" }
         foreach ($hl in @($result['HelperLog'])) { if ($hl) { Log "Zoom helper: $hl" } }
         if ($result['HelperRecovered']) { Log 'Zoom helper: the Zoom window was unreadable and is readable again after the helper recreated its UI Automation connection' }
@@ -1571,7 +1571,7 @@ function Complete-AutoHandScan {
         }
         elseif ($script:HandOverlayTimer) {
             # Alert already up: a new hand gives it a fresh Up/time.
-            try { $script:HandOverlayTimer.Stop(); $script:HandOverlayTimer.Start() } catch {}
+            try { $script:HandOverlayTimer.Stop(); $script:HandOverlayTimer.Start() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Complete-AutoHandScan #4' "Zoom: ignored error in Complete-AutoHandScan #4 - $($_.Exception.Message)" 300 } }
             Log 'Auto Hand Alert: new hand while the alert is up - timer restarted'
         }
     }
@@ -1640,7 +1640,7 @@ function Start-AutoHandAlertMonitor {
 }
 
 function Stop-AutoHandAlertMonitor {
-    try { if ($script:_autoHandTimer) { $script:_autoHandTimer.Stop(); $script:_autoHandTimer.Dispose() } } catch {}
+    try { if ($script:_autoHandTimer) { $script:_autoHandTimer.Stop(); $script:_autoHandTimer.Dispose() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-AutoHandAlertMonitor #1' "Zoom: ignored error in Stop-AutoHandAlertMonitor #1 - $($_.Exception.Message)" 300 } }
     $script:_autoHandTimer = $null
     Stop-AutoHandScanRunspace
     $script:_autoHandPrev = @{}
@@ -1724,7 +1724,7 @@ function Restore-ZoomFromMonitor {
     # (the "hall of mirrors" effect), so this retries, drops a bad remembered position, and falls back to
     # the primary monitor. Returns $false only when the window is still on the projector after all retries.
     $scr = $null
-    try { $scr = Get-ZoomProjectorScreen } catch {}
+    try { $scr = Get-ZoomProjectorScreen } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Restore-ZoomFromMonitor #1' "Zoom: ignored error in Restore-ZoomFromMonitor #1 - $($_.Exception.Message)" 300 } }
     $onProjector = {
         param($hwnd)
         $r = New-Object PSw34+RECT
@@ -1742,7 +1742,7 @@ function Restore-ZoomFromMonitor {
             }
         }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Restore-ZoomFromMonitor #2' "Zoom: ignored error in Restore-ZoomFromMonitor #2 - $($_.Exception.Message)" 300 } }
     $hw = [IntPtr]::Zero
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     while ($sw.ElapsedMilliseconds -lt 4000) {
@@ -1814,7 +1814,7 @@ function Invoke-ZoomPhaseOn {
                     if ($tp2.Current.ToggleState -ne [System.Windows.Automation.ToggleState]::On) { $tp2.Toggle() }
                     Start-Sleep -Milliseconds 100
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Invoke-ZoomPhaseOn #1' "Zoom: ignored error in Invoke-ZoomPhaseOn #1 - $($_.Exception.Message)" 300 } }
             }
         }
     }
@@ -1847,7 +1847,7 @@ function Enable-ZoomAudioIfMuted {
         $script:_lastManualToggleTime = Get-Date  # block UIA poll from overwriting for 3s
         Register-ZoomKeyVerify 'Mic'
         $status = @{ MicOn = $true; CameraOn = $script:ZoomCameraStatus; Found = $true }
-        try { Update-ZoomStatusIcons $status } catch {}
+        try { Update-ZoomStatusIcons $status } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Enable-ZoomAudioIfMuted #1' "Zoom: ignored error in Enable-ZoomAudioIfMuted #1 - $($_.Exception.Message)" 300 } }
         return $true
     }
     catch {
@@ -1880,19 +1880,19 @@ function Show-ZoomAutoToggleWarning {
                     [void](Enable-ZoomAudioIfMuted)
                     $script:ZoomMicStatus = $true
                     $status = @{ MicOn = $true; CameraOn = $script:ZoomCameraStatus; Found = $true }
-                    try { Update-ZoomStatusIcons $status } catch {}
+                    try { Update-ZoomStatusIcons $status } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomAutoToggleWarning #1' "Zoom: ignored error in Show-ZoomAutoToggleWarning #1 - $($_.Exception.Message)" 300 } }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomAutoToggleWarning #2' "Zoom: ignored error in Show-ZoomAutoToggleWarning #2 - $($_.Exception.Message)" 300 } }
             }
             if ($camOff) {
                 try {
                     if (Enable-ZoomCamera) {
                         $script:ZoomCameraStatus = $true
                         $status = @{ MicOn = $script:ZoomMicStatus; CameraOn = $true; Found = $true }
-                        try { Update-ZoomStatusIcons $status } catch {}
+                        try { Update-ZoomStatusIcons $status } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomAutoToggleWarning #3' "Zoom: ignored error in Show-ZoomAutoToggleWarning #3 - $($_.Exception.Message)" 300 } }
                     }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomAutoToggleWarning #4' "Zoom: ignored error in Show-ZoomAutoToggleWarning #4 - $($_.Exception.Message)" 300 } }
             }
             return
         }
@@ -1912,19 +1912,19 @@ function Show-ZoomAutoToggleWarning {
                     [void](Enable-ZoomAudioIfMuted)
                     $script:ZoomMicStatus = $true
                     $status = @{ MicOn = $true; CameraOn = $script:ZoomCameraStatus; Found = $true }
-                    try { Update-ZoomStatusIcons $status } catch {}
+                    try { Update-ZoomStatusIcons $status } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomAutoToggleWarning #5' "Zoom: ignored error in Show-ZoomAutoToggleWarning #5 - $($_.Exception.Message)" 300 } }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomAutoToggleWarning #6' "Zoom: ignored error in Show-ZoomAutoToggleWarning #6 - $($_.Exception.Message)" 300 } }
             }
             if ($camOff) {
                 try {
                     if (Enable-ZoomCamera) {
                         $script:ZoomCameraStatus = $true
                         $status = @{ MicOn = $script:ZoomMicStatus; CameraOn = $true; Found = $true }
-                        try { Update-ZoomStatusIcons $status } catch {}
+                        try { Update-ZoomStatusIcons $status } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomAutoToggleWarning #7' "Zoom: ignored error in Show-ZoomAutoToggleWarning #7 - $($_.Exception.Message)" 300 } }
                     }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomAutoToggleWarning #8' "Zoom: ignored error in Show-ZoomAutoToggleWarning #8 - $($_.Exception.Message)" 300 } }
             }
         }
     }
@@ -1986,7 +1986,7 @@ function Get-ZoomScansRunning {
 function Invoke-ZoomToggleToMonitor {
     if ($script:_zoomToggleBusy) { return }   # re-entrancy guard: a double click, or the un-project path pumps messages while it waits
     if (Test-ZoomToggleLocked) {
-        try { $script:sbLeft.Text = 'Toggle Zoom is locked while the Media scene is live - end the video first.' } catch {}
+        try { $script:sbLeft.Text = 'Toggle Zoom is locked while the Media scene is live - end the video first.' } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Invoke-ZoomToggleToMonitor #1' "Zoom: ignored error in Invoke-ZoomToggleToMonitor #1 - $($_.Exception.Message)" 300 } }
         Write-ThrottledLog 'ZoomToggleLocked' 'Toggle Zoom: not done - OBS Program is on the Media scene (Zoom on the projector would make an infinity picture)' 30
         return
     }
@@ -2044,7 +2044,7 @@ function Invoke-ZoomToggleToMonitor {
             $swMove.Stop()
             if (-not $zoomRestored) {
                 Log 'Toggle Zoom: could not move the Zoom window off the projector - leaving the JWL display OFF to avoid a video feedback loop.'
-                try { $script:sbLeft.Text = 'Toggle Zoom: could not move Zoom back - click Toggle Zoom again.' } catch {}
+                try { $script:sbLeft.Text = 'Toggle Zoom: could not move Zoom back - click Toggle Zoom again.' } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Invoke-ZoomToggleToMonitor #2' "Zoom: ignored error in Invoke-ZoomToggleToMonitor #2 - $($_.Exception.Message)" 300 } }
             }
             if (-not $script:JwlMediaFixActive -and $zoomRestored) {
                 # JWL Media Fix is not active — re-sync JWL display back ON
@@ -2089,7 +2089,7 @@ function Invoke-ZoomToggleToMonitor {
                 try {
                     if (-not $scr.Primary -and $scr.Bounds.Contains([int](($cr.Left + $cr.Right) / 2), [int](($cr.Top + $cr.Bottom) / 2))) { $script:PS_origRect = $null; $script:PS_wasMin = $false }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Invoke-ZoomToggleToMonitor #3' "Zoom: ignored error in Invoke-ZoomToggleToMonitor #3 - $($_.Exception.Message)" 300 } }
                 $swMove = [System.Diagnostics.Stopwatch]::StartNew()
                 Show-ZoomOnMonitor $hw $tr
                 $swMove.Stop()
@@ -2254,16 +2254,16 @@ function Test-ZoomAttendanceYield {
 # work runs on the UI thread while the closing sequence waits for OnlyT, JW Library and OBS. Nothing here waits for Zoom.
 function Stop-ZoomScanners {
     $script:_zoomScansStopped = $true
-    try { Stop-AutoHandAlertMonitor } catch {}
+    try { Stop-AutoHandAlertMonitor } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomScanners #1' "Zoom: ignored error in Stop-ZoomScanners #1 - $($_.Exception.Message)" 300 } }
     foreach ($tn in '_waitingRoomPollTimer', 'WaitingRoomMonitorTimer', '_admitHeartbeatTimer', 'ZoomStatusTimer', '_statusPollTimer', '_attendancePollTimer', '_attendanceRefreshTimer', '_attendanceOneShotTimer', '_pollsPollTimer', '_participantsPollTimer') {
-        try { $tv = Get-Variable -Name $tn -Scope Script -ValueOnly -ErrorAction SilentlyContinue; if ($tv) { $tv.Stop() } } catch {}
+        try { $tv = Get-Variable -Name $tn -Scope Script -ValueOnly -ErrorAction SilentlyContinue; if ($tv) { $tv.Stop() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomScanners #2' "Zoom: ignored error in Stop-ZoomScanners #2 - $($_.Exception.Message)" 300 } }
     }
-    try { Stop-RunspaceAsync $script:_waitingRoomPS $script:_waitingRoomRS } catch {}
-    try { Stop-RunspaceAsync $script:_statusPS $script:_zoomStatusRS } catch {}
-    try { Stop-RunspaceAsync $script:_attendancePS $script:_attendanceRunspace } catch {}
-    try { Stop-RunspaceAsync $script:_pollsPS $script:_pollsRunspace } catch {}
-    try { Stop-RunspaceAsync $script:_participantsPS $script:_participantsRunspace } catch {}
-    try { Stop-ZoomPressRunspace } catch {}
+    try { Stop-RunspaceAsync $script:_waitingRoomPS $script:_waitingRoomRS } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomScanners #3' "Zoom: ignored error in Stop-ZoomScanners #3 - $($_.Exception.Message)" 300 } }
+    try { Stop-RunspaceAsync $script:_statusPS $script:_zoomStatusRS } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomScanners #4' "Zoom: ignored error in Stop-ZoomScanners #4 - $($_.Exception.Message)" 300 } }
+    try { Stop-RunspaceAsync $script:_attendancePS $script:_attendanceRunspace } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomScanners #5' "Zoom: ignored error in Stop-ZoomScanners #5 - $($_.Exception.Message)" 300 } }
+    try { Stop-RunspaceAsync $script:_pollsPS $script:_pollsRunspace } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomScanners #6' "Zoom: ignored error in Stop-ZoomScanners #6 - $($_.Exception.Message)" 300 } }
+    try { Stop-RunspaceAsync $script:_participantsPS $script:_participantsRunspace } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomScanners #7' "Zoom: ignored error in Stop-ZoomScanners #7 - $($_.Exception.Message)" 300 } }
+    try { Stop-ZoomPressRunspace } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomScanners #8' "Zoom: ignored error in Stop-ZoomScanners #8 - $($_.Exception.Message)" 300 } }
 }
 
 # Pause before the next background scan: it grows with the time the last scan took (a slow scan means Zoom is slow to answer
@@ -2361,7 +2361,7 @@ function Get-ZoomLoadCoverage([datetime]$From, [datetime]$To) {
         if ($span -gt 0) { if ($level -le 0) { $zero += $span } elseif ($level -eq 1) { $one += $span } else { $many += $span } }
         $r.Zero = $zero; $r.One = $one; $r.Many = $many
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomLoadCoverage #1' "Zoom: ignored error in Get-ZoomLoadCoverage #1 - $($_.Exception.Message)" 300 } }
     return $r
 }
 
@@ -2428,7 +2428,7 @@ function Register-ZoomScanLoad([string]$Name, [string]$Phase, [int]$ElapsedMs = 
         $t.Intervals = $keep
         $t.Since = $now; $t.Scans = @{}
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Register-ZoomScanLoad #1' "Zoom: ignored error in Register-ZoomScanLoad #1 - $($_.Exception.Message)" 300 } }
 }
 
 # ##==========================================================================
@@ -2502,14 +2502,14 @@ function Set-ZoomWindowFocus {
             return $true
         }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Set-ZoomWindowFocus #1' "Zoom: ignored error in Set-ZoomWindowFocus #1 - $($_.Exception.Message)" 300 } }
     try {
         if ([Microsoft.VisualBasic.Interaction]::AppActivate("Zoom")) {
             Start-Sleep -Milliseconds 120
             return $true
         }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Set-ZoomWindowFocus #2' "Zoom: ignored error in Set-ZoomWindowFocus #2 - $($_.Exception.Message)" 300 } }
     return $false
 }
 function Set-ZoomMuteAll {
@@ -2531,7 +2531,7 @@ function Enable-ZoomCamera {
         $script:_lastManualToggleTime = Get-Date  # block UIA poll from overwriting for 3s
         Register-ZoomKeyVerify 'Cam'
         $statusUpd = @{ Found = $true; MicOn = $script:ZoomMicStatus; CameraOn = $true }
-        try { Update-ZoomStatusIcons $statusUpd } catch {}
+        try { Update-ZoomStatusIcons $statusUpd } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Enable-ZoomCamera #1' "Zoom: ignored error in Enable-ZoomCamera #1 - $($_.Exception.Message)" 300 } }
         return $true
     }
     catch { Log "Zoom sendkeys error: $_"; return $false }
@@ -2589,7 +2589,7 @@ function Start-ZoomFirstPoll {
                 for ($i = 0; $i -lt $windows.Count; $i++) {
                     $el = $windows.Item($i)
                     $n = ""
-                    try { $n = $el.Current.Name } catch {}
+                    try { $n = $el.Current.Name } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomFirstPoll #1' "Zoom: ignored error in Start-ZoomFirstPoll #1 - $($_.Exception.Message)" 300 } }
                     if ($n -and $n -match 'poll' -and (& { param($e) try { (Get-Process -Id ([int]$e.Current.ProcessId) -ErrorAction Stop).ProcessName -match '(?i)^(zoom|zwebview|cpthost)' } catch { $false } } $el)) {
                         $pollPanel = $el
                         break
@@ -2606,7 +2606,7 @@ function Start-ZoomFirstPoll {
                 if ($allButtons -and $allButtons.Count -gt 0) {
                     for ($i = 0; $i -lt $allButtons.Count; $i++) {
                         $bn = ""
-                        try { $bn = $allButtons.Item($i).Current.Name } catch {}
+                        try { $bn = $allButtons.Item($i).Current.Name } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomFirstPoll #2' "Zoom: ignored error in Start-ZoomFirstPoll #2 - $($_.Exception.Message)" 300 } }
                         if ($bn -and $bn -match '(end poll|stop poll|end quiz|stop quiz)') {
                             $pollAlreadyRunning = $true
                             break
@@ -2634,7 +2634,7 @@ function Start-ZoomFirstPoll {
                         $selPattern = $li.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern)
                         if ($selPattern) { $selPattern.Select() }
                     }
-                    catch {}
+                    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomFirstPoll #3' "Zoom: ignored error in Start-ZoomFirstPoll #3 - $($_.Exception.Message)" 300 } }
                     # Give Zoom time to render the Launch button after selection
                     Start-Sleep -Milliseconds 600
                 }
@@ -2645,7 +2645,7 @@ function Start-ZoomFirstPoll {
                     for ($i = 0; $i -lt $buttons.Count; $i++) {
                         $b = $buttons.Item($i)
                         $n = ""
-                        try { $n = $b.Current.Name } catch {}
+                        try { $n = $b.Current.Name } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomFirstPoll #4' "Zoom: ignored error in Start-ZoomFirstPoll #4 - $($_.Exception.Message)" 300 } }
                         if ($n -and $n -match '(launch|start|re-launch|relaunch)') {
                             $launchButton = $b
                             break
@@ -2892,7 +2892,7 @@ function Start-PollsRunspace {
     if (Test-ZoomHelperEnabled) {
         # The helper opens the Polls panel and launches the poll itself, also when the app's own reader is blind. With "Hide Polls window after
         # launch" (Settings > Zoom) it then minimizes the Polls window the Windows way (it stays readable for the scans).
-        $hidePolls = $false; try { $hidePolls = [bool]($script:Cfg.Zoom.Contains('HidePollsAfterLaunch') -and $script:Cfg.Zoom.HidePollsAfterLaunch) } catch {}
+        $hidePolls = $false; try { $hidePolls = [bool]($script:Cfg.Zoom.Contains('HidePollsAfterLaunch') -and $script:Cfg.Zoom.HidePollsAfterLaunch) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-PollsRunspace #1' "Zoom: ignored error in Start-PollsRunspace #1 - $($_.Exception.Message)" 300 } }
         [void]$ps.AddScript($script:ZoomHelperPollsScript).AddArgument((Get-ZoomHelperPaths).Helper).AddArgument($DelayMs).AddArgument($hidePolls)
     }
     else { [void]$ps.AddScript($pollsScript).AddArgument($DelayMs) }
@@ -2917,7 +2917,7 @@ function Start-PollsRunspace {
                     $out = $script:_pollsPS.EndInvoke($script:_pollsAsyncResult)
                     if ($out -and $out.Count -gt 0) { $status = "$($out[0])" }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-PollsRunspace (_pollsPollTimer Tick) #1' "Zoom: ignored error in Start-PollsRunspace (_pollsPollTimer Tick) #1 - $($_.Exception.Message)" 300 } }
                 $statusDetail = ''
                 if ($status -like 'no_launch_btn|*') { $statusDetail = $status.Substring(14); $status = 'no_launch_btn' }
                 Stop-RunspaceAsync $script:_pollsPS $script:_pollsRunspace
@@ -2938,19 +2938,19 @@ function Start-PollsRunspace {
                 else {
                     $script:_pollsAutoFailCount = 0
                     # Say what happened: a fresh launch, or a poll that was already running
-                    try { if ($script:_zoomStartup) { $script:_zoomStartup.PollsNote = $(if ($status -eq 'already_running') { 'running' } else { 'launched' }) } } catch {}
+                    try { if ($script:_zoomStartup) { $script:_zoomStartup.PollsNote = $(if ($status -eq 'already_running') { 'running' } else { 'launched' }) } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-PollsRunspace (_pollsPollTimer Tick) #2' "Zoom: ignored error in Start-PollsRunspace (_pollsPollTimer Tick) #2 - $($_.Exception.Message)" 300 } }
                     Set-ZoomStartupStep 'Polls' 'ok'
                 }
 
                 switch ($status) {
                     'launched' {
                         Log 'Zoom Polls: launched successfully (background).'
-                        try { if ((Test-ZoomHelperEnabled) -and $script:Cfg.Zoom.Contains('HidePollsAfterLaunch') -and [bool]$script:Cfg.Zoom.HidePollsAfterLaunch) { $script:_pollsWindowHidden = $true; Log 'Zoom Polls: window minimized after the launch (Settings > Zoom > Hide Polls window after launch); the eye on the Polls button shows it again' } } catch {}
+                        try { if ((Test-ZoomHelperEnabled) -and $script:Cfg.Zoom.Contains('HidePollsAfterLaunch') -and [bool]$script:Cfg.Zoom.HidePollsAfterLaunch) { $script:_pollsWindowHidden = $true; Log 'Zoom Polls: window minimized after the launch (Settings > Zoom > Hide Polls window after launch); the eye on the Polls button shows it again' } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-PollsRunspace (_pollsPollTimer Tick) #3' "Zoom: ignored error in Start-PollsRunspace (_pollsPollTimer Tick) #3 - $($_.Exception.Message)" 300 } }
                         Invoke-ZoomAttendanceReadDelayed -DelayMs 8000
                     }
                     'already_running' {
                         Log 'Zoom Polls: poll already running (background).'
-                        try { if ((Test-ZoomHelperEnabled) -and $script:Cfg.Zoom.Contains('HidePollsAfterLaunch') -and [bool]$script:Cfg.Zoom.HidePollsAfterLaunch) { $script:_pollsWindowHidden = $true } } catch {}
+                        try { if ((Test-ZoomHelperEnabled) -and $script:Cfg.Zoom.Contains('HidePollsAfterLaunch') -and [bool]$script:Cfg.Zoom.HidePollsAfterLaunch) { $script:_pollsWindowHidden = $true } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-PollsRunspace (_pollsPollTimer Tick) #4' "Zoom: ignored error in Start-PollsRunspace (_pollsPollTimer Tick) #4 - $($_.Exception.Message)" 300 } }
                         Invoke-ZoomAttendanceReadDelayed -DelayMs 1000
                     }
                     'no_zoom_window' { Log "Zoom Polls: Zoom Meeting window not found (attempt $($script:_pollsAutoFailCount))." }
@@ -2984,7 +2984,7 @@ function Start-ParticipantsPanelRunspace {
         $script:_participantsPS = $null
         $script:_participantsAsyncResult = $null
         if ($script:_participantsPollTimer -and -not $script:_participantsPollTimer.IsDisposed) {
-            try { $script:_participantsPollTimer.Stop(); $script:_participantsPollTimer.Dispose() } catch {}
+            try { $script:_participantsPollTimer.Stop(); $script:_participantsPollTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ParticipantsPanelRunspace #1' "Zoom: ignored error in Start-ParticipantsPanelRunspace #1 - $($_.Exception.Message)" 300 } }
             $script:_participantsPollTimer = $null
         }
     }
@@ -3104,9 +3104,9 @@ function Start-ParticipantsPanelRunspace {
                     $out = $script:_participantsPS.EndInvoke($script:_participantsAsyncResult)
                     if ($out -and $out.Count -gt 0) { $status = "$($out[0])" }
                 }
-                catch {}
-                try { $script:_participantsPS.Dispose() }                                             catch {}
-                try { $script:_participantsRunspace.Close(); $script:_participantsRunspace.Dispose() } catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ParticipantsPanelRunspace (_participantsPollTimer Tick) #1' "Zoom: ignored error in Start-ParticipantsPanelRunspace (_participantsPollTimer Tick) #1 - $($_.Exception.Message)" 300 } }
+                try { $script:_participantsPS.Dispose() }                                             catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ParticipantsPanelRunspace (_participantsPollTimer Tick) #2' "Zoom: ignored error in Start-ParticipantsPanelRunspace (_participantsPollTimer Tick) #2 - $($_.Exception.Message)" 300 } }
+                try { $script:_participantsRunspace.Close(); $script:_participantsRunspace.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ParticipantsPanelRunspace (_participantsPollTimer Tick) #3' "Zoom: ignored error in Start-ParticipantsPanelRunspace (_participantsPollTimer Tick) #3 - $($_.Exception.Message)" 300 } }
                 $script:_participantsRunspace = $null
                 $script:_participantsPS = $null
                 $script:_participantsScanStartedAt = $null
@@ -3156,7 +3156,7 @@ function Start-ZoomAutoPolls {
     $script:_pollsActivated = $true
     Set-ZoomStartupStep 'Polls' 'run'
     if ($btnZoomPolls) { $btnZoomPolls.BackColor = [Drawing.Color]::FromArgb(120, 60, 180) }
-    try { [void](Set-ZoomWindowFocus) } catch {}
+    try { [void](Set-ZoomWindowFocus) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomAutoPolls #1' "Zoom: ignored error in Start-ZoomAutoPolls #1 - $($_.Exception.Message)" 300 } }
     Start-PollsRunspace -DelayMs 500
 }
 
@@ -3230,7 +3230,7 @@ function Start-AttendanceRunspace {
         $script:_attendancePS = $null
         $script:_attendanceAsyncResult = $null
         if ($script:_attendancePollTimer -and -not $script:_attendancePollTimer.IsDisposed) {
-            try { $script:_attendancePollTimer.Stop(); $script:_attendancePollTimer.Dispose() } catch {}
+            try { $script:_attendancePollTimer.Stop(); $script:_attendancePollTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AttendanceRunspace #1' "Zoom: ignored error in Start-AttendanceRunspace #1 - $($_.Exception.Message)" 300 } }
             $script:_attendancePollTimer = $null
         }
         # No new read right away (the refresh timer starts the next one after the pause): an immediate restart only piled a new
@@ -3434,10 +3434,10 @@ function Start-AttendanceRunspace {
                     $out = $script:_attendancePS.EndInvoke($script:_attendanceAsyncResult)
                     if ($out -and $out.Count -gt 0) { $result = $out[0] }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AttendanceRunspace (_attendancePollTimer Tick) #1' "Zoom: ignored error in Start-AttendanceRunspace (_attendancePollTimer Tick) #1 - $($_.Exception.Message)" 300 } }
                 # Dispose only the PowerShell pipeline - keep the runspace itself open for reuse
                 # by the next scan (see the stuck-runspace guard above for the force-recreate path).
-                try { $script:_attendancePS.Dispose() } catch {}
+                try { $script:_attendancePS.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AttendanceRunspace (_attendancePollTimer Tick) #2' "Zoom: ignored error in Start-AttendanceRunspace (_attendancePollTimer Tick) #2 - $($_.Exception.Message)" 300 } }
                 $script:_attendancePS = $null
                 $attScanMs = if ($script:_attendanceScanStartedAt) { [int]((Get-Date) - $script:_attendanceScanStartedAt).TotalMilliseconds } else { 0 }
                 Register-ZoomScanLoad 'Attendance' 'end' $attScanMs $(try { if ($script:_attendanceUsedHelper -and $script:_attendanceShared['HelperMs']) { [int]$script:_attendanceShared['HelperMs'] } else { 0 } } catch { 0 })
@@ -3533,7 +3533,7 @@ function Invoke-ZoomAttendanceReadDelayed {
             })
         $script:_attendanceOneShotTimer.Start()
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Invoke-ZoomAttendanceReadDelayed #1' "Zoom: ignored error in Invoke-ZoomAttendanceReadDelayed #1 - $($_.Exception.Message)" 300 } }
 }
 
 # A read that could not start now (Zoom paused for a key press, a slow Waiting Room / Hand scan, a killed read, the Settings dialog) must be
@@ -3545,7 +3545,7 @@ function Request-ZoomAttendanceRetry([int]$DelayMs = 5000) {
         if ($script:_attendanceRefreshTimer -and -not $script:_attendanceRefreshTimer.IsDisposed -and $script:_attendanceRefreshTimer.Enabled) { return }
         Invoke-ZoomAttendanceReadDelayed -DelayMs $DelayMs
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Request-ZoomAttendanceRetry #1' "Zoom: ignored error in Request-ZoomAttendanceRetry #1 - $($_.Exception.Message)" 300 } }
 }
 
 # Attendance reading speed from the meeting schedule (same approach as the Auto Hand Alert scan speed):
@@ -3598,7 +3598,7 @@ function Set-ZoomAttendanceNextRead([int]$IntervalMs) {
             Start-AttendanceRefreshTimer -IntervalMs $IntervalMs
             return $IntervalMs
         }
-        try { if ($script:_attendanceRefreshTimer) { $script:_attendanceRefreshTimer.Stop(); $script:_attendanceRefreshTimer.Dispose(); $script:_attendanceRefreshTimer = $null } } catch {}
+        try { if ($script:_attendanceRefreshTimer) { $script:_attendanceRefreshTimer.Stop(); $script:_attendanceRefreshTimer.Dispose(); $script:_attendanceRefreshTimer = $null } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Set-ZoomAttendanceNextRead #1' "Zoom: ignored error in Set-ZoomAttendanceNextRead #1 - $($_.Exception.Message)" 300 } }
         return 0
     }
     if ($mode -eq 'EASED') { $IntervalMs = [Math]::Max($IntervalMs, 1000 * [int]$script:_attendanceSchedule.EasedSeconds) }
@@ -3636,7 +3636,7 @@ function Start-AttendanceRefreshTimer {
             Log "Zoom Attendance: auto-refresh started (every $([int]($IntervalMs / 1000))s after each read)"
         }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AttendanceRefreshTimer #1' "Zoom: ignored error in Start-AttendanceRefreshTimer #1 - $($_.Exception.Message)" 300 } }
 }
 
 # Stops and disposes all attendance timers and any in-flight background runspace
@@ -3676,7 +3676,7 @@ function Stop-AttendanceRefreshTimer {
         # Restore button color if it was left orange
         if ($script:btnZoomPolls) { $script:btnZoomPolls.BackColor = [Drawing.Color]::FromArgb(120, 60, 180) }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-AttendanceRefreshTimer #1' "Zoom: ignored error in Stop-AttendanceRefreshTimer #1 - $($_.Exception.Message)" 300 } }
 }
 
 # Reads attendance count from the open Zoom Polls/Quizzes window via UI Automation
@@ -3700,7 +3700,7 @@ function Get-ZoomPollAttendance {
         $windows = $root.FindAll($treeScopeChildren, $windowCond)
         if ($windows) {
             for ($i = 0; $i -lt $windows.Count; $i++) {
-                $n = ""; try { $n = $windows.Item($i).Current.Name } catch {}
+                $n = ""; try { $n = $windows.Item($i).Current.Name } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomPollAttendance #1' "Zoom: ignored error in Get-ZoomPollAttendance #1 - $($_.Exception.Message)" 300 } }
                 if ($n -match 'poll' -and (& { param($e) try { (Get-Process -Id ([int]$e.Current.ProcessId) -ErrorAction Stop).ProcessName -match '(?i)^(zoom|zwebview|cpthost)' } catch { $false } } $windows.Item($i))) { $pollPanel = $windows.Item($i); break }
             }
         }
@@ -3716,7 +3716,7 @@ function Get-ZoomPollAttendance {
                 $panes = $zoomWin.FindAll($treeScopeSubtree, $paneCond)
                 if ($panes) {
                     for ($i = 0; $i -lt $panes.Count; $i++) {
-                        $pn = ""; try { $pn = $panes.Item($i).Current.Name } catch {}
+                        $pn = ""; try { $pn = $panes.Item($i).Current.Name } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomPollAttendance #2' "Zoom: ignored error in Get-ZoomPollAttendance #2 - $($_.Exception.Message)" 300 } }
                         if ($pn -match 'poll') { $pollPanel = $panes.Item($i); break }
                     }
                 }
@@ -3729,7 +3729,7 @@ function Get-ZoomPollAttendance {
         $allTextElems = $pollPanel.FindAll($treeScopeSubtree, $textCond)
         $textList = [System.Collections.Generic.List[string]]::new()
         for ($i = 0; $i -lt $allTextElems.Count; $i++) {
-            $txt = ""; try { $txt = $allTextElems.Item($i).Current.Name } catch {}
+            $txt = ""; try { $txt = $allTextElems.Item($i).Current.Name } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomPollAttendance #3' "Zoom: ignored error in Get-ZoomPollAttendance #3 - $($_.Exception.Message)" 300 } }
             if ($txt -ne '') { $textList.Add($txt) }
         }
         Log "Get-ZoomPollAttendance: found $($textList.Count) text elements: $($textList -join ' | ')"
@@ -3826,7 +3826,7 @@ function Get-ZoomFocusModeState {
                     Start-Sleep -Milliseconds 300
                 }
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomFocusModeState #1' "Zoom: ignored error in Get-ZoomFocusModeState #1 - $($_.Exception.Message)" 300 } }
         }
 
         $menuItemType = [System.Windows.Automation.ControlType]::MenuItem
@@ -3851,10 +3851,10 @@ function Get-ZoomFocusModeState {
         if (-not $focusItem) { return $null }
 
         $name = ""
-        try { $name = $focusItem.Current.Name } catch {}
+        try { $name = $focusItem.Current.Name } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomFocusModeState #2' "Zoom: ignored error in Get-ZoomFocusModeState #2 - $($_.Exception.Message)" 300 } }
 
         # Try to close the menu so we don't leave it hanging open
-        try { [System.Windows.Forms.SendKeys]::SendWait("{ESC}") } catch {}
+        try { [System.Windows.Forms.SendKeys]::SendWait("{ESC}") } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomFocusModeState #3' "Zoom: ignored error in Get-ZoomFocusModeState #3 - $($_.Exception.Message)" 300 } }
 
         if ([string]::IsNullOrWhiteSpace($name)) { return $null }
         if ($name -eq "Stop focus mode") { return $true }
@@ -3907,7 +3907,7 @@ function Get-ZoomMeetingParticipantInfo {
         for ($i = 0; $i -lt $candidates.Count; $i++) {
             $el = $candidates.Item($i)
             $name = ""
-            try { $name = $el.Current.Name } catch {}
+            try { $name = $el.Current.Name } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomMeetingParticipantInfo #1' "Zoom: ignored error in Get-ZoomMeetingParticipantInfo #1 - $($_.Exception.Message)" 300 } }
             if ([string]::IsNullOrWhiteSpace($name)) { continue }
 
             # Heuristic: participant panes expose audio/video status in the name
@@ -3958,7 +3958,7 @@ function Update-ZoomFocusButtonVisual {
             }
         }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-ZoomFocusButtonVisual #1' "Zoom: ignored error in Update-ZoomFocusButtonVisual #1 - $($_.Exception.Message)" 300 } }
 }
 
 # ---- moved from the main script (v7.0.27p, line 26701): Switch-ZoomFocusMode ----
@@ -4013,7 +4013,7 @@ function Switch-ZoomFocusMode {
                 $invokeMore = $moreButton.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
                 if ($invokeMore) { $invokeMore.Invoke(); Start-Sleep -Milliseconds 200 }
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Switch-ZoomFocusMode #1' "Zoom: ignored error in Switch-ZoomFocusMode #1 - $($_.Exception.Message)" 300 } }
         }
 
         $miTypeCond = New-Object System.Windows.Automation.PropertyCondition($typeProp, $menuItemType)
@@ -4102,7 +4102,7 @@ function Show-ZoomReminderPopup {
                 if ($frm -and -not $frm.IsDisposed) { $frm.Close() }
                 $src.Stop()
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomReminderPopup (auto Tick) #1' "Zoom: ignored error in Show-ZoomReminderPopup (auto Tick) #1 - $($_.Exception.Message)" 300 } }
         })
 
     $tinfo = $frm.Tag
@@ -4110,7 +4110,7 @@ function Show-ZoomReminderPopup {
     $tinfo['auto'] = $auto
     $frm.Tag = $tinfo
 
-    try { $frm.Show() | Out-Null } catch {}
+    try { $frm.Show() | Out-Null } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-ZoomReminderPopup #1' "Zoom: ignored error in Show-ZoomReminderPopup #1 - $($_.Exception.Message)" 300 } }
     $script:_ActiveReminders[$key] = @{ shown = $true; dismissed = $false; form = $frm }
 }
 
@@ -4184,7 +4184,7 @@ function Test-ZoomInstalled {
             return $zoomInPath.Source
         }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-ZoomInstalled #1' "Zoom: ignored error in Test-ZoomInstalled #1 - $($_.Exception.Message)" 300 } }
     
     return $null
 }
@@ -4268,7 +4268,7 @@ function Get-ZoomUIAutomationRoot {
         if (-not $script:UIAutomationWorking) {
             $script:UIAutomationWorking = $true
             Log "UI Automation (.NET) is working - Zoom status monitoring enabled"
-            try { Update-ZoomStatusTooltips } catch {}
+            try { Update-ZoomStatusTooltips } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-ZoomUIAutomationRoot #1' "Zoom: ignored error in Get-ZoomUIAutomationRoot #1 - $($_.Exception.Message)" 300 } }
         }
 
         return $root
@@ -4320,7 +4320,7 @@ function Add-ZoomHealthEvent([string]$kind) {
         [void]$script:_zoomHealthEvents.Add([pscustomobject]@{ At = $now; Kind = $kind })
         [void](Get-ZoomHealthWarn)
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Add-ZoomHealthEvent #1' "Zoom: ignored error in Add-ZoomHealthEvent #1 - $($_.Exception.Message)" 300 } }
 }
 
 function Get-ZoomHealthWarn {
@@ -4438,8 +4438,8 @@ function Read-ZoomProbe($File) {
         $txt = Get-Content -LiteralPath $File -Raw -ErrorAction Stop
         if ($txt -match 'ELEMENTS=(\d+)') { $r = @{ Elements = [int]$Matches[1]; WinCount = $(if ($txt -match 'WINDOWS=(\d+)') { [int]$Matches[1] } else { -1 }); Join = ($txt -match 'JOIN=1'); Windows = $(if ($txt -match '(?m)^WIN=(.*)$') { $Matches[1].Trim() } else { '' }) } }
     }
-    catch {}
-    try { Remove-Item -LiteralPath $File -Force -ErrorAction SilentlyContinue } catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Read-ZoomProbe #1' "Zoom: ignored error in Read-ZoomProbe #1 - $($_.Exception.Message)" 300 } }
+    try { Remove-Item -LiteralPath $File -Force -ErrorAction SilentlyContinue } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Read-ZoomProbe #2' "Zoom: ignored error in Read-ZoomProbe #2 - $($_.Exception.Message)" 300 } }
     return $r
 }
 # Cold Zoom start gate (see $script:_zoomColdGate): started when the app launches Zoom itself. A helper process looks every 3 s; when it sees the
@@ -4448,7 +4448,7 @@ function Read-ZoomProbe($File) {
 function Start-ZoomColdGate {
     $g = $script:_zoomColdGate
     $g.Active = $true; $g.Since = Get-Date; $g.Proc = $null; $g.JoinSeen = $false; $g.LoadedAt = $null; $g.LoadedElements = 0; $g.MeetingSeenAt = $null
-    try { if ($g.Timer) { $g.Timer.Stop(); $g.Timer.Dispose() } } catch {}
+    try { if ($g.Timer) { $g.Timer.Stop(); $g.Timer.Dispose() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomColdGate #1' "Zoom: ignored error in Start-ZoomColdGate #1 - $($_.Exception.Message)" 300 } }
     $g.Timer = New-Object System.Windows.Forms.Timer
     $g.Timer.Interval = 3000
     $g.Timer.Add_Tick({ Step-ZoomColdGate })
@@ -4458,11 +4458,11 @@ function Start-ZoomColdGate {
 function Stop-ZoomColdGate([string]$Why) {
     $g = $script:_zoomColdGate
     $g.Active = $false
-    try { if ($g.Timer) { $g.Timer.Stop(); $g.Timer.Dispose() } } catch {}
+    try { if ($g.Timer) { $g.Timer.Stop(); $g.Timer.Dispose() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomColdGate #1' "Zoom: ignored error in Stop-ZoomColdGate #1 - $($_.Exception.Message)" 300 } }
     $g.Timer = $null
-    try { if ($g.Proc -and -not $g.Proc.HasExited) { $g.Proc.Kill() } } catch {}
+    try { if ($g.Proc -and -not $g.Proc.HasExited) { $g.Proc.Kill() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomColdGate #2' "Zoom: ignored error in Stop-ZoomColdGate #2 - $($_.Exception.Message)" 300 } }
     $g.Proc = $null
-    try { if ($script:_autoJoinShared) { $script:_autoJoinShared.Hold = $false } } catch {}
+    try { if ($script:_autoJoinShared) { $script:_autoJoinShared.Hold = $false } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomColdGate #3' "Zoom: ignored error in Stop-ZoomColdGate #3 - $($_.Exception.Message)" 300 } }
     Log "Zoom Join: Zoom scans released - $Why"
 }
 function Step-ZoomColdGate {
@@ -4473,7 +4473,7 @@ function Step-ZoomColdGate {
         $secs = [int]((Get-Date) - $g.Since).TotalSeconds
         if ($g.Proc) {
             if (-not $g.Proc.HasExited) {
-                if (((Get-Date) - $g.StartedAt).TotalSeconds -gt 30) { try { $g.Proc.Kill() } catch {}; $g.Proc = $null }
+                if (((Get-Date) - $g.StartedAt).TotalSeconds -gt 30) { try { $g.Proc.Kill() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Step-ZoomColdGate #1' "Zoom: ignored error in Step-ZoomColdGate #1 - $($_.Exception.Message)" 300 } }; $g.Proc = $null }
             }
             else {
                 $pr = Read-ZoomProbe $g.File
@@ -4484,7 +4484,7 @@ function Step-ZoomColdGate {
                     if ($pr.Elements -ge 60) { $g.LoadedAt = Get-Date; $g.LoadedElements = [int]$pr.Elements; Stop-ZoomColdGate "Zoom's meeting window has loaded ($($pr.Elements) elements) after $secs s"; return }
                     if ($pr.Join -and -not $g.JoinSeen) {
                         $g.JoinSeen = $true
-                        try { if ($script:_autoJoinShared) { $script:_autoJoinShared.Hold = $false } } catch {}
+                        try { if ($script:_autoJoinShared) { $script:_autoJoinShared.Hold = $false } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Step-ZoomColdGate #2' "Zoom: ignored error in Step-ZoomColdGate #2 - $($_.Exception.Message)" 300 } }
                         Log "Zoom Join: a Join dialog is showing after $secs s - the Join search may click it (scans stay held back)"
                     }
                     # A meeting window that has existed for 10 s without loading further is not going to: waiting longer only delays everything
@@ -4527,7 +4527,7 @@ function Start-ZoomStatusRunspace {
         $script:_statusPS = $null
         $script:_statusAsyncResult = $null
         if ($script:_statusPollTimer -and -not $script:_statusPollTimer.IsDisposed) {
-            try { $script:_statusPollTimer.Stop(); $script:_statusPollTimer.Dispose() } catch {}
+            try { $script:_statusPollTimer.Stop(); $script:_statusPollTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace #1' "Zoom: ignored error in Start-ZoomStatusRunspace #1 - $($_.Exception.Message)" 300 } }
             $script:_statusPollTimer = $null
         }
         # No new scan right away (the next ticks are held back by Suspend-ZoomScans)
@@ -4864,8 +4864,8 @@ function Start-ZoomStatusRunspace {
             $pollTimer = $tickSrc   # the function-local $pollTimer is gone once the function returns
             try {
                 if (-not $script:_statusAsyncResult -or -not $script:_statusAsyncResult.IsCompleted) { return }
-                try { $pollTimer.Stop() } catch {}
-                try { $pollTimer.Dispose() } catch {}
+                try { $pollTimer.Stop() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #1' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #1 - $($_.Exception.Message)" 300 } }
+                try { $pollTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #2' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #2 - $($_.Exception.Message)" 300 } }
                 if ([object]::ReferenceEquals($script:_statusPollTimer, $pollTimer)) { $script:_statusPollTimer = $null }
 
                 $status = $null
@@ -4873,14 +4873,14 @@ function Start-ZoomStatusRunspace {
                     $out = $script:_statusPS.EndInvoke($script:_statusAsyncResult)
                     if ($out -and $out.Count -gt 0) { $status = $out[0] }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #3' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #3 - $($_.Exception.Message)" 300 } }
                 $script:_statusAsyncResult = $null
                 $scanMs = if ($script:_statusScanStartedAt) { [int]((Get-Date) - $script:_statusScanStartedAt).TotalMilliseconds } else { 0 }
                 Register-ZoomScanLoad 'Status' 'end' $scanMs $(if ($status -and $status['HelperMs']) { [int]$status['HelperMs'] } else { 0 })
                 if ($scanMs -ge 3000) { Write-ThrottledLog 'ZoomStatusSlowDone' "Zoom status scan finished after $scanMs ms | steps (ms since scan start): $($script:_statusShared.Timing)" 10 }
                 $script:_statusScanStartedAt = $null
                 if ($status -and $status['UsedHelper']) {
-                    try { if ($status['HelperPid']) { $script:_zoomHelperPids.Status = [int]$status['HelperPid'] } } catch {}
+                    try { if ($status['HelperPid']) { $script:_zoomHelperPids.Status = [int]$status['HelperPid'] } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #4' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #4 - $($_.Exception.Message)" 300 } }
                     if ($status['HelperStartMs']) { Log "Zoom helper (status): started in $($status['HelperStartMs']) ms" }
                     foreach ($hl in @($status['HelperLog'])) { if ($hl) { Log "Zoom helper (status): $hl" } }
                     if ($status['HelperRecovered']) { Log 'Zoom helper (status): the Zoom window was unreadable and is readable again after the helper recreated its UI Automation connection' }
@@ -4899,10 +4899,10 @@ function Start-ZoomStatusRunspace {
                 $pauseMs = Get-ZoomStatusPauseMs $scanMs ([bool]($status -and $status['Found'])) ([bool]($status -and $status['WindowExists'] -eq $true))
                 $script:_statusNextAt = if ($pauseMs -gt 0) { (Get-Date).AddMilliseconds($pauseMs) } else { $null }
                 if ($pauseMs -gt 0 -and -not ($status -and $status['Found'])) { Write-ThrottledLog 'ZoomStatusBackoff' "Zoom status scan: did not find your tile or Participants row in ${scanMs}ms - next scan in $([int]($pauseMs / 1000)) s (miss $($script:_statusMissStreak) in a row) | steps: $($script:_statusShared.Timing)" 30 }
-                try { $script:_statusPS.Dispose() } catch {}
+                try { $script:_statusPS.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #5' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #5 - $($_.Exception.Message)" 300 } }
                 # Only dispose the runspace if it was a one-shot fallback (not the persistent one)
                 if ($script:_statusRunspace) {
-                    try { $script:_statusRunspace.Close(); $script:_statusRunspace.Dispose() } catch {}
+                    try { $script:_statusRunspace.Close(); $script:_statusRunspace.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #6' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #6 - $($_.Exception.Message)" 300 } }
                     $script:_statusRunspace = $null
                 }
                 $script:_statusPS = $null
@@ -4919,7 +4919,7 @@ function Start-ZoomStatusRunspace {
                         }
                         if ($null -ne $pm) { $script:_zoomLastPollMic = [bool]$pm }
                     }
-                    catch {}
+                    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #7' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #7 - $($_.Exception.Message)" 300 } }
                     # One status line per change of mic/camera state (plus a heartbeat every 5 min) instead of 3 lines every poll
                     $statusSig = "mic=$($status['MicOn']) cam=$($status['CameraOn'])"
                     $logStatus = ($statusSig -ne $script:_zoomStatusLoggedSig) -or -not $script:_zoomStatusLoggedAt -or (((Get-Date) - $script:_zoomStatusLoggedAt).TotalSeconds -ge 300)
@@ -4950,12 +4950,12 @@ function Start-ZoomStatusRunspace {
                         $pollCamOn = $status['CameraOn']
                         if ($pollMicOn -eq $false -and $script:ZoomMicStatus -eq $true) {
                             Log 'Auto Toggle active: UIA poll says mic=off but local=on — re-correcting silently'
-                            try { Enable-ZoomAudioIfMuted } catch {}
+                            try { Enable-ZoomAudioIfMuted } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #8' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #8 - $($_.Exception.Message)" 300 } }
                             $skipColorUpdate = $true
                         }
                         if ($pollCamOn -eq $false -and $script:ZoomCameraStatus -eq $true) {
                             Log 'Auto Toggle active: UIA poll says camera=off but local=on — re-correcting silently'
-                            try { Enable-ZoomCamera } catch {}
+                            try { Enable-ZoomCamera } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (pollTimer Tick) #9' "Zoom: ignored error in Start-ZoomStatusRunspace (pollTimer Tick) #9 - $($_.Exception.Message)" 300 } }
                             $skipColorUpdate = $true
                         }
                     }
@@ -4978,7 +4978,7 @@ function Start-ZoomStatusRunspace {
                                             if ($btnZoomMic -and $script:ZoomMicStatus -eq $false) { $btnZoomMic.BackColor = $c }
                                             if ($btnZoomCamera -and $script:ZoomCameraStatus -eq $false) { $btnZoomCamera.BackColor = $c }
                                         }
-                                        catch {}
+                                        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusRunspace (_zoomAlertFlashTimer Tick) #1' "Zoom: ignored error in Start-ZoomStatusRunspace (_zoomAlertFlashTimer Tick) #1 - $($_.Exception.Message)" 300 } }
                                     })
                                 $script:_zoomAlertFlashTimer.Start()
                                 Log 'Auto Toggle: mic/camera off — flashing buttons as alert'
@@ -5130,7 +5130,7 @@ function Update-ZoomStatusIcons {
             }
             $btnZoomMic.Text = [char]0xE720   # mic icon
             $btnZoomCamera.Text = [char]0xE714   # camera icon
-            try { Update-ZoomJoinButtonVisual } catch {}
+            try { Update-ZoomJoinButtonVisual } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-ZoomStatusIcons #1' "Zoom: ignored error in Update-ZoomStatusIcons #1 - $($_.Exception.Message)" 300 } }
             return
         }
 
@@ -5188,7 +5188,7 @@ function Update-ZoomStatusIcons {
             $btnZoomMic.FlatAppearance.MouseDownBackColor = [Drawing.Color]::FromArgb(160, 30, 30)
             $script:ZoomMicStatus = $false
         }
-        try { $btnZoomMic.Refresh() } catch {}
+        try { $btnZoomMic.Refresh() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-ZoomStatusIcons #2' "Zoom: ignored error in Update-ZoomStatusIcons #2 - $($_.Exception.Message)" 300 } }
         
         # Update camera status  
         if ($camOn) {
@@ -5203,9 +5203,9 @@ function Update-ZoomStatusIcons {
             $btnZoomCamera.FlatAppearance.MouseDownBackColor = [Drawing.Color]::FromArgb(160, 30, 30)
             $script:ZoomCameraStatus = $false
         }
-        try { $btnZoomCamera.Refresh() } catch {}
+        try { $btnZoomCamera.Refresh() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-ZoomStatusIcons #3' "Zoom: ignored error in Update-ZoomStatusIcons #3 - $($_.Exception.Message)" 300 } }
 
-        try { Update-ZoomJoinButtonVisual } catch {}
+        try { Update-ZoomJoinButtonVisual } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-ZoomStatusIcons #4' "Zoom: ignored error in Update-ZoomStatusIcons #4 - $($_.Exception.Message)" 300 } }
     }
     catch {
         Log "Error updating Zoom status icons: $_"
@@ -5275,11 +5275,11 @@ function Start-ZoomStatusMonitoring {
         $btnZoomCamera.Enabled = $false
     }
 
-    if (-not $KeepVisuals) { try { Update-ZoomStatusTooltips } catch {} }
+    if (-not $KeepVisuals) { try { Update-ZoomStatusTooltips } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusMonitoring #1' "Zoom: ignored error in Start-ZoomStatusMonitoring #1 - $($_.Exception.Message)" 300 } } }
 
     # Stop any existing timer before (re)starting
     if ($script:ZoomStatusTimer) {
-        try { $script:ZoomStatusTimer.Stop(); $script:ZoomStatusTimer.Dispose() } catch {}
+        try { $script:ZoomStatusTimer.Stop(); $script:ZoomStatusTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusMonitoring #2' "Zoom: ignored error in Start-ZoomStatusMonitoring #2 - $($_.Exception.Message)" 300 } }
         $script:ZoomStatusTimer = $null
     }
 
@@ -5313,7 +5313,7 @@ function Start-ZoomStatusMonitoring {
     $script:ZoomStatusTimer.Interval = 5000
     $script:ZoomStatusTimer.Add_Tick({
             if ($script:ShuttingDown) { $script:ZoomStatusTimer.Stop(); return }
-            try { Start-ZoomStatusRunspace } catch {}
+            try { Start-ZoomStatusRunspace } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomStatusMonitoring (ZoomStatusTimer Tick) #1' "Zoom: ignored error in Start-ZoomStatusMonitoring (ZoomStatusTimer Tick) #1 - $($_.Exception.Message)" 300 } }
         })
     $script:ZoomStatusTimer.Start()
     Log "Zoom status monitoring started (polling every 5 s)"
@@ -5325,7 +5325,7 @@ function Stop-ZoomStatusMonitoring {
             $script:ZoomStatusTimer.Stop()
             $script:ZoomStatusTimer.Dispose()
         }
-        catch {}
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomStatusMonitoring #1' "Zoom: ignored error in Stop-ZoomStatusMonitoring #1 - $($_.Exception.Message)" 300 } }
         $script:ZoomStatusTimer = $null
         Log "Zoom status monitoring stopped"
     }
@@ -5509,7 +5509,7 @@ function Stop-ZoomAutoAdmitForNow {
     $script:_waitingRoomUserStopped = $true
     $script:_waitingRoomAutoAdmitStarted = $false
     $script:_waitingRoomHasUnknownWaiting = $false
-    try { Update-ZoomAdmitButtonVisual -Armed $false } catch {}
+    try { Update-ZoomAdmitButtonVisual -Armed $false } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-ZoomAutoAdmitForNow #1' "Zoom: ignored error in Stop-ZoomAutoAdmitForNow #1 - $($_.Exception.Message)" 300 } }
     Log 'Zoom Auto-Admit: stopped by user (click the Admit button to start it again)'
 }
 
@@ -5639,14 +5639,14 @@ function Start-AdmitHeartbeat {
                     $btnAdmit.Text = 'Admit'
                 }
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AdmitHeartbeat (_admitHeartbeatTimer Tick) #1' "Zoom: ignored error in Start-AdmitHeartbeat (_admitHeartbeatTimer Tick) #1 - $($_.Exception.Message)" 300 } }
         })
     $script:_admitHeartbeatTimer.Start()
 }
 
 function Stop-AdmitHeartbeat {
     if ($script:_admitHeartbeatTimer -and -not $script:_admitHeartbeatTimer.IsDisposed) {
-        try { $script:_admitHeartbeatTimer.Stop(); $script:_admitHeartbeatTimer.Dispose() } catch {}
+        try { $script:_admitHeartbeatTimer.Stop(); $script:_admitHeartbeatTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-AdmitHeartbeat #1' "Zoom: ignored error in Stop-AdmitHeartbeat #1 - $($_.Exception.Message)" 300 } }
     }
     $script:_admitHeartbeatTimer = $null
     if ($btnAdmit) { $btnAdmit.Text = 'Admit' }
@@ -5694,7 +5694,7 @@ function Start-WaitingRoomRunspace {
         $script:_waitingRoomPS = $null
         $script:_waitingRoomAsyncResult = $null
         if ($script:_waitingRoomPollTimer -and -not $script:_waitingRoomPollTimer.IsDisposed) {
-            try { $script:_waitingRoomPollTimer.Stop(); $script:_waitingRoomPollTimer.Dispose() } catch {}
+            try { $script:_waitingRoomPollTimer.Stop(); $script:_waitingRoomPollTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-WaitingRoomRunspace #1' "Zoom: ignored error in Start-WaitingRoomRunspace #1 - $($_.Exception.Message)" 300 } }
             $script:_waitingRoomPollTimer = $null
         }
         # No new scan right away: the next ticks are held back by Suspend-ZoomScans. An immediate restart only piled a new full
@@ -6080,7 +6080,7 @@ function Start-WaitingRoomRunspace {
             $pollTimer = $tickSrc   # the function-local $pollTimer is gone once the function returns
             try {
                 if (-not $script:_waitingRoomAsyncResult -or -not $script:_waitingRoomAsyncResult.IsCompleted) { return }
-                try { $pollTimer.Stop(); $pollTimer.Dispose() } catch {}
+                try { $pollTimer.Stop(); $pollTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-WaitingRoomRunspace (pollTimer Tick) #1' "Zoom: ignored error in Start-WaitingRoomRunspace (pollTimer Tick) #1 - $($_.Exception.Message)" 300 } }
                 if ([object]::ReferenceEquals($script:_waitingRoomPollTimer, $pollTimer)) { $script:_waitingRoomPollTimer = $null }
 
                 $result = $null
@@ -6088,9 +6088,9 @@ function Start-WaitingRoomRunspace {
                     $out = $script:_waitingRoomPS.EndInvoke($script:_waitingRoomAsyncResult)
                     if ($out -and $out.Count -gt 0) { $result = $out[0] }
                 }
-                catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-WaitingRoomRunspace (pollTimer Tick) #2' "Zoom: ignored error in Start-WaitingRoomRunspace (pollTimer Tick) #2 - $($_.Exception.Message)" 300 } }
                 $script:_waitingRoomAsyncResult = $null
-                try { $script:_waitingRoomPS.Dispose() } catch {}
+                try { $script:_waitingRoomPS.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-WaitingRoomRunspace (pollTimer Tick) #3' "Zoom: ignored error in Start-WaitingRoomRunspace (pollTimer Tick) #3 - $($_.Exception.Message)" 300 } }
                 $script:_waitingRoomPS = $null
 
                 # Pause before the next scan, in proportion to how long this one took (see Get-ZoomScanPauseMs). While guests are
@@ -6101,7 +6101,7 @@ function Start-WaitingRoomRunspace {
                 $script:_waitingRoomNextAt = (Get-Date).AddMilliseconds((Get-ZoomWaitingRoomPauseMs $wrScanMs $false))
 
                 if ($result -and $result['UsedHelper']) {
-                    try { if ($result['HelperPid']) { $script:_zoomHelperPids.WaitingRoom = [int]$result['HelperPid'] } } catch {}
+                    try { if ($result['HelperPid']) { $script:_zoomHelperPids.WaitingRoom = [int]$result['HelperPid'] } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-WaitingRoomRunspace (pollTimer Tick) #4' "Zoom: ignored error in Start-WaitingRoomRunspace (pollTimer Tick) #4 - $($_.Exception.Message)" 300 } }
                     if ($result['HelperStartMs']) { Log "Zoom helper (waiting room): started in $($result['HelperStartMs']) ms" }
                     foreach ($hl in @($result['HelperLog'])) { if ($hl) { Log "Zoom helper (waiting room): $hl" } }
                     if ($result['HelperRecovered']) { Log 'Zoom helper (waiting room): the Zoom window was unreadable and is readable again after the helper recreated its UI Automation connection' }
@@ -6235,7 +6235,7 @@ function Start-WaitingRoomMonitoring {
                 Log "Zoom Auto-Admit: Waiting Room monitor stopped (feature disabled in Settings)"
                 return
             }
-            try { Start-WaitingRoomRunspace } catch {}
+            try { Start-WaitingRoomRunspace } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-WaitingRoomMonitoring (WaitingRoomMonitorTimer Tick) #1' "Zoom: ignored error in Start-WaitingRoomMonitoring (WaitingRoomMonitorTimer Tick) #1 - $($_.Exception.Message)" 300 } }
         })
     $script:WaitingRoomMonitorTimer.Start()
     Log "Zoom Auto-Admit: Waiting Room monitor started (polling every 3 s)"
@@ -6243,7 +6243,7 @@ function Start-WaitingRoomMonitoring {
 
 function Stop-WaitingRoomMonitoring {
     if ($script:WaitingRoomMonitorTimer -and -not $script:WaitingRoomMonitorTimer.IsDisposed) {
-        try { $script:WaitingRoomMonitorTimer.Stop() } catch {}
+        try { $script:WaitingRoomMonitorTimer.Stop() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-WaitingRoomMonitoring #1' "Zoom: ignored error in Stop-WaitingRoomMonitoring #1 - $($_.Exception.Message)" 300 } }
     }
     $script:_waitingRoomAutoAdmitStarted = $false
     $script:_waitingRoomHasUnknownWaiting = $false
@@ -6257,7 +6257,7 @@ function Stop-WaitingRoomMonitoring {
 function Start-ZoomJoinWatchdog {
     # Zoom sometimes takes the Join click but never opens the meeting window (seen: 2 minutes of "no_window" until the
     # operator pressed Join Zoom again). 60 s after the click, with still no meeting window, join once more by itself.
-    try { if ($script:_joinWatchTimer) { $script:_joinWatchTimer.Stop(); $script:_joinWatchTimer.Dispose() } } catch {}
+    try { if ($script:_joinWatchTimer) { $script:_joinWatchTimer.Stop(); $script:_joinWatchTimer.Dispose() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinWatchdog #1' "Zoom: ignored error in Start-ZoomJoinWatchdog #1 - $($_.Exception.Message)" 300 } }
     $t = New-Object System.Windows.Forms.Timer
     $t.Interval = 60000
     $t.Add_Tick({
@@ -6271,7 +6271,7 @@ function Start-ZoomJoinWatchdog {
                 Log 'Zoom Join: no meeting window 60 s after Join was clicked - joining again (once)'
                 Start-ZoomJoinMeeting
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinWatchdog (t Tick) #1' "Zoom: ignored error in Start-ZoomJoinWatchdog (t Tick) #1 - $($_.Exception.Message)" 300 } }
         })
     $script:_joinWatchTimer = $t
     $t.Start()
@@ -6302,7 +6302,7 @@ function Start-ZoomJoinMeeting {
                 $script:sbLeft.Text = "Launching Zoom..." 
             } 
         }
-        catch {}
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting #1' "Zoom: ignored error in Start-ZoomJoinMeeting #1 - $($_.Exception.Message)" 300 } }
         
         # Note: We don't need to manually start Zoom - the URL scheme will handle this
         
@@ -6312,7 +6312,7 @@ function Start-ZoomJoinMeeting {
                 $script:sbLeft.Text = "Joining meeting directly..." 
             } 
         }
-        catch {}
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting #2' "Zoom: ignored error in Start-ZoomJoinMeeting #2 - $($_.Exception.Message)" 300 } }
         
         # Use Zoom URL scheme for direct meeting join (much more reliable!)
         # Strip spaces from meeting ID — spaces in confno= break the URL on some systems
@@ -6586,7 +6586,7 @@ public static class AjWin {
                             default { Log "Auto-Join: $($script:_autoJoinShared.Result)" }
                         }
                     }
-                    catch { try { $script:_autoJoinClickTimer.Stop(); $script:_autoJoinClickTimer.Dispose() } catch {} }
+                    catch { try { $script:_autoJoinClickTimer.Stop(); $script:_autoJoinClickTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting (_autoJoinClickTimer Tick) #1' "Zoom: ignored error in Start-ZoomJoinMeeting (_autoJoinClickTimer Tick) #1 - $($_.Exception.Message)" 300 } } }
                 })
             $script:_autoJoinClickTimer.Start()
 
@@ -6609,7 +6609,7 @@ public static class AjWin {
                         $script:ZoomStatusTimer.Stop()
                         $script:ZoomStatusTimer.Dispose()
                     }
-                    catch {}
+                    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting #3' "Zoom: ignored error in Start-ZoomJoinMeeting #3 - $($_.Exception.Message)" 300 } }
                     $script:ZoomStatusTimer = $null
                 }
 
@@ -6629,12 +6629,12 @@ public static class AjWin {
 
                             # Increment attempt counter (stored in Tag)
                             $attempt = 0
-                            try { if ($null -ne $src.Tag) { $attempt = [int]$src.Tag } } catch {}
+                            try { if ($null -ne $src.Tag) { $attempt = [int]$src.Tag } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting (ZoomStatusTimer Tick) #1' "Zoom: ignored error in Start-ZoomJoinMeeting (ZoomStatusTimer Tick) #1 - $($_.Exception.Message)" 300 } }
                             $attempt++
                             $src.Tag = $attempt
 
                             # Refresh Zoom status (reuses persistent runspace — near-instant)
-                            try { Start-ZoomStatusRunspace -Force } catch {}
+                            try { Start-ZoomStatusRunspace -Force } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting (ZoomStatusTimer Tick) #2' "Zoom: ignored error in Start-ZoomJoinMeeting (ZoomStatusTimer Tick) #2 - $($_.Exception.Message)" 300 } }
 
                             # Stop if we already detected a participant or we've tried enough times
                             if ($script:ZoomParticipantFound -or $attempt -ge 10) {
@@ -6645,16 +6645,16 @@ public static class AjWin {
                                 # ALWAYS. It used to be restored only when the participant was NOT found: a fast join
                                 # (participant found within these 10 s) left the app with no Zoom polling at all, so the
                                 # Participants/Polls retries, the startup line and the mic/cam buttons never updated again.
-                                try { Start-ZoomStatusMonitoring -KeepVisuals:([bool]$script:ZoomParticipantFound) } catch {}
+                                try { Start-ZoomStatusMonitoring -KeepVisuals:([bool]$script:ZoomParticipantFound) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting (ZoomStatusTimer Tick) #3' "Zoom: ignored error in Start-ZoomJoinMeeting (ZoomStatusTimer Tick) #3 - $($_.Exception.Message)" 300 } }
                             }
                         }
-                        catch {}
+                        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting (ZoomStatusTimer Tick) #4' "Zoom: ignored error in Start-ZoomJoinMeeting (ZoomStatusTimer Tick) #4 - $($_.Exception.Message)" 300 } }
                     })
 
                 $script:ZoomStatusTimer.Start()
                 Log "Zoom Join: scheduled post-join Zoom status checks (up to ~10 seconds)."  # Updated timing description
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting #4' "Zoom: ignored error in Start-ZoomJoinMeeting #4 - $($_.Exception.Message)" 300 } }
             
             # Update status
             try { 
@@ -6662,7 +6662,7 @@ public static class AjWin {
                     $script:sbLeft.Text = "Joined meeting successfully" 
                 } 
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting #5' "Zoom: ignored error in Start-ZoomJoinMeeting #5 - $($_.Exception.Message)" 300 } }
         }
         catch {
             Log "Error launching Zoom URL: $_"
@@ -6680,7 +6680,7 @@ public static class AjWin {
                 $script:sbLeft.Text = "Ready" 
             } 
         }
-        catch {}
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinMeeting #6' "Zoom: ignored error in Start-ZoomJoinMeeting #6 - $($_.Exception.Message)" 300 } }
     }
 }
 
@@ -6711,7 +6711,7 @@ function Start-ZoomJoinOrRefresh {
         # refreshing the status would only repeat that, so send the meeting link again (Zoom brings the meeting forward or joins again)
         Log "Zoom Join/Refresh: the meeting window is open but its controls cannot be read - sending the meeting link again"
         $script:_zoomUnreadableSince = $null
-        try { Reset-ZoomMeetingPanelState } catch {}
+        try { Reset-ZoomMeetingPanelState } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinOrRefresh #1' "Zoom: ignored error in Start-ZoomJoinOrRefresh #1 - $($_.Exception.Message)" 300 } }
         $script:_joinWatchdogUsed = $false
         Start-ZoomStartup 'run'
         Start-ZoomJoinMeeting
@@ -6728,13 +6728,13 @@ function Start-ZoomJoinOrRefresh {
                 $btnZoomCamera.BackColor = [Drawing.Color]::FromArgb(80, 80, 180)
             }
         }
-        catch {}
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinOrRefresh #2' "Zoom: ignored error in Start-ZoomJoinOrRefresh #2 - $($_.Exception.Message)" 300 } }
         Start-ZoomStatusRunspace -Force
     }
     else {
         # No active meeting window (Zoom closed or idle): join via URL scheme
         Log "Zoom Join/Refresh: No active Zoom meeting window - joining meeting via URL"
-        try { Reset-ZoomMeetingPanelState } catch {}
+        try { Reset-ZoomMeetingPanelState } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-ZoomJoinOrRefresh #3' "Zoom: ignored error in Start-ZoomJoinOrRefresh #3 - $($_.Exception.Message)" 300 } }
         $script:_joinWatchdogUsed = $false
         Start-ZoomStartup 'run'
         Start-ZoomJoinMeeting

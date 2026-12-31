@@ -125,8 +125,8 @@ function Find-XAirByBroadcast {
 
         $ep24 = New-Object System.Net.IPEndPoint([System.Net.IPAddress]::Broadcast, 10024)
         $ep23 = New-Object System.Net.IPEndPoint([System.Net.IPAddress]::Broadcast, 10023)
-        try { [void]$udp.Send($oscInfo, $oscInfo.Length, $ep24) } catch {}
-        try { [void]$udp.Send($oscXinfo, $oscXinfo.Length, $ep23) } catch {}
+        try { [void]$udp.Send($oscInfo, $oscInfo.Length, $ep24) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Find-XAirByBroadcast #1' "Mixer: ignored error in Find-XAirByBroadcast #1 - $($_.Exception.Message)" 300 } }
+        try { [void]$udp.Send($oscXinfo, $oscXinfo.Length, $ep23) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Find-XAirByBroadcast #2' "Mixer: ignored error in Find-XAirByBroadcast #2 - $($_.Exception.Message)" 300 } }
 
         if ($ProgressCallback) { & $ProgressCallback '255.255.255.255 (broadcast)' 0 }
 
@@ -147,8 +147,8 @@ function Find-XAirByBroadcast {
             Start-Sleep -Milliseconds 50
         }
     }
-    catch { }
-    finally { try { $udp.Close() } catch {} }
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Find-XAirByBroadcast #3' "Mixer: ignored error in Find-XAirByBroadcast #3 - $($_.Exception.Message)" 300 } }
+    finally { try { $udp.Close() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Find-XAirByBroadcast #4' "Mixer: ignored error in Find-XAirByBroadcast #4 - $($_.Exception.Message)" 300 } } }
     return $null
 }
 
@@ -251,7 +251,7 @@ function Test-XAirDevice {
             }
         }
         finally {
-            try { $udpClient.Close() } catch {}
+            try { $udpClient.Close() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-XAirDevice #1' "Mixer: ignored error in Test-XAirDevice #1 - $($_.Exception.Message)" 300 } }
         }
         
         return $false
@@ -293,7 +293,7 @@ function Find-XAirByARP {
             }
         }
     }
-    catch { }
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Find-XAirByARP #1' "Mixer: ignored error in Find-XAirByARP #1 - $($_.Exception.Message)" 300 } }
     return $null
 }
 
@@ -330,11 +330,11 @@ function Find-XAirBySubnetScan {
                     $udp.Close()
                     return $testIp
                 }
-                catch { }
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Find-XAirBySubnetScan #1' "Mixer: ignored error in Find-XAirBySubnetScan #1 - $($_.Exception.Message)" 300 } }
             }
         }
     }
-    catch { }
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Find-XAirBySubnetScan #2' "Mixer: ignored error in Find-XAirBySubnetScan #2 - $($_.Exception.Message)" 300 } }
     return $null
 }
 
@@ -379,7 +379,7 @@ function Test-MixerPing {
             }
         }
         finally {
-            try { $udpClient.Close() } catch {}
+            try { $udpClient.Close() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Test-MixerPing #1' "Mixer: ignored error in Test-MixerPing #1 - $($_.Exception.Message)" 300 } }
         }
     }
     catch {
@@ -403,10 +403,10 @@ function Get-XrPingOnline([string]$Ip) {
     $p = $script:_xrPing
     try {
         if (-not $p.Udp -or $p.Ip -ne $Ip) {
-            try { if ($p.Udp) { $p.Udp.Close() } } catch {}
+            try { if ($p.Udp) { $p.Udp.Close() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-XrPingOnline #1' "Mixer: ignored error in Get-XrPingOnline #1 - $($_.Exception.Message)" 300 } }
             $u = New-Object System.Net.Sockets.UdpClient 0
             # Ignore "port unreachable" replies (they would make the next Receive throw)
-            try { [void]$u.Client.IOControl(-1744830452, [byte[]](0, 0, 0, 0), $null) } catch {}
+            try { [void]$u.Client.IOControl(-1744830452, [byte[]](0, 0, 0, 0), $null) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-XrPingOnline #2' "Mixer: ignored error in Get-XrPingOnline #2 - $($_.Exception.Message)" 300 } }
             $p.Udp = $u; $p.Ip = $Ip; $p.LastPong = [datetime]::MinValue; $p.Started = [datetime]::Now
         }
         $u = $p.Udp
@@ -419,7 +419,7 @@ function Get-XrPingOnline([string]$Ip) {
             catch { break }
         }
         $msg = [byte[]](47, 105, 110, 102, 111, 0, 0, 0)
-        try { [void]$u.Send($msg, $msg.Length, $Ip, 10024) } catch {}
+        try { [void]$u.Send($msg, $msg.Length, $Ip, 10024) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-XrPingOnline #3' "Mixer: ignored error in Get-XrPingOnline #3 - $($_.Exception.Message)" 300 } }
     }
     catch { return $false }
     if (([datetime]::Now - $p.LastPong).TotalSeconds -le 4) { return $true }
@@ -495,9 +495,9 @@ function Start-XrDiscoveryBg {
                     $res = $d.PS.EndInvoke($d.Async)
                     if ($res -and $res.Count -gt 0 -and $res[0]) { $ip = [string]$res[0].Ip; $via = [string]$res[0].Via }
                 }
-                catch {}
-                try { $d.PS.Dispose() } catch {}
-                try { $d.RS.Close(); $d.RS.Dispose() } catch {}
+                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-XrDiscoveryBg (t Tick) #1' "Mixer: ignored error in Start-XrDiscoveryBg (t Tick) #1 - $($_.Exception.Message)" 300 } }
+                try { $d.PS.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-XrDiscoveryBg (t Tick) #2' "Mixer: ignored error in Start-XrDiscoveryBg (t Tick) #2 - $($_.Exception.Message)" 300 } }
+                try { $d.RS.Close(); $d.RS.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-XrDiscoveryBg (t Tick) #3' "Mixer: ignored error in Start-XrDiscoveryBg (t Tick) #3 - $($_.Exception.Message)" 300 } }
                 $script:_xrDisc = $null
                 if ($d.OnDone) { try { & $d.OnDone $ip $via } catch { Log "XR discovery: result handler error: $_" } }
             })
@@ -537,7 +537,7 @@ function Start-XrBroadcastRetry {
 }
 function Stop-XrBroadcastRetry {
     if ($script:_xrBroadcastRetryTimer) {
-        try { $script:_xrBroadcastRetryTimer.Stop(); $script:_xrBroadcastRetryTimer.Dispose() } catch {}
+        try { $script:_xrBroadcastRetryTimer.Stop(); $script:_xrBroadcastRetryTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-XrBroadcastRetry #1' "Mixer: ignored error in Stop-XrBroadcastRetry #1 - $($_.Exception.Message)" 300 } }
         $script:_xrBroadcastRetryTimer = $null
     }
     $script:_xrRetryBusy = $false
@@ -558,7 +558,7 @@ function Set-XrPanelOnlineLabel([bool]$online, [string]$ip) {
         if ($l.Text -ne $txt) { $l.Text = $txt }
         if ($l.ForeColor -ne $c) { $l.ForeColor = $c }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Set-XrPanelOnlineLabel #1' "Mixer: ignored error in Set-XrPanelOnlineLabel #1 - $($_.Exception.Message)" 300 } }
 }
 
 $script:_xrWasOnline = $false           # tracks previous online state for fader re-sync on reconnect
@@ -596,7 +596,7 @@ function Update-XrStatus {
         if (-not $ipOk) {
             $sbXR.Text = "XR: Offline"
             $sbXR.Image = $bmpRed
-            try { if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) { $script:_mixerPanel.Text = "XR Mixer Panel  |  $ip  |  XR: Offline ✗" } } catch {}
+            try { if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) { $script:_mixerPanel.Text = "XR Mixer Panel  |  $ip  |  XR: Offline ✗" } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-XrStatus #1' "Mixer: ignored error in Update-XrStatus #1 - $($_.Exception.Message)" 300 } }
             Set-XrPanelOnlineLabel $false $ip
 
             # Track when it first went offline
@@ -614,7 +614,7 @@ function Update-XrStatus {
                 $script:Cfg.XR.XRMixerEnabled) {
                 $script:_xrRuntimeScanDone = $true
                 Log "Mixer offline 10s — running background scan..."
-                try { Start-AutoScanAsync } catch {}
+                try { Start-AutoScanAsync } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-XrStatus #2' "Mixer: ignored error in Update-XrStatus #2 - $($_.Exception.Message)" 300 } }
             }
             return
         }
@@ -631,21 +631,21 @@ function Update-XrStatus {
             Log "Mixer reconnected ✓ — syncing faders"
             # The Mixer Panel may have been opened before any mixer IP was known: start the meter receiver now
             if (-not $script:XrMeterUdp) {
-                try { if (Start-XrMeterReceiver) { $script:XrMeterTimer.Start(); Log "XR meter receiver started after the mixer came online" } } catch {}
+                try { if (Start-XrMeterReceiver) { $script:XrMeterTimer.Start(); Log "XR meter receiver started after the mixer came online" } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-XrStatus #3' "Mixer: ignored error in Update-XrStatus #3 - $($_.Exception.Message)" 300 } }
             }
-            try { Sync-XrMixerFaders } catch {}
+            try { Sync-XrMixerFaders } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-XrStatus #4' "Mixer: ignored error in Update-XrStatus #4 - $($_.Exception.Message)" 300 } }
         }
 
         if ($port -ne 10024 -and $port -gt 0) {
             # Warn if using a non-standard port (common XR OSC port is 10024)
             $sbXR.Text = "XR: Online (IP) — Port $port?"
             $sbXR.Image = $bmpOrange
-            try { if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) { $script:_mixerPanel.Text = "XR Mixer Panel  |  $ip  |  XR: Online ✓" } } catch {}
+            try { if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) { $script:_mixerPanel.Text = "XR Mixer Panel  |  $ip  |  XR: Online ✓" } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-XrStatus #5' "Mixer: ignored error in Update-XrStatus #5 - $($_.Exception.Message)" 300 } }
         }
         else {
             $sbXR.Text = "XR: Online"
             $sbXR.Image = $bmpGreen
-            try { if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) { $script:_mixerPanel.Text = "XR Mixer Panel  |  $ip  |  XR: Online ✓" } } catch {}
+            try { if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) { $script:_mixerPanel.Text = "XR Mixer Panel  |  $ip  |  XR: Online ✓" } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-XrStatus #6' "Mixer: ignored error in Update-XrStatus #6 - $($_.Exception.Message)" 300 } }
         }
     }
     catch {
@@ -655,7 +655,7 @@ function Update-XrStatus {
                 $sbXR.Image = $bmpRed
             }
         }
-        catch {}
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Update-XrStatus #7' "Mixer: ignored error in Update-XrStatus #7 - $($_.Exception.Message)" 300 } }
     }
     finally {
         $script:_xrBusy = $false
@@ -746,7 +746,7 @@ function Start-XrMeterReceiver {
         $mixerPort = [int]$script:Cfg.XR.OscPort   # 10024
         
         if ($script:XrMeterUdp) {
-            try { $script:XrMeterUdp.Close() } catch { }
+            try { $script:XrMeterUdp.Close() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-XrMeterReceiver #1' "Mixer: ignored error in Start-XrMeterReceiver #1 - $($_.Exception.Message)" 300 } }
         }
         
         # 🔑 CRITICAL: Bind to ANY LOCAL PORT (ephemeral port)
@@ -800,7 +800,7 @@ function Start-XrMeterReceiver {
                             Register-XrMeterSubscription | Out-Null
                         }
                     }
-                    catch { }
+                    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-XrMeterReceiver (XrKeepaliveTimer Tick) #1' "Mixer: ignored error in Start-XrMeterReceiver (XrKeepaliveTimer Tick) #1 - $($_.Exception.Message)" 300 } }
                 })
         }
         $script:XrKeepaliveTimer.Start()
@@ -886,7 +886,7 @@ function Stop-XrMeterReceiver {
             $script:XrKeepaliveTimer.Stop()
             $script:XrKeepaliveTimer = $null
         }
-        catch { }
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-XrMeterReceiver #1' "Mixer: ignored error in Stop-XrMeterReceiver #1 - $($_.Exception.Message)" 300 } }
     }
     if ($script:XrMeterUdp) {
         try {
@@ -894,7 +894,7 @@ function Stop-XrMeterReceiver {
             $script:XrMeterUdp = $null
             Log "XR12 meter receiver stopped"
         }
-        catch { }
+        catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Stop-XrMeterReceiver #2' "Mixer: ignored error in Stop-XrMeterReceiver #2 - $($_.Exception.Message)" 300 } }
     }
 }
 
@@ -1141,7 +1141,7 @@ function Receive-XrMeterPackets {
                                             $fl.Text = if ($fval -lt 0.001) { "-inf" } else { ("{0:F1}" -f [double](ConvertTo-Decibels $fval)) + "dB" }
                                         }
                                     }
-                                    catch {}
+                                    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Receive-XrMeterPackets #1' "Mixer: ignored error in Receive-XrMeterPackets #1 - $($_.Exception.Message)" 300 } }
                                     $script:_mixerUpdating = $false
                                 }
                                 # Sync ON button highlight based on fader position
@@ -1176,7 +1176,7 @@ function Receive-XrMeterPackets {
                                             $fl.Text = if ($fval -lt 0.001) { "-inf" } else { ("{0:F1}" -f [double](ConvertTo-Decibels $fval)) + "dB" }
                                         }
                                     }
-                                    catch {}
+                                    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Receive-XrMeterPackets #2' "Mixer: ignored error in Receive-XrMeterPackets #2 - $($_.Exception.Message)" 300 } }
                                     $script:_mixerUpdating = $false
                                 }
                                 # Sync master ON button highlight based on fader position
@@ -1207,7 +1207,7 @@ function Receive-XrMeterPackets {
         }
         # Decode the newest meter packet of each bank (the compiled helper kept only those)
         foreach ($mk in @($latestMeter.Keys)) {
-            try { Update-XrMeterLevelsFromPacket $latestMeter[$mk] } catch {}
+            try { Update-XrMeterLevelsFromPacket $latestMeter[$mk] } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Receive-XrMeterPackets #3' "Mixer: ignored error in Receive-XrMeterPackets #3 - $($_.Exception.Message)" 300 } }
         }
     }
     catch {
@@ -1435,8 +1435,8 @@ function Start-AutoMode {
                         $mediaLast = if ($script:_autoModeLastDB.Contains($mediaCh)) { [double]$script:_autoModeLastDB[$mediaCh] } else { -90.0 }
                         if ([Math]::Abs($mediaLast - $highDB) -gt 0.1) {
                             $linHigh = ConvertTo-LinearFader $highDB
-                            try { Write-XrFaderPosition $mediaCh $linHigh } catch {}
-                            try { Update-AutoModeFaderDisplay $mediaCh $highDB } catch {}
+                            try { Write-XrFaderPosition $mediaCh $linHigh } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AutoMode (_autoModeTimer Tick) #1' "Mixer: ignored error in Start-AutoMode (_autoModeTimer Tick) #1 - $($_.Exception.Message)" 300 } }
+                            try { Update-AutoModeFaderDisplay $mediaCh $highDB } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AutoMode (_autoModeTimer Tick) #2' "Mixer: ignored error in Start-AutoMode (_autoModeTimer Tick) #2 - $($_.Exception.Message)" 300 } }
                             $script:_autoModeLastDB[$mediaCh] = $highDB
                         }
                     }
@@ -1460,7 +1460,7 @@ function Start-AutoMode {
                                     Update-AutoModeFaderDisplay $am_ch $highDB
                                     $script:_autoModeLastDB[$am_ch] = $highDB
                                 }
-                                catch {}
+                                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AutoMode (_autoModeTimer Tick) #3' "Mixer: ignored error in Start-AutoMode (_autoModeTimer Tick) #3 - $($_.Exception.Message)" 300 } }
                             }
                         }
                         elseif ($inHold) {
@@ -1481,7 +1481,7 @@ function Start-AutoMode {
                                         $script:_autoModeLastDB[$am_ch] = $targetDB
                                     }
                                 }
-                                catch {}
+                                catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AutoMode (_autoModeTimer Tick) #4' "Mixer: ignored error in Start-AutoMode (_autoModeTimer Tick) #4 - $($_.Exception.Message)" 300 } }
                             }
                         }
                     }
@@ -1628,7 +1628,7 @@ function Start-AutoScanCheck {
         # Test current IP
         Log "Auto-scan: Testing current XR IP: $currentIP"
         $isOnline = $false
-        try { $isOnline = Test-MixerPing -Ip $currentIP } catch {}
+        try { $isOnline = Test-MixerPing -Ip $currentIP } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Start-AutoScanCheck #1' "Mixer: ignored error in Start-AutoScanCheck #1 - $($_.Exception.Message)" 300 } }
         
         if ($isOnline) {
             Log "Auto-scan: Current XR IP is online, no scan needed"
@@ -1781,7 +1781,7 @@ function Sync-MixerToShell {
         }
         if ($m.Top -ne $newTop -or $m.Height -ne $newH) { $m.SetBounds($m.Left, $newTop, $m.Width, $newH) }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Sync-MixerToShell #1' "Mixer: ignored error in Sync-MixerToShell #1 - $($_.Exception.Message)" 300 } }
 }
 
 # ---- XR mixer size selector (S / M / L / Auto Fit) ----
@@ -1789,7 +1789,7 @@ function Sync-MixerToShell {
 # the largest of those that fits to the left of the main window. Until the first choice the mixer follows the main app's level, as it always did.
 function Get-XrMixerSizeLevel {
     $raw = $null
-    try { $raw = $script:Cfg.XR.MixerSizeLevel } catch {}
+    try { $raw = $script:Cfg.XR.MixerSizeLevel } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Get-XrMixerSizeLevel #1' "Mixer: ignored error in Get-XrMixerSizeLevel #1 - $($_.Exception.Message)" 300 } }
     $lv = -1
     if ($null -ne $raw) { try { $lv = [int]$raw } catch { $lv = -1 } }
     if ($lv -lt 0 -or $lv -gt 3) { $lv = if ($null -ne $script:_uiScaleLevel) { [Math]::Min(2, [Math]::Max(0, [int]$script:_uiScaleLevel)) } else { 0 } }
@@ -1824,8 +1824,8 @@ function Get-XrMixerAutoFitScale([int]$MainLeft, $WorkArea, [int]$BaseHeight = 0
 function Set-XrMixerSizeLevel([int]$Level) {
     if ($Level -lt 0 -or $Level -gt 3) { return }
     $script:Cfg.XR.MixerSizeLevel = $Level
-    try { Save-Settings | Out-Null } catch {}
-    try { if ($script:_mixBtnSize -and -not $script:_mixBtnSize.IsDisposed) { $script:_mixBtnSize.Text = Get-XrMixerSizeLetter $Level } } catch {}
+    try { Save-Settings | Out-Null } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Set-XrMixerSizeLevel #1' "Mixer: ignored error in Set-XrMixerSizeLevel #1 - $($_.Exception.Message)" 300 } }
+    try { if ($script:_mixBtnSize -and -not $script:_mixBtnSize.IsDisposed) { $script:_mixBtnSize.Text = Get-XrMixerSizeLetter $Level } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Set-XrMixerSizeLevel #2' "Mixer: ignored error in Set-XrMixerSizeLevel #2 - $($_.Exception.Message)" 300 } }
     Log "Mixer size: $(Get-XrMixerSizeLetter $Level) selected"
     if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) {
         try {
@@ -1837,7 +1837,7 @@ function Set-XrMixerSizeLevel([int]$Level) {
                     $script:_mixSizeReopenTimer.Stop()
                     $script:_mixSizeReopenTimer.Dispose()
                     $script:_mixerReopeningForScale = $false
-                    try { Show-MixerPanel } catch {}
+                    try { Show-MixerPanel } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Set-XrMixerSizeLevel (_mixSizeReopenTimer Tick) #1' "Mixer: ignored error in Set-XrMixerSizeLevel (_mixSizeReopenTimer Tick) #1 - $($_.Exception.Message)" 300 } }
                 })
             $script:_mixSizeReopenTimer.Start()
         }
@@ -1852,7 +1852,7 @@ function Show-XrMixerSizeMenu {
     if (-not $btn -or $btn.IsDisposed) { return }
     if ($script:_mixSizeMenu -and -not $script:_mixSizeMenu.IsDisposed) {
         if ($script:_mixSizeMenu.Visible) { return }
-        try { $script:_mixSizeMenu.Dispose() } catch {}
+        try { $script:_mixSizeMenu.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-XrMixerSizeMenu #1' "Mixer: ignored error in Show-XrMixerSizeMenu #1 - $($_.Exception.Message)" 300 } }
     }
     $menu = New-Object System.Windows.Forms.ContextMenuStrip
     $names = @('Small', 'Medium', 'Large', 'Auto Fit')
@@ -1871,7 +1871,7 @@ function Show-XrMixerSizeMenu {
     }
     $script:_mixSizeMenu = $menu
     $script:_mixSizeOutSince = $null
-    if ($script:_mixSizeHoverTimer) { try { $script:_mixSizeHoverTimer.Stop(); $script:_mixSizeHoverTimer.Dispose() } catch {} }
+    if ($script:_mixSizeHoverTimer) { try { $script:_mixSizeHoverTimer.Stop(); $script:_mixSizeHoverTimer.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-XrMixerSizeMenu #2' "Mixer: ignored error in Show-XrMixerSizeMenu #2 - $($_.Exception.Message)" 300 } } }
     $script:_mixSizeHoverTimer = New-Object System.Windows.Forms.Timer
     $script:_mixSizeHoverTimer.Interval = 250
     $script:_mixSizeHoverTimer.Add_Tick({
@@ -1883,9 +1883,9 @@ function Show-XrMixerSizeMenu {
                 if (-not $script:_mixSizeOutSince) { $script:_mixSizeOutSince = Get-Date; return }
                 if (((Get-Date) - $script:_mixSizeOutSince).TotalMilliseconds -ge 500) { $script:_mixSizeHoverTimer.Stop(); $m.Close() }
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-XrMixerSizeMenu (_mixSizeHoverTimer Tick) #1' "Mixer: ignored error in Show-XrMixerSizeMenu (_mixSizeHoverTimer Tick) #1 - $($_.Exception.Message)" 300 } }
         })
-    $menu.Add_Closed({ try { $script:_mixSizeHoverTimer.Stop() } catch {} })
+    $menu.Add_Closed({ try { $script:_mixSizeHoverTimer.Stop() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-XrMixerSizeMenu (menu Closed) #1' "Mixer: ignored error in Show-XrMixerSizeMenu (menu Closed) #1 - $($_.Exception.Message)" 300 } } })
     $menu.Show($btn, 0, $btn.Height)
     $script:_mixSizeHoverTimer.Start()
 }
@@ -1893,7 +1893,7 @@ function Show-XrMixerSizeMenu {
 function Show-MixerPanel {
     # Bring to front if already open
     if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) {
-        try { $script:_mixerPanel.BringToFront(); $script:_mixerPanel.Activate() } catch {}
+        try { $script:_mixerPanel.BringToFront(); $script:_mixerPanel.Activate() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel #1' "Mixer: ignored error in Show-MixerPanel #1 - $($_.Exception.Message)" 300 } }
         return
     }
 
@@ -1950,7 +1950,7 @@ function Show-MixerPanel {
             $shellScreenRef = New-Object System.Drawing.Point ($mainLeft + 10), ($mainTop + 10)
         }
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel #2' "Mixer: ignored error in Show-MixerPanel #2 - $($_.Exception.Message)" 300 } }
     if ($mainBaseH -le 0) { $mainBaseH = [int][Math]::Round($mainFormH / $mainScaleNow) }
     $fitArea = try {
         if ($shellScreenRef) { [System.Windows.Forms.Screen]::FromPoint($shellScreenRef).WorkingArea }
@@ -2002,7 +2002,7 @@ function Show-MixerPanel {
     try {
         $frmM.GetType().GetProperty('DoubleBuffered', [System.Reflection.BindingFlags]'NonPublic,Instance').SetValue($frmM, $true)
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel #3' "Mixer: ignored error in Show-MixerPanel #3 - $($_.Exception.Message)" 300 } }
     $frmM.Size = [System.Drawing.Size]::new($FRM_W, $FRM_H)
     $frmM.MinimumSize = [System.Drawing.Size]::new([int][Math]::Round(640 * $sc), [int][Math]::Round(400 * $sc))
     $frmM.ShowInTaskbar = $false
@@ -2029,7 +2029,7 @@ function Show-MixerPanel {
 
     # Cached meter brushes (fixed colors) — reused across all Paint ticks to avoid a GDI leak
     # from allocating new SolidBrush objects on every ~100ms repaint of every strip
-    if ($script:_meterBrushes) { foreach ($mb in $script:_meterBrushes.Values) { try { $mb.Dispose() } catch {} } }
+    if ($script:_meterBrushes) { foreach ($mb in $script:_meterBrushes.Values) { try { $mb.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel #4' "Mixer: ignored error in Show-MixerPanel #4 - $($_.Exception.Message)" 300 } } } }
     $script:_meterBrushes = @{
         BgBlack   = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(12, 12, 12))
         BgRed     = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(63, 17, 17))
@@ -2138,7 +2138,7 @@ function Show-MixerPanel {
                         $script:Cfg.XR.MixerChannelLabels = $arr
                     }
                     else { $script:Cfg.XR.MixerMasterLabel = $s.Text }
-                    try { Save-Settings | Out-Null } catch {}
+                    try { Save-Settings | Out-Null } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (tbL LostFocus) #1' "Mixer: ignored error in Show-MixerPanel (tbL LostFocus) #1 - $($_.Exception.Message)" 300 } }
                 }
                 # Restore locked appearance
                 $s.ReadOnly = $true
@@ -2507,10 +2507,10 @@ function Show-MixerPanel {
                     $g.DrawLine($tp, $numW, $ly, $w, $ly)
                     $textY = [Math]::Max(0, [Math]::Min($h - 7, $y - 3))
                     $g.DrawString($mk.Label, $sf, $br, 0, $textY)
-                    try { $br.Dispose() } catch {}
+                    try { $br.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (tb Paint) #1' "Mixer: ignored error in Show-MixerPanel (tb Paint) #1 - $($_.Exception.Message)" 300 } }
                 }
-                try { $sf.Dispose() } catch {}
-                try { $tp.Dispose() } catch {}
+                try { $sf.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (tb Paint) #2' "Mixer: ignored error in Show-MixerPanel (tb Paint) #2 - $($_.Exception.Message)" 300 } }
+                try { $tp.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (tb Paint) #3' "Mixer: ignored error in Show-MixerPanel (tb Paint) #3 - $($_.Exception.Message)" 300 } }
                 # --- Handle Y: value 1000 = top, 0 = bottom ---
                 $travel = $h - $hH - 2
                 $hY = 1 + [int]( (1.0 - $val / 1000.0) * $travel )
@@ -2614,7 +2614,7 @@ function Show-MixerPanel {
                 if ($script:_mixerUpdating) { return }
                 $ii = $td.Index; $linear = $newVal / 1000.0
                 if ($ii -lt 9) { Write-XrFaderPosition ($ii + 1) $linear }
-                else { try { Send-XrOsc "/lr/mix/fader" ([single]$linear) } catch {} }
+                else { try { Send-XrOsc "/lr/mix/fader" ([single]$linear) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (tb MouseMove) #1' "Mixer: ignored error in Show-MixerPanel (tb MouseMove) #1 - $($_.Exception.Message)" 300 } } }
                 $fl = $script:_mixerFaderLabels[$ii]
                 if ($fl -and -not $fl.IsDisposed) {
                     $fl.Text = if ($linear -lt 0.001) { "-inf" } else { ("{0:F1}" -f [double](ConvertTo-Decibels $linear)) + "dB" }
@@ -2634,7 +2634,7 @@ function Show-MixerPanel {
                 if ($script:_mixerUpdating) { return }
                 $ii = $td.Index; $linear = $newVal / 1000.0
                 if ($ii -lt 9) { Write-XrFaderPosition ($ii + 1) $linear }
-                else { try { Send-XrOsc "/lr/mix/fader" ([single]$linear) } catch {} }
+                else { try { Send-XrOsc "/lr/mix/fader" ([single]$linear) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (tb MouseWheel) #1' "Mixer: ignored error in Show-MixerPanel (tb MouseWheel) #1 - $($_.Exception.Message)" 300 } } }
                 $fl = $script:_mixerFaderLabels[$ii]
                 if ($fl -and -not $fl.IsDisposed) {
                     $fl.Text = if ($linear -lt 0.001) { "-inf" } else { ("{0:F1}" -f [double](ConvertTo-Decibels $linear)) + "dB" }
@@ -2719,7 +2719,7 @@ function Show-MixerPanel {
                         if ($fl -and -not $fl.IsDisposed) { $fl.Text = "0.0dB" }
                     }
                     else {
-                        try { Send-XrOsc "/lr/mix/fader" $linearVal } catch {}
+                        try { Send-XrOsc "/lr/mix/fader" $linearVal } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnBot1 Click) #1' "Mixer: ignored error in Show-MixerPanel (btnBot1 Click) #1 - $($_.Exception.Message)" 300 } }
                         $fbCtrl = $script:_mixerFaderBars[9]
                         if ($fbCtrl -and -not $fbCtrl.IsDisposed) {
                             $fbCtrl.Tag.Value = 750; $fbCtrl.Invalidate()
@@ -2743,7 +2743,7 @@ function Show-MixerPanel {
                         if ($fl -and -not $fl.IsDisposed) { $fl.Text = "-inf" }
                     }
                     else {
-                        try { Send-XrOsc "/lr/mix/fader" $linearVal } catch {}
+                        try { Send-XrOsc "/lr/mix/fader" $linearVal } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnBot1 Click) #2' "Mixer: ignored error in Show-MixerPanel (btnBot1 Click) #2 - $($_.Exception.Message)" 300 } }
                         $fbCtrl = $script:_mixerFaderBars[9]
                         if ($fbCtrl -and -not $fbCtrl.IsDisposed) {
                             $fbCtrl.Tag.Value = 0; $fbCtrl.Invalidate()
@@ -2842,10 +2842,10 @@ function Show-MixerPanel {
                 $bSr.ForeColor = [System.Drawing.Color]::White
                 # Send mute: /ch/NN/mix/on = 0  (or /lr/mix/on = 0 for master)
                 if ($ii -lt 9) {
-                    try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ii + 1)) ([int]0) } catch {}
+                    try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ii + 1)) ([int]0) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnBot2 MouseDown) #1' "Mixer: ignored error in Show-MixerPanel (btnBot2 MouseDown) #1 - $($_.Exception.Message)" 300 } }
                 }
                 else {
-                    try { Send-XrOsc "/lr/mix/on" ([int]0) } catch {}
+                    try { Send-XrOsc "/lr/mix/on" ([int]0) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnBot2 MouseDown) #2' "Mixer: ignored error in Show-MixerPanel (btnBot2 MouseDown) #2 - $($_.Exception.Message)" 300 } }
                 }
             })
         $btnBot2.Add_MouseUp({
@@ -2858,10 +2858,10 @@ function Show-MixerPanel {
                 $bSr.ForeColor = [System.Drawing.Color]::FromArgb(160, 160, 160)
                 # Send unmute: /ch/NN/mix/on = 1  (or /lr/mix/on = 1 for master)
                 if ($ii -lt 9) {
-                    try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ii + 1)) ([int]1) } catch {}
+                    try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ii + 1)) ([int]1) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnBot2 MouseUp) #1' "Mixer: ignored error in Show-MixerPanel (btnBot2 MouseUp) #1 - $($_.Exception.Message)" 300 } }
                 }
                 else {
-                    try { Send-XrOsc "/lr/mix/on" ([int]1) } catch {}
+                    try { Send-XrOsc "/lr/mix/on" ([int]1) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnBot2 MouseUp) #2' "Mixer: ignored error in Show-MixerPanel (btnBot2 MouseUp) #2 - $($_.Exception.Message)" 300 } }
                 }
             })
         # Safety: if mouse leaves while held, unmute so channel doesn't stay muted
@@ -2876,10 +2876,10 @@ function Show-MixerPanel {
                     $bSr.BackColor = $bt.ColorDim
                     $bSr.ForeColor = [System.Drawing.Color]::FromArgb(160, 160, 160)
                     if ($ii -lt 9) {
-                        try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ii + 1)) ([int]1) } catch {}
+                        try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ii + 1)) ([int]1) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnBot2 MouseLeave) #1' "Mixer: ignored error in Show-MixerPanel (btnBot2 MouseLeave) #1 - $($_.Exception.Message)" 300 } }
                     }
                     else {
-                        try { Send-XrOsc "/lr/mix/on" ([int]1) } catch {}
+                        try { Send-XrOsc "/lr/mix/on" ([int]1) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnBot2 MouseLeave) #2' "Mixer: ignored error in Show-MixerPanel (btnBot2 MouseLeave) #2 - $($_.Exception.Message)" 300 } }
                     }
                 }
             })
@@ -2966,8 +2966,8 @@ function Show-MixerPanel {
                 $bA = $ct.BtnA; $bB = $ct.BtnB
                 if ($bA -and -not $bA.IsDisposed) { $bA.BackColor = $bA.Tag.ColorBright; $bA.ForeColor = [System.Drawing.Color]::White }
                 if ($bB -and -not $bB.IsDisposed) { $bB.BackColor = $bB.Tag.ColorBright; $bB.ForeColor = [System.Drawing.Color]::White }
-                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChA + 1)) ([int]0) } catch {}
-                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChB + 1)) ([int]0) } catch {}
+                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChA + 1)) ([int]0) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (connPnl MouseDown) #1' "Mixer: ignored error in Show-MixerPanel (connPnl MouseDown) #1 - $($_.Exception.Message)" 300 } }
+                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChB + 1)) ([int]0) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (connPnl MouseDown) #2' "Mixer: ignored error in Show-MixerPanel (connPnl MouseDown) #2 - $($_.Exception.Message)" 300 } }
             })
         $connPnl.Add_MouseUp({
                 param($cs, $ce)
@@ -2978,8 +2978,8 @@ function Show-MixerPanel {
                 $bA = $ct.BtnA; $bB = $ct.BtnB
                 if ($bA -and -not $bA.IsDisposed) { $bA.BackColor = $bA.Tag.ColorDim; $bA.ForeColor = [System.Drawing.Color]::FromArgb(160, 160, 160) }
                 if ($bB -and -not $bB.IsDisposed) { $bB.BackColor = $bB.Tag.ColorDim; $bB.ForeColor = [System.Drawing.Color]::FromArgb(160, 160, 160) }
-                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChA + 1)) ([int]1) } catch {}
-                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChB + 1)) ([int]1) } catch {}
+                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChA + 1)) ([int]1) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (connPnl MouseUp) #1' "Mixer: ignored error in Show-MixerPanel (connPnl MouseUp) #1 - $($_.Exception.Message)" 300 } }
+                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChB + 1)) ([int]1) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (connPnl MouseUp) #2' "Mixer: ignored error in Show-MixerPanel (connPnl MouseUp) #2 - $($_.Exception.Message)" 300 } }
             })
         $connPnl.Add_MouseLeave({
                 param($cs, $ce)
@@ -2990,8 +2990,8 @@ function Show-MixerPanel {
                 $bA = $ct.BtnA; $bB = $ct.BtnB
                 if ($bA -and -not $bA.IsDisposed) { $bA.BackColor = $bA.Tag.ColorDim; $bA.ForeColor = [System.Drawing.Color]::FromArgb(160, 160, 160) }
                 if ($bB -and -not $bB.IsDisposed) { $bB.BackColor = $bB.Tag.ColorDim; $bB.ForeColor = [System.Drawing.Color]::FromArgb(160, 160, 160) }
-                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChA + 1)) ([int]1) } catch {}
-                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChB + 1)) ([int]1) } catch {}
+                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChA + 1)) ([int]1) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (connPnl MouseLeave) #1' "Mixer: ignored error in Show-MixerPanel (connPnl MouseLeave) #1 - $($_.Exception.Message)" 300 } }
+                try { Send-XrOsc ("/ch/{0:D2}/mix/on" -f ($ct.ChB + 1)) ([int]1) } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (connPnl MouseLeave) #2' "Mixer: ignored error in Show-MixerPanel (connPnl MouseLeave) #2 - $($_.Exception.Message)" 300 } }
             })
         $frmM.Controls.Add($connPnl)
         $connPnl.BringToFront()
@@ -3040,10 +3040,10 @@ function Show-MixerPanel {
                 $gr.DrawLine($tp, 0, $ly, $prs.Width, $ly)
                 $textY = [Math]::Max(0, [Math]::Min($rH - 10, $y - 4))
                 $gr.DrawString($mk.Label, $sf, $br, 0, $textY)
-                try { $br.Dispose() } catch {}
+                try { $br.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (pRuler Paint) #1' "Mixer: ignored error in Show-MixerPanel (pRuler Paint) #1 - $($_.Exception.Message)" 300 } }
             }
-            try { $sf.Dispose() } catch {}
-            try { $tp.Dispose() } catch {}
+            try { $sf.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (pRuler Paint) #2' "Mixer: ignored error in Show-MixerPanel (pRuler Paint) #2 - $($_.Exception.Message)" 300 } }
+            try { $tp.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (pRuler Paint) #3' "Mixer: ignored error in Show-MixerPanel (pRuler Paint) #3 - $($_.Exception.Message)" 300 } }
         })
     # $frmM.Controls.Add($pRuler)   # ruler hidden: does not align with fader strips
 
@@ -3152,7 +3152,7 @@ function Show-MixerPanel {
             if (-not $rlArrC -or $rlArrC.Count -lt 10) { $rlArrC = @("", "", "", "", "", "", "", "", "", "") }
             $rlArrC[$rlIdx2] = $rlNewColor
             $script:Cfg.XR.MixerRoleColors = $rlArrC
-            try { Save-Settings | Out-Null } catch {}
+            try { Save-Settings | Out-Null } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (rlSaveBtn Click) #1' "Mixer: ignored error in Show-MixerPanel (rlSaveBtn Click) #1 - $($_.Exception.Message)" 300 } }
             $script:_roleLabelEditPnl.Visible = $false
         })
     # Cancel button
@@ -3220,11 +3220,11 @@ function Show-MixerPanel {
     $pSnap.Controls.Add($btnMixSize)
     # Handlers run after Show-MixerPanel has returned, when its locals no longer exist: keep a script-scope reference.
     $script:_mixBtnSize = $btnMixSize
-    $btnMixSize.Add_MouseEnter({ try { Show-XrMixerSizeMenu } catch {} })
-    $btnMixSize.Add_Click({ try { Show-XrMixerSizeMenu } catch {} })
+    $btnMixSize.Add_MouseEnter({ try { Show-XrMixerSizeMenu } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnMixSize MouseEnter) #1' "Mixer: ignored error in Show-MixerPanel (btnMixSize MouseEnter) #1 - $($_.Exception.Message)" 300 } } })
+    $btnMixSize.Add_Click({ try { Show-XrMixerSizeMenu } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnMixSize Click) #1' "Mixer: ignored error in Show-MixerPanel (btnMixSize Click) #1 - $($_.Exception.Message)" 300 } } })
     # The "Snapshots" title must not run under the new button; if its text does not fit in the space left, the title is dropped (only a caption)
     $lblSH.Width = [Math]::Max(10, $btnMixSize.Left - 8)
-    try { if ([System.Windows.Forms.TextRenderer]::MeasureText($lblSH.Text, $lblSH.Font).Width -gt $lblSH.Width) { $lblSH.Visible = $false } } catch {}
+    try { if ([System.Windows.Forms.TextRenderer]::MeasureText($lblSH.Text, $lblSH.Font).Width -gt $lblSH.Width) { $lblSH.Visible = $false } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel #5' "Mixer: ignored error in Show-MixerPanel #5 - $($_.Exception.Message)" 300 } }
 
     # IP label — shows current mixer IP below the header row
     $lblMixIP = New-Object System.Windows.Forms.Label
@@ -3256,7 +3256,7 @@ function Show-MixerPanel {
                     $lblMixIP.ForeColor = [System.Drawing.Color]::Orange
                 }
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnMixScan Click) #1' "Mixer: ignored error in Show-MixerPanel (btnMixScan Click) #1 - $($_.Exception.Message)" 300 } }
             $saved = try { [string]$script:Cfg.XR.MixerIP } catch { '' }
             Log "Mixer panel scan: searching in the background (saved IP '$saved', then broadcast)..."
             $started = Start-XrDiscoveryBg -SavedIp $saved -Attempts 3 -TimeoutMs 3000 -OnDone {
@@ -3303,7 +3303,7 @@ function Show-MixerPanel {
             }
             if (-not $started) {
                 $script:IsScanning = $false
-                try { if ($btnMixScan -and -not $btnMixScan.IsDisposed) { $btnMixScan.Text = "Scan" } } catch {}
+                try { if ($btnMixScan -and -not $btnMixScan.IsDisposed) { $btnMixScan.Text = "Scan" } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (btnMixScan Click) #2' "Mixer: ignored error in Show-MixerPanel (btnMixScan Click) #2 - $($_.Exception.Message)" 300 } }
             }
         })
 
@@ -3493,7 +3493,7 @@ function Show-MixerPanel {
             $script:Cfg.XR.MixerSnapLabels = $arrL
             $script:Cfg.XR.MixerSnapNumbers = $arrN
             $script:Cfg.XR.MixerSnapColors = $arrC
-            try { Save-Settings | Out-Null } catch {}
+            try { Save-Settings | Out-Null } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (snapSaveBtn Click) #1' "Mixer: ignored error in Show-MixerPanel (snapSaveBtn Click) #1 - $($_.Exception.Message)" 300 } }
 
             # Update button appearance
             $btn = $script:_snapBtns[$idx]
@@ -3725,21 +3725,21 @@ function Show-MixerPanel {
                     $script:_mixerPanelTimer = $null
                 }
                 if ($script:_meterBrushes) {
-                    foreach ($mb in $script:_meterBrushes.Values) { try { $mb.Dispose() } catch {} }
+                    foreach ($mb in $script:_meterBrushes.Values) { try { $mb.Dispose() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (frmM FormClosed) #1' "Mixer: ignored error in Show-MixerPanel (frmM FormClosed) #1 - $($_.Exception.Message)" 300 } } }
                     $script:_meterBrushes = $null
                 }
                 $script:_mixerPanel = $null
                 $script:_mixBtnScan = $null; $script:_mixLblIP = $null; $script:_mixBtnSize = $null
-                try { if ($script:_mixSizeMenu -and -not $script:_mixSizeMenu.IsDisposed) { $script:_mixSizeMenu.Close() } } catch {}
+                try { if ($script:_mixSizeMenu -and -not $script:_mixSizeMenu.IsDisposed) { $script:_mixSizeMenu.Close() } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (frmM FormClosed) #2' "Mixer: ignored error in Show-MixerPanel (frmM FormClosed) #2 - $($_.Exception.Message)" 300 } }
                 # Only save MixerPanelEnabled=$false when the USER closes the panel,
                 # NOT when the main app is exiting (it would overwrite the saved $true)
                 if (-not $script:_appExiting -and -not $script:_mixerReopeningForScale) {
                     $script:Cfg.XR.MixerPanelEnabled = $false
-                    try { Save-Settings | Out-Null } catch {}
-                    try { if ($script:chkMixerPanel -and -not $script:chkMixerPanel.IsDisposed) { $script:chkMixerPanel.Checked = $false } } catch {}
+                    try { Save-Settings | Out-Null } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (frmM FormClosed) #3' "Mixer: ignored error in Show-MixerPanel (frmM FormClosed) #3 - $($_.Exception.Message)" 300 } }
+                    try { if ($script:chkMixerPanel -and -not $script:chkMixerPanel.IsDisposed) { $script:chkMixerPanel.Checked = $false } } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (frmM FormClosed) #4' "Mixer: ignored error in Show-MixerPanel (frmM FormClosed) #4 - $($_.Exception.Message)" 300 } }
                 }
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (frmM FormClosed) #5' "Mixer: ignored error in Show-MixerPanel (frmM FormClosed) #5 - $($_.Exception.Message)" 300 } }
         })
 
     # Show without owner first so WinForms cannot override the Manual size/position.
@@ -3762,14 +3762,14 @@ function Show-MixerPanel {
     $repaintTimer.Add_Tick({
             $this.Stop(); $this.Dispose()
             $frmM = $script:_mixerPanel
-            try { Sync-MixerToShell } catch {}
+            try { Sync-MixerToShell } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (repaintTimer Tick) #1' "Mixer: ignored error in Show-MixerPanel (repaintTimer Tick) #1 - $($_.Exception.Message)" 300 } }
             try {
                 if ($frmM -and -not $frmM.IsDisposed) {
                     $frmM.Invalidate($true)
                     $frmM.Update()
                 }
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (repaintTimer Tick) #2' "Mixer: ignored error in Show-MixerPanel (repaintTimer Tick) #2 - $($_.Exception.Message)" 300 } }
         })
     $repaintTimer.Start()
     # Set XR status in title bar (deferred 50 ms so form renders first)
@@ -3787,7 +3787,7 @@ function Show-MixerPanel {
                     $frmM.Text = if ($online) { "XR Mixer Panel  |  $titIP  |  XR: Online ✓" } else { "XR Mixer Panel  |  $titIP  |  XR: Offline ✗" }
                 }
             }
-            catch {}
+            catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel (xrTitleInitTimer Tick) #1' "Mixer: ignored error in Show-MixerPanel (xrTitleInitTimer Tick) #1 - $($_.Exception.Message)" 300 } }
         })
     $xrTitleInitTimer.Start()
     # Apply dark title bar via DWM (Windows 10 1903+ / Windows 11)
@@ -3805,7 +3805,7 @@ public class DwmDarkTitle {
         $dwmDark = [int]$script:_mixerDark
         [DwmDarkTitle]::DwmSetWindowAttribute($frmM.Handle, 20, [ref]$dwmDark, 4) | Out-Null
     }
-    catch {}
+    catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Show-MixerPanel #6' "Mixer: ignored error in Show-MixerPanel #6 - $($_.Exception.Message)" 300 } }
     # Fetch actual fader positions from mixer as soon as panel opens
     $st0 = New-Object System.Windows.Forms.Timer
     $st0.Interval = 300
@@ -3814,7 +3814,7 @@ public class DwmDarkTitle {
 }
 function Hide-MixerPanel {
     if ($script:_mixerPanel -and -not $script:_mixerPanel.IsDisposed) {
-        try { $script:_mixerPanel.Close() } catch {}
+        try { $script:_mixerPanel.Close() } catch { if (${function:Write-ThrottledLog}) { Write-ThrottledLog 'catch Hide-MixerPanel #1' "Mixer: ignored error in Hide-MixerPanel #1 - $($_.Exception.Message)" 300 } }
     }
 }
 
